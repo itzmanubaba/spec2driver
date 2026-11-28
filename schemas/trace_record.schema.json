@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TraceRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "timestamp_utc",
+    "call_id",
+    "chip_id",
+    "stage",
+    "model",
+    "reasoning_effort",
+    "ingest_mode",
+    "pages",
+    "preflight_input_tokens",
+    "input_tokens",
+    "cached_tokens",
+    "output_tokens",
+    "reasoning_tokens",
+    "pricing_tier",
+    "cost_usd",
+    "cumulative_spend_usd",
+    "latency_ms",
+    "status",
+    "prompt_preview",
+    "response_preview"
+  ],
+  "properties": {
+    "timestamp_utc": {
+      "type": "string"
+    },
+    "call_id": {
+      "type": "string"
+    },
+    "chip_id": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "smoke",
+        "triage",
+        "extract",
+        "repair",
+        "ablation_baseline"
+      ]
+    },
+    "model": {
+      "type": "string"
+    },
+    "reasoning_effort": {
+      "type": "string",
+      "enum": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "ingest_mode": {
+      "type": "string",
+      "enum": [
+        "pdf",
+        "png",
+        "text"
+      ]
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "preflight_input_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "input_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cached_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "output_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reasoning_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pricing_tier": {
+      "type": "string",
+      "enum": [
+        "standard_le_200k",
+        "long_gt_200k"
+      ]
+    },
+    "cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cumulative_spend_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "latency_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "error"
+      ]
+    },
+    "prompt_preview": {
+      "type": "string"
+    },
+    "response_preview": {
+      "type": "string"
+    }
+  }
+}

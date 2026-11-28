@@ -1,0 +1,329 @@
+{
+  "description": "Curated 36-chip target list for spec2driver (10 Tier-1 ground-truth register-map chips + 26 Tier-2 scale corpus chips). Populate verified public datasheet PDF URLs and SHA-256 hashes via scripts/fetch_datasheets.py into datasheets/manifest.json.",
+  "chips": [
+    {
+      "chip_id": "bme280",
+      "part_number": "BME280",
+      "vendor": "Bosch Sensortec",
+      "protocol": "i2c",
+      "tier": 1,
+      "demo": true,
+      "ablation": true
+    },
+    {
+      "chip_id": "bmp280",
+      "part_number": "BMP280",
+      "vendor": "Bosch Sensortec",
+      "protocol": "i2c",
+      "tier": 1,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "ina219",
+      "part_number": "INA219",
+      "vendor": "Texas Instruments",
+      "protocol": "i2c",
+      "tier": 1,
+      "demo": true,
+      "ablation": true
+    },
+    {
+      "chip_id": "ads1115",
+      "part_number": "ADS1115",
+      "vendor": "Texas Instruments",
+      "protocol": "i2c",
+      "tier": 1,
+      "demo": true,
+      "ablation": true
+    },
+    {
+      "chip_id": "mpu6050",
+      "part_number": "MPU-6050",
+      "vendor": "TDK InvenSense",
+      "protocol": "i2c",
+      "tier": 1,
+      "demo": false,
+      "ablation": true
+    },
+    {
+      "chip_id": "mcp23017",
+      "part_number": "MCP23017",
+      "vendor": "Microchip",
+      "protocol": "i2c",
+      "tier": 1,
+      "demo": false,
+      "ablation": true
+    },
+    {
+      "chip_id": "lsm6ds3",
+      "part_number": "LSM6DS3",
+      "vendor": "STMicroelectronics",
+      "protocol": "i2c",
+      "tier": 1,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "adxl345",
+      "part_number": "ADXL345",
+      "vendor": "Analog Devices",
+      "protocol": "spi",
+      "tier": 1,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "lis3dh",
+      "part_number": "LIS3DH",
+      "vendor": "STMicroelectronics",
+      "protocol": "spi",
+      "tier": 1,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "ds3231",
+      "part_number": "DS3231",
+      "vendor": "Analog Devices / Maxim",
+      "protocol": "i2c",
+      "tier": 1,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "ina226",
+      "part_number": "INA226",
+      "vendor": "Texas Instruments",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "ina260",
+      "part_number": "INA260",
+      "vendor": "Texas Instruments",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "tmp102",
+      "part_number": "TMP102",
+      "vendor": "Texas Instruments",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "tmp117",
+      "part_number": "TMP117",
+      "vendor": "Texas Instruments",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "pct2075",
+      "part_number": "PCT2075",
+      "vendor": "NXP",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "pca9685",
+      "part_number": "PCA9685",
+      "vendor": "NXP",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "pcf8523",
+      "part_number": "PCF8523",
+      "vendor": "NXP",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "tca9548a",
+      "part_number": "TCA9548A",
+      "vendor": "Texas Instruments",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "tca9534",
+      "part_number": "TCA9534",
+      "vendor": "Texas Instruments",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "max30102",
+      "part_number": "MAX30102",
+      "vendor": "Analog Devices / Maxim",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "max17048",
+      "part_number": "MAX17048",
+      "vendor": "Analog Devices / Maxim",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "ads1015",
+      "part_number": "ADS1015",
+      "vendor": "Texas Instruments",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "bno055",
+      "part_number": "BNO055",
+      "vendor": "Bosch Sensortec",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "bmi160",
+      "part_number": "BMI160",
+      "vendor": "Bosch Sensortec",
+      "protocol": "spi",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "bmm150",
+      "part_number": "BMM150",
+      "vendor": "Bosch Sensortec",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "bmp388",
+      "part_number": "BMP388",
+      "vendor": "Bosch Sensortec",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "qmc5883l",
+      "part_number": "QMC5883L",
+      "vendor": "QST",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "hmc5883l",
+      "part_number": "HMC5883L",
+      "vendor": "Honeywell",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "tsl2591",
+      "part_number": "TSL2591",
+      "vendor": "ams OSRAM",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "veml7700",
+      "part_number": "VEML7700",
+      "vendor": "Vishay",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "apds9960",
+      "part_number": "APDS-9960",
+      "vendor": "Broadcom",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "opt3001",
+      "part_number": "OPT3001",
+      "vendor": "Texas Instruments",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "bq25895",
+      "part_number": "BQ25895",
+      "vendor": "Texas Instruments",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "bq24195",
+      "part_number": "BQ24195",
+      "vendor": "Texas Instruments",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "lps22hb",
+      "part_number": "LPS22HB",
+      "vendor": "STMicroelectronics",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    },
+    {
+      "chip_id": "hts221",
+      "part_number": "HTS221",
+      "vendor": "STMicroelectronics",
+      "protocol": "i2c",
+      "tier": 2,
+      "demo": false,
+      "ablation": false
+    }
+  ]
+}

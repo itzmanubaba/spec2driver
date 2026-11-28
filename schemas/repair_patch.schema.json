@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RepairPatch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "diagnosis",
+    "upsert_registers",
+    "delete_register_addresses",
+    "updated_bus",
+    "updated_chip_id_check",
+    "updated_init_sequence"
+  ],
+  "properties": {
+    "diagnosis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "upsert_registers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "address",
+          "width_bits",
+          "access",
+          "reset_value",
+          "source_page",
+          "description",
+          "fields"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]+$"
+          },
+          "width_bits": {
+            "type": "integer",
+            "enum": [
+              8,
+              16,
+              32
+            ]
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "RO",
+              "WO",
+              "RW"
+            ]
+          },
+          "reset_value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^0x[0-9A-Fa-f]+$"
+          },
+          "source_page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "msb",
+                "lsb",
+                "access",
+                "description"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                },
+                "msb": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 31
+                },
+                "lsb": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 31
+                },
+                "access": {
+                  "type": "string",
+                  "enum": [
+                    "RO",
+                    "WO",
+                    "RW"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "delete_register_addresses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^0x[0-9A-Fa-f]+$"
+      }
+    },
+    "updated_bus": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "protocol",
+            "i2c_addresses",
+            "spi_read_mask",
+            "address_bits",
+            "register_width_bits",
+            "byte_order"
+          ],
+          "properties": {
+            "protocol": {
+              "type": "string",
+              "enum": [
+                "i2c",
+                "spi"
+              ]
+            },
+            "i2c_addresses": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^0x[0-9A-Fa-f]{2}$"
+              }
+            },
+            "spi_read_mask": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^0x[0-9A-Fa-f]{2}$"
+            },
+            "address_bits": {
+              "type": "integer",
+              "enum": [
+                8,
+                16
+              ]
+            },
+            "register_width_bits": {
+              "type": "integer",
+              "enum": [
+                8,
+                16,
+                32
+              ]
+            },
+            "byte_order": {
+              "type": "string",
+              "enum": [
+                "big",
+                "little"
+              ]
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "updated_chip_id_check": {
+      "anyOf": [
+        {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "register_address",
+            "expected_value",
+            "source_page"
+          ],
+          "properties": {
+            "register_address": {
+              "type": "string",
+              "pattern": "^0x[0-9A-Fa-f]+$"
+            },
+            "expected_value": {
+              "type": "string",
+              "pattern": "^0x[0-9A-Fa-f]+$"
+            },
+            "source_page": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "updated_init_sequence": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "register_address",
+              "value",
+              "source_page"
+            ],
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "write",
+                  "read_expect"
+                ]
+              },
+              "register_address": {
+                "type": "string",
+                "pattern": "^0x[0-9A-Fa-f]+$"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^0x[0-9A-Fa-f]+$"
+              },
+              "source_page": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

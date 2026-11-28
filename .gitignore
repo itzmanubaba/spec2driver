@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local runtime work & large raw PDFs (fetchable via scripts/fetch_datasheets.py)
+work/
+demo_output/
+datasheets/pdfs/
+traces/ledger.db
+traces/ledger.db-wal
+traces/ledger.db-shm
+
+# Rust build artifacts
+**/target/
+.DS_Store
