@@ -160,18 +160,29 @@ def _replace_dir(src: Path, dst: Path) -> None:
     shutil.move(str(src), str(dst))
 
 
+def staging_dir(deps: PipelineDeps, chip_id: str) -> Path:
+    """Crates are generated/verified OUTSIDE `crates_dir`: cargo hard-errors on a crate that sits under a
+    `[workspace]` manifest whose `members` do not list it yet."""
+    return deps.work_dir / chip_id / "crate"
+
+
 def _promote(deps: PipelineDeps, chip_id: str, ir: RegisterMapIR, report: VerifyReport) -> Path:
+    staged = staging_dir(deps, chip_id)
     crate = deps.crates_dir / chip_id
     failed = deps.failed_dir / chip_id
     if report.all_passed:
+        if staged.is_dir():
+            _replace_dir(staged, crate)
         atomic_write_json(crate / "ir.json", ir.model_dump(mode="json"))
         if failed.exists():
             shutil.rmtree(failed)
         return crate
-    if crate.exists():
-        _replace_dir(crate, failed)
+    if staged.is_dir():
+        _replace_dir(staged, failed)
     elif failed.exists():
         shutil.rmtree(failed)
+    if crate.exists():
+        shutil.rmtree(crate)
     atomic_write_json(failed / "ir.json", ir.model_dump(mode="json"))
     return failed
 
@@ -233,7 +244,8 @@ async def run_pipeline(
         out = ChipOutcome(chip_id=job.chip_id, passed=False)
         t0 = time.perf_counter()
         report_path = deps.work_dir / job.chip_id / "verify_report.json"
-        crate_dir = deps.crates_dir / job.chip_id
+        final_dir = deps.crates_dir / job.chip_id
+        crate_dir = staging_dir(deps, job.chip_id)
         try:
             async with api_sem:
                 if budget_stop.is_set():
@@ -248,11 +260,11 @@ async def run_pipeline(
             out.ir = ir
 
             existing = None if force else _load_report(report_path)
-            if existing is not None and existing.all_passed and crate_dir.is_dir():
+            if existing is not None and existing.all_passed and final_dir.is_dir():
                 log.info("%s: checkpoint verify_report.json all_passed; skipping verify/heal", job.chip_id)
                 out.skipped_checkpoint = True
-                out.ir = _load_ir(crate_dir / "ir.json") or ir
-                out.report, out.passed, out.crate_path = existing, True, crate_dir
+                out.ir = _load_ir(final_dir / "ir.json") or ir
+                out.report, out.passed, out.crate_path = existing, True, final_dir
                 out.healed_on_attempt = existing.healed_on_attempt
                 apply_report(st, existing)
                 await set_stage(st, "done")
@@ -275,6 +287,8 @@ async def run_pipeline(
             out.ir, out.report, out.passed = ir, report, report.all_passed
             atomic_write_json(report_path, report.model_dump(mode="json"))
             out.crate_path = _promote(deps, job.chip_id, ir, report)
+            atomic_write_json(deps.work_dir / job.chip_id / "timing.json",
+                              {"chip_id": job.chip_id, "wall_s": round(time.perf_counter() - t0, 3)})
             if report.all_passed:
                 await set_stage(st, "done")
             else:
@@ -298,7 +312,11 @@ async def run_pipeline(
         await _emit(on_event, st)
     outcomes = list(await asyncio.gather(*(run_one(job) for job in jobs)))
 
-    members = sorted(o.chip_id for o in outcomes if o.passed and o.report is not None and o.report.gate1b_pass)
+    # Members = every promoted crate on disk (this run's passes + earlier passes). Failing chips were moved
+    # to failed_dir by _promote, so a subset run (`--chips`) never shrinks or breaks the workspace.
+    members = sorted(
+        d.name for d in deps.crates_dir.glob("*") if (d / "Cargo.toml").is_file() and (d / "ir.json").is_file()
+    ) if deps.crates_dir.is_dir() else []
     deps.write_workspace(deps.crates_dir, members)
     return outcomes
 

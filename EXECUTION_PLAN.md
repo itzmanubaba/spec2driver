@@ -35,16 +35,16 @@
 
 ## Wave 2 — Static Invariants, Deterministic Rust Codegen & Verifier (Offline, $0.00)
 **Specs to read:** `specs/04-rust-codegen-contract.md`, `specs/05-verify-and-self-heal.md`
-- [ ] Implement `src/spec2driver/invariants.py` (Gate 1a: duplicate address/name, bit overlap, width/shift overflow, reset overflow, RO write check, I2C addr check).
-- [ ] Create Jinja2 templates in `templates/`:
+- [x] Implement `src/spec2driver/invariants.py` (Gate 1a: duplicate address/name, bit overlap, width/shift overflow, reset overflow, RO write check, I2C addr check).
+- [x] Create Jinja2 templates in `templates/`:
   - `workspace_Cargo.toml.j2`
   - `crate_Cargo.toml.j2`
   - `regs.rs.j2`
   - `lib.rs.j2`
   - `bus_sim.rs.j2`
-- [ ] Implement `src/spec2driver/codegen.py` and `src/spec2driver/verifier.py` (Gate 1a + Gate 1b `cargo test --lib` + Gate 2 `cargo test --test bus_sim` + `cargo --message-format=json` parser).
-- [ ] Create verified `ground_truth/bme280.json` and `ground_truth/ina219.json` fixtures.
-- [ ] Implement `tests/test_invariants.py` and `tests/test_codegen.py` (runs real `cargo test` on generated crates from fixture IRs with `$0.00` API spend).
+- [x] Implement `src/spec2driver/codegen.py` and `src/spec2driver/verifier.py` (Gate 1a + Gate 1b `cargo test --lib` + Gate 2 `cargo test --test bus_sim` + `cargo --message-format=json` parser).
+- [x] Create verified `ground_truth/bme280.json` and `ground_truth/ina219.json` fixtures.
+- [x] Implement `tests/test_invariants.py` and `tests/test_codegen.py` (runs real `cargo test` on generated crates from fixture IRs with `$0.00` API spend).
 - **Wave 2 Gate:**
   ```bash
   pytest -q tests/test_invariants.py tests/test_codegen.py
