@@ -21,10 +21,10 @@
 
 ## Wave 1 — Budget Ledger & Meta Model API Client (Offline Tests -> Live Smoke ~$0.05)
 **Specs to read:** `specs/01-api-and-budget-ledger.md`
-- [ ] Implement `src/spec2driver/ledger.py` (SQLite `BEGIN IMMEDIATE` atomic cap at `$8.50`, exact `<=200K` vs `>200K` pricing math, append-only `traces/trace.jsonl`).
-- [ ] Implement `src/spec2driver/ember_client.py` (`AsyncOpenAI` -> `https://api.meta.ai/v1`, explicit `reasoning.effort` enforcement, pre-flight `POST /v1/responses/input_tokens` `<= 195_000` guard, 429/5xx backoff).
-- [ ] Implement `tests/test_ledger.py` and `tests/test_ember_client.py` (fully mocked).
-- [ ] Implement `scripts/check_budget.py`.
+- [x] Implement `src/spec2driver/ledger.py` (SQLite `BEGIN IMMEDIATE` atomic cap at `$8.50`, exact `<=200K` vs `>200K` pricing math, append-only `traces/trace.jsonl`).
+- [x] Implement `src/spec2driver/ember_client.py` (`AsyncOpenAI` -> `https://api.meta.ai/v1`, explicit `reasoning.effort` enforcement, pre-flight `POST /v1/responses/input_tokens` `<= 195_000` guard, 429/5xx backoff).
+- [x] Implement `tests/test_ledger.py` and `tests/test_ember_client.py` (fully mocked).
+- [x] Implement `scripts/check_budget.py`.
 - **Wave 1 Offline Gate:**
   ```bash
   pytest -q tests/test_ledger.py tests/test_ember_client.py
