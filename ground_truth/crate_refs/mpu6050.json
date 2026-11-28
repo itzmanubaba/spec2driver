@@ -1,0 +1,387 @@
+{
+  "chip_id": "mpu6050",
+  "crate": "mpu6050",
+  "version": "0.1.6",
+  "source_files": [
+    "src/device.rs",
+    "src/lib.rs",
+    "src/bits.rs"
+  ],
+  "i2c_addresses": [
+    "0x68"
+  ],
+  "chip_id_check": {
+    "register": "0x75",
+    "value": "0x68"
+  },
+  "registers": [
+    {
+      "name": "CONFIG",
+      "address": "0x1A",
+      "notes": ""
+    },
+    {
+      "name": "GYRO_CONFIG",
+      "address": "0x1B",
+      "notes": ""
+    },
+    {
+      "name": "ACCEL_CONFIG",
+      "address": "0x1C",
+      "notes": ""
+    },
+    {
+      "name": "MOT_THR",
+      "address": "0x1F",
+      "notes": ""
+    },
+    {
+      "name": "MOT_DUR",
+      "address": "0x20",
+      "notes": ""
+    },
+    {
+      "name": "INT_PIN_CFG",
+      "address": "0x37",
+      "notes": ""
+    },
+    {
+      "name": "INT_ENABLE",
+      "address": "0x38",
+      "notes": ""
+    },
+    {
+      "name": "INT_STATUS",
+      "address": "0x3A",
+      "notes": ""
+    },
+    {
+      "name": "ACCEL_XOUT_H",
+      "address": "0x3B",
+      "notes": "crate name ACC_REGX_H; 2-byte read"
+    },
+    {
+      "name": "ACCEL_YOUT_H",
+      "address": "0x3D",
+      "notes": "crate name ACC_REGY_H; 2-byte read"
+    },
+    {
+      "name": "ACCEL_ZOUT_H",
+      "address": "0x3F",
+      "notes": "crate name ACC_REGZ_H; 2-byte read"
+    },
+    {
+      "name": "TEMP_OUT_H",
+      "address": "0x41",
+      "notes": "2-byte read"
+    },
+    {
+      "name": "GYRO_XOUT_H",
+      "address": "0x43",
+      "notes": "crate name GYRO_REGX_H; 2-byte read"
+    },
+    {
+      "name": "GYRO_YOUT_H",
+      "address": "0x45",
+      "notes": "crate name GYRO_REGY_H; 2-byte read"
+    },
+    {
+      "name": "GYRO_ZOUT_H",
+      "address": "0x47",
+      "notes": "crate name GYRO_REGZ_H; 2-byte read"
+    },
+    {
+      "name": "MOT_DETECT_STATUS",
+      "address": "0x61",
+      "notes": ""
+    },
+    {
+      "name": "MOT_DETECT_CTRL",
+      "address": "0x69",
+      "notes": "crate name MOT_DETECT_CONTROL"
+    },
+    {
+      "name": "PWR_MGMT_1",
+      "address": "0x6B",
+      "notes": ""
+    },
+    {
+      "name": "PWR_MGMT_2",
+      "address": "0x6C",
+      "notes": ""
+    },
+    {
+      "name": "WHO_AM_I",
+      "address": "0x75",
+      "notes": "crate name WHOAMI"
+    }
+  ],
+  "bit_masks": [
+    {
+      "register": "0x1A",
+      "name": "DLPF_CFG",
+      "mask": "0x07"
+    },
+    {
+      "register": "0x1A",
+      "name": "EXT_SYNC_SET",
+      "mask": "0x38"
+    },
+    {
+      "register": "0x1B",
+      "name": "FS_SEL",
+      "mask": "0x18"
+    },
+    {
+      "register": "0x1B",
+      "name": "XG_ST",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x1B",
+      "name": "YG_ST",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x1B",
+      "name": "ZG_ST",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x1C",
+      "name": "ACCEL_HPF",
+      "mask": "0x07"
+    },
+    {
+      "register": "0x1C",
+      "name": "FS_SEL",
+      "mask": "0x18"
+    },
+    {
+      "register": "0x1C",
+      "name": "XA_ST",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x1C",
+      "name": "YA_ST",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x1C",
+      "name": "ZA_ST",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x37",
+      "name": "CLKOUT_EN",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x37",
+      "name": "FSYNC_INT_EN",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x37",
+      "name": "FSYNC_INT_LEVEL",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x37",
+      "name": "I2C_BYPASS_EN",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x37",
+      "name": "INT_LEVEL",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x37",
+      "name": "INT_OPEN",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x37",
+      "name": "INT_RD_CLEAR",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x37",
+      "name": "LATCH_INT_EN",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x38",
+      "name": "DATA_RDY_EN",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x38",
+      "name": "FF_EN",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x38",
+      "name": "FIFO_OFLOW_END",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x38",
+      "name": "I2C_MST_INT_EN",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x38",
+      "name": "MOT_EN",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x38",
+      "name": "ZMOT_EN",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x3A",
+      "name": "DATA_RDY_INT",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x3A",
+      "name": "FF_INT",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x3A",
+      "name": "FIFO_OFLOW_INT",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x3A",
+      "name": "I2C_MSF_INT",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x3A",
+      "name": "MOT_INT",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x3A",
+      "name": "ZMOT_INT",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x61",
+      "name": "MOT_XNEG",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x61",
+      "name": "MOT_XPOS",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x61",
+      "name": "MOT_YNEG",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x61",
+      "name": "MOT_YPOS",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x61",
+      "name": "MOT_ZNEG",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x61",
+      "name": "MOT_ZPOS",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x61",
+      "name": "MOT_ZRMOT",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x69",
+      "name": "ACCEL_ON_DELAY",
+      "mask": "0x30"
+    },
+    {
+      "register": "0x69",
+      "name": "FF_COUNT",
+      "mask": "0x0C"
+    },
+    {
+      "register": "0x69",
+      "name": "MOT_COUNT",
+      "mask": "0x03"
+    },
+    {
+      "register": "0x6B",
+      "name": "CLKSEL",
+      "mask": "0x07"
+    },
+    {
+      "register": "0x6B",
+      "name": "CYCLE",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x6B",
+      "name": "DEVICE_RESET",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x6B",
+      "name": "SLEEP",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x6B",
+      "name": "TEMP_DIS",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x6C",
+      "name": "LP_WAKE_CTRL",
+      "mask": "0xC0"
+    },
+    {
+      "register": "0x6C",
+      "name": "STBY_XA",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x6C",
+      "name": "STBY_XG",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x6C",
+      "name": "STBY_YA",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x6C",
+      "name": "STBY_YG",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x6C",
+      "name": "STBY_ZA",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x6C",
+      "name": "STBY_ZG",
+      "mask": "0x01"
+    }
+  ],
+  "notes": "verify() compares WHO_AM_I to DEFAULT_SLAVE_ADDR (0x68). ACCEL_CONFIG field FS_SEL (0x18) is AFS_SEL in the datasheet. ACCEL_HPF (bits 2:0 of 0x1C) is not in the current MPU-6050 register map (reserved). Only 0x68 defined; AD0-high 0x69 not defined by crate. Crate also writes raw 0x6B/0x69 in setup_motion_detection."
+}

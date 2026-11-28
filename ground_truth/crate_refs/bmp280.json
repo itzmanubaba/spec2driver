@@ -1,0 +1,188 @@
+{
+  "chip_id": "bmp280",
+  "crate": "bmp280",
+  "version": "0.4.0",
+  "source_files": [
+    "src/lib.rs"
+  ],
+  "i2c_addresses": [
+    "0x77"
+  ],
+  "chip_id_check": {
+    "register": "0xD0",
+    "value": "0x58"
+  },
+  "registers": [
+    {
+      "name": "DIG_T1",
+      "address": "0x88",
+      "length": 2,
+      "notes": "16-bit LE calibration word"
+    },
+    {
+      "name": "DIG_T2",
+      "address": "0x8A",
+      "length": 2,
+      "notes": "16-bit LE calibration word"
+    },
+    {
+      "name": "DIG_T3",
+      "address": "0x8C",
+      "length": 2,
+      "notes": "16-bit LE calibration word"
+    },
+    {
+      "name": "DIG_P1",
+      "address": "0x8E",
+      "length": 2,
+      "notes": "16-bit LE calibration word"
+    },
+    {
+      "name": "DIG_P2",
+      "address": "0x90",
+      "length": 2,
+      "notes": "16-bit LE calibration word"
+    },
+    {
+      "name": "DIG_P3",
+      "address": "0x92",
+      "length": 2,
+      "notes": "16-bit LE calibration word"
+    },
+    {
+      "name": "DIG_P4",
+      "address": "0x94",
+      "length": 2,
+      "notes": "16-bit LE calibration word"
+    },
+    {
+      "name": "DIG_P5",
+      "address": "0x96",
+      "length": 2,
+      "notes": "16-bit LE calibration word"
+    },
+    {
+      "name": "DIG_P6",
+      "address": "0x98",
+      "length": 2,
+      "notes": "16-bit LE calibration word"
+    },
+    {
+      "name": "DIG_P7",
+      "address": "0x9A",
+      "length": 2,
+      "notes": "16-bit LE calibration word"
+    },
+    {
+      "name": "DIG_P8",
+      "address": "0x9C",
+      "length": 2,
+      "notes": "16-bit LE calibration word"
+    },
+    {
+      "name": "DIG_P9",
+      "address": "0x9E",
+      "length": 2,
+      "notes": "16-bit LE calibration word"
+    },
+    {
+      "name": "CHIP_ID",
+      "address": "0xD0",
+      "notes": ""
+    },
+    {
+      "name": "VERSION",
+      "address": "0xD1",
+      "notes": "AMBIGUOUS: defined in enum but never used; not in the public BMP280 register map"
+    },
+    {
+      "name": "SOFT_RESET",
+      "address": "0xE0",
+      "notes": ""
+    },
+    {
+      "name": "CAL26",
+      "address": "0xE1",
+      "notes": "AMBIGUOUS: defined but never used; doc comment '0xE1-0xF0' looks like a BME280 humidity-calibration leftover, not a BMP280 register"
+    },
+    {
+      "name": "CONTROL",
+      "address": "0xF4",
+      "notes": "ctrl_meas"
+    },
+    {
+      "name": "CONFIG",
+      "address": "0xF5",
+      "notes": ""
+    },
+    {
+      "name": "PRESSURE_DATA",
+      "address": "0xF7",
+      "length": 3,
+      "notes": "read24 (0xF7..0xF9)"
+    },
+    {
+      "name": "TEMPERATURE_DATA",
+      "address": "0xFA",
+      "length": 3,
+      "notes": "read24 (0xFA..0xFC)"
+    }
+  ],
+  "bit_masks": [],
+  "notes": "Crate default I2C address is 0x77 (SDO high). STATUS 0xF3 is absent from this crate.",
+  "supplementary_crates": [
+    {
+      "crate": "bmp280-ehal",
+      "version": "0.0.6",
+      "source_files": [
+        "src/lib.rs"
+      ],
+      "i2c_addresses": [
+        "0x76"
+      ],
+      "chip_id": {
+        "register": "0xD0",
+        "value": "0x58"
+      },
+      "registers": [
+        {
+          "name": "CALIB00",
+          "address": "0x88",
+          "length": 24,
+          "notes": "burst-read 24 bytes"
+        },
+        {
+          "name": "ID",
+          "address": "0xD0",
+          "notes": ""
+        },
+        {
+          "name": "RESET",
+          "address": "0xE0",
+          "notes": "writes 0xB6"
+        },
+        {
+          "name": "STATUS",
+          "address": "0xF3",
+          "notes": ""
+        },
+        {
+          "name": "CTRL_MEAS",
+          "address": "0xF4",
+          "notes": ""
+        },
+        {
+          "name": "CONFIG",
+          "address": "0xF5",
+          "notes": ""
+        },
+        {
+          "name": "PRESS",
+          "address": "0xF7",
+          "length": 6,
+          "notes": "burst-read press+temp"
+        }
+      ]
+    }
+  ]
+}

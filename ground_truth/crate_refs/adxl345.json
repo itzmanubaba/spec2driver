@@ -1,0 +1,206 @@
+{
+  "chip_id": "adxl345",
+  "crate": "adxl343",
+  "version": "0.8.0",
+  "source_files": [
+    "src/register.rs",
+    "src/lib.rs"
+  ],
+  "i2c_addresses": [
+    "0x53"
+  ],
+  "chip_id_check": {
+    "register": "0x00",
+    "value": "0xE5"
+  },
+  "registers": [
+    {
+      "name": "DEVID",
+      "address": "0x00",
+      "notes": ""
+    },
+    {
+      "name": "THRESH_TAP",
+      "address": "0x1D",
+      "notes": ""
+    },
+    {
+      "name": "OFSX",
+      "address": "0x1E",
+      "notes": ""
+    },
+    {
+      "name": "OFSY",
+      "address": "0x1F",
+      "notes": ""
+    },
+    {
+      "name": "OFSZ",
+      "address": "0x20",
+      "notes": ""
+    },
+    {
+      "name": "DUR",
+      "address": "0x21",
+      "notes": ""
+    },
+    {
+      "name": "LATENT",
+      "address": "0x22",
+      "notes": ""
+    },
+    {
+      "name": "WINDOW",
+      "address": "0x23",
+      "notes": ""
+    },
+    {
+      "name": "THRESH_ACT",
+      "address": "0x24",
+      "notes": ""
+    },
+    {
+      "name": "THRESH_INACT",
+      "address": "0x25",
+      "notes": ""
+    },
+    {
+      "name": "TIME_INACT",
+      "address": "0x26",
+      "notes": ""
+    },
+    {
+      "name": "ACT_INACT_CTL",
+      "address": "0x27",
+      "notes": ""
+    },
+    {
+      "name": "THRESH_FF",
+      "address": "0x28",
+      "notes": ""
+    },
+    {
+      "name": "TIME_FF",
+      "address": "0x29",
+      "notes": ""
+    },
+    {
+      "name": "TAP_AXES",
+      "address": "0x2A",
+      "notes": ""
+    },
+    {
+      "name": "ACT_TAP_STATUS",
+      "address": "0x2B",
+      "notes": ""
+    },
+    {
+      "name": "BW_RATE",
+      "address": "0x2C",
+      "notes": ""
+    },
+    {
+      "name": "POWER_CTL",
+      "address": "0x2D",
+      "notes": ""
+    },
+    {
+      "name": "INT_ENABLE",
+      "address": "0x2E",
+      "notes": ""
+    },
+    {
+      "name": "INT_MAP",
+      "address": "0x2F",
+      "notes": ""
+    },
+    {
+      "name": "INT_SOURCE",
+      "address": "0x30",
+      "notes": ""
+    },
+    {
+      "name": "DATA_FORMAT",
+      "address": "0x31",
+      "notes": ""
+    },
+    {
+      "name": "DATAX0",
+      "address": "0x32",
+      "notes": ""
+    },
+    {
+      "name": "DATAX1",
+      "address": "0x33",
+      "notes": ""
+    },
+    {
+      "name": "DATAY0",
+      "address": "0x34",
+      "notes": ""
+    },
+    {
+      "name": "DATAY1",
+      "address": "0x35",
+      "notes": ""
+    },
+    {
+      "name": "DATAZ0",
+      "address": "0x36",
+      "notes": ""
+    },
+    {
+      "name": "DATAZ1",
+      "address": "0x37",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_CTL",
+      "address": "0x38",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_STATUS",
+      "address": "0x39",
+      "notes": ""
+    }
+  ],
+  "bit_masks": [
+    {
+      "register": "0x31",
+      "name": "SELF_TEST",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x31",
+      "name": "SPI",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x31",
+      "name": "INT_INVERT",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x31",
+      "name": "FULL_RES",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x31",
+      "name": "JUSTIFY",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x31",
+      "name": "RANGE_HI",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x31",
+      "name": "RANGE_LO",
+      "mask": "0x01"
+    }
+  ],
+  "notes": "ADXL343 is register-compatible with ADXL345 (same DEVID 0xE5, same 0x1D..0x39 map). Chosen over adxl345_driver 0.0.6 because it has a register enum; adxl345_driver uses inline addresses (0x00, 0x1D..0x39) that agree, and documents I2C addresses 0x53 (ALT low, default) and 0x1D (ALT high). adxl343 crate defines only 0x53."
+}

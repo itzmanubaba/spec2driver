@@ -1,0 +1,101 @@
+{
+  "chip_id": "ina219",
+  "crate": "ina219",
+  "version": "0.2.1",
+  "source_files": [
+    "src/register.rs",
+    "src/address.rs",
+    "src/configuration.rs"
+  ],
+  "i2c_addresses": [
+    "0x40",
+    "0x41",
+    "0x42",
+    "0x43",
+    "0x44",
+    "0x45",
+    "0x46",
+    "0x47",
+    "0x48",
+    "0x49",
+    "0x4A",
+    "0x4B",
+    "0x4C",
+    "0x4D",
+    "0x4E",
+    "0x4F"
+  ],
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "CONFIGURATION",
+      "address": "0x00",
+      "notes": "reset value asserted in configuration.rs test default_matches_datasheet (0b0011_1001_1001_1111)",
+      "width_bits": 16,
+      "reset_value": "0x399F"
+    },
+    {
+      "name": "SHUNT_VOLTAGE",
+      "address": "0x01",
+      "notes": "",
+      "width_bits": 16
+    },
+    {
+      "name": "BUS_VOLTAGE",
+      "address": "0x02",
+      "notes": "",
+      "width_bits": 16
+    },
+    {
+      "name": "POWER",
+      "address": "0x03",
+      "notes": "",
+      "width_bits": 16
+    },
+    {
+      "name": "CURRENT",
+      "address": "0x04",
+      "notes": "",
+      "width_bits": 16
+    },
+    {
+      "name": "CALIBRATION",
+      "address": "0x05",
+      "notes": "",
+      "width_bits": 16
+    }
+  ],
+  "bit_masks": [
+    {
+      "register": "0x00",
+      "name": "RST",
+      "mask": "0x8000"
+    },
+    {
+      "register": "0x00",
+      "name": "BRNG",
+      "mask": "0x2000"
+    },
+    {
+      "register": "0x00",
+      "name": "PG",
+      "mask": "0x1800"
+    },
+    {
+      "register": "0x00",
+      "name": "BADC",
+      "mask": "0x0780"
+    },
+    {
+      "register": "0x00",
+      "name": "SADC",
+      "mask": "0x0078"
+    },
+    {
+      "register": "0x00",
+      "name": "MODE",
+      "mask": "0x0007"
+    }
+  ],
+  "notes": "16 valid addresses 0x40..0x4F from A0/A1 pin strapping; crate Default is 0x40 (GND, GND). No chip-id register."
+}

@@ -1,0 +1,412 @@
+{
+  "chip_id": "lis3dh",
+  "crate": "lis3dh",
+  "version": "0.5.0",
+  "source_files": [
+    "src/register.rs",
+    "src/lib.rs"
+  ],
+  "i2c_addresses": [
+    "0x18",
+    "0x19"
+  ],
+  "chip_id_check": {
+    "register": "0x0F",
+    "value": "0x33"
+  },
+  "registers": [
+    {
+      "name": "STATUS_AUX",
+      "address": "0x07",
+      "notes": ""
+    },
+    {
+      "name": "OUT_ADC1_L",
+      "address": "0x08",
+      "notes": ""
+    },
+    {
+      "name": "OUT_ADC1_H",
+      "address": "0x09",
+      "notes": ""
+    },
+    {
+      "name": "OUT_ADC2_L",
+      "address": "0x0A",
+      "notes": ""
+    },
+    {
+      "name": "OUT_ADC2_H",
+      "address": "0x0B",
+      "notes": ""
+    },
+    {
+      "name": "OUT_ADC3_L",
+      "address": "0x0C",
+      "notes": ""
+    },
+    {
+      "name": "OUT_ADC3_H",
+      "address": "0x0D",
+      "notes": ""
+    },
+    {
+      "name": "WHOAMI",
+      "address": "0x0F",
+      "notes": ""
+    },
+    {
+      "name": "CTRL0",
+      "address": "0x1E",
+      "notes": ""
+    },
+    {
+      "name": "TEMP_CFG",
+      "address": "0x1F",
+      "notes": ""
+    },
+    {
+      "name": "CTRL1",
+      "address": "0x20",
+      "notes": ""
+    },
+    {
+      "name": "CTRL2",
+      "address": "0x21",
+      "notes": ""
+    },
+    {
+      "name": "CTRL3",
+      "address": "0x22",
+      "notes": ""
+    },
+    {
+      "name": "CTRL4",
+      "address": "0x23",
+      "notes": ""
+    },
+    {
+      "name": "CTRL5",
+      "address": "0x24",
+      "notes": ""
+    },
+    {
+      "name": "CTRL6",
+      "address": "0x25",
+      "notes": ""
+    },
+    {
+      "name": "REFERENCE",
+      "address": "0x26",
+      "notes": ""
+    },
+    {
+      "name": "STATUS",
+      "address": "0x27",
+      "notes": ""
+    },
+    {
+      "name": "OUT_X_L",
+      "address": "0x28",
+      "notes": ""
+    },
+    {
+      "name": "OUT_X_H",
+      "address": "0x29",
+      "notes": ""
+    },
+    {
+      "name": "OUT_Y_L",
+      "address": "0x2A",
+      "notes": ""
+    },
+    {
+      "name": "OUT_Y_H",
+      "address": "0x2B",
+      "notes": ""
+    },
+    {
+      "name": "OUT_Z_L",
+      "address": "0x2C",
+      "notes": ""
+    },
+    {
+      "name": "OUT_Z_H",
+      "address": "0x2D",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_CTRL",
+      "address": "0x2E",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_SRC",
+      "address": "0x2F",
+      "notes": ""
+    },
+    {
+      "name": "INT1_CFG",
+      "address": "0x30",
+      "notes": ""
+    },
+    {
+      "name": "INT1_SRC",
+      "address": "0x31",
+      "notes": ""
+    },
+    {
+      "name": "INT1_THS",
+      "address": "0x32",
+      "notes": ""
+    },
+    {
+      "name": "INT1_DURATION",
+      "address": "0x33",
+      "notes": ""
+    },
+    {
+      "name": "INT2_CFG",
+      "address": "0x34",
+      "notes": ""
+    },
+    {
+      "name": "INT2_SRC",
+      "address": "0x35",
+      "notes": ""
+    },
+    {
+      "name": "INT2_THS",
+      "address": "0x36",
+      "notes": ""
+    },
+    {
+      "name": "INT2_DURATION",
+      "address": "0x37",
+      "notes": ""
+    },
+    {
+      "name": "CLICK_CFG",
+      "address": "0x38",
+      "notes": ""
+    },
+    {
+      "name": "CLICK_SRC",
+      "address": "0x39",
+      "notes": ""
+    },
+    {
+      "name": "CLICK_THS",
+      "address": "0x3A",
+      "notes": ""
+    },
+    {
+      "name": "TIME_LIMIT",
+      "address": "0x3B",
+      "notes": ""
+    },
+    {
+      "name": "TIME_LATENCY",
+      "address": "0x3C",
+      "notes": ""
+    },
+    {
+      "name": "TIME_WINDOW",
+      "address": "0x3D",
+      "notes": ""
+    },
+    {
+      "name": "ACT_THS",
+      "address": "0x3E",
+      "notes": ""
+    },
+    {
+      "name": "ACT_DUR",
+      "address": "0x3F",
+      "notes": ""
+    }
+  ],
+  "bit_masks": [
+    {
+      "register": "0x1F",
+      "name": "ADC_EN",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x1F",
+      "name": "TEMP_EN",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x20",
+      "name": "ODR_MASK",
+      "mask": "0xF0"
+    },
+    {
+      "register": "0x20",
+      "name": "LP_EN",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x20",
+      "name": "Z_EN",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x20",
+      "name": "Y_EN",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x20",
+      "name": "X_EN",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x21",
+      "name": "FDS",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x21",
+      "name": "HPCLICK",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x21",
+      "name": "HPIS2",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x21",
+      "name": "HPIS1",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x23",
+      "name": "BDU",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x23",
+      "name": "FS_MASK",
+      "mask": "0x30"
+    },
+    {
+      "register": "0x23",
+      "name": "HR",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x27",
+      "name": "ZYXOR",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x27",
+      "name": "ZOR",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x27",
+      "name": "YOR",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x27",
+      "name": "XOR",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x27",
+      "name": "ZYXDA",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x27",
+      "name": "ZDA",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x27",
+      "name": "YDA",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x27",
+      "name": "XDA",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x38",
+      "name": "ZD",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x38",
+      "name": "ZS",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x38",
+      "name": "YD",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x38",
+      "name": "YS",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x38",
+      "name": "XD",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x38",
+      "name": "XS",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x39",
+      "name": "IA",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x39",
+      "name": "DCLICK",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x39",
+      "name": "SCLICK",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x39",
+      "name": "SIGN",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x39",
+      "name": "Z",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x39",
+      "name": "Y",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x39",
+      "name": "X",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x3A",
+      "name": "LIR_CLICK",
+      "mask": "0x80"
+    }
+  ],
+  "notes": "Crate register names are shortened: CTRL1..CTRL6 = CTRL_REG1..CTRL_REG6, CTRL0 = CTRL_REG0, TEMP_CFG = TEMP_CFG_REG, STATUS = STATUS_REG, WHOAMI = WHO_AM_I. INT_COUNTER_REG (0x0E) is not defined."
+}
