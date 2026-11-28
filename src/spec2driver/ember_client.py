@@ -7,6 +7,7 @@ Every request goes: validate effort -> pre-flight token count (<= 195,000) -> bu
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import email.utils
 import hashlib
 import json
@@ -304,6 +305,7 @@ class EmberClient:
         http_client: httpx.AsyncClient | None = None,
         sleep: Callable[[float], Awaitable[Any]] = asyncio.sleep,
         jitter: Callable[[float], float] = _default_jitter,
+        warm_wait_s: float = 120.0,
     ):
         self.settings = settings
         self.ledger = ledger
@@ -313,6 +315,10 @@ class EmberClient:
         self._sleep = sleep
         self._jitter = jitter
         self._count_accepts_text: bool | None = None
+        # Cache warm-up gate: the first call for each static prefix runs alone so it writes the server-side
+        # prefix cache; concurrent siblings sharing that prefix wait for it, then read the cache.
+        self._prefix_warm: dict[str, asyncio.Event] = {}
+        self.warm_wait_s = warm_wait_s
 
     # ------------------------------------------------------------------ plumbing
 
@@ -449,8 +455,31 @@ class EmberClient:
             text = {"format": {"type": "json_schema", "name": schema_name or "structured_output",
                                "schema": json_schema, "strict": False}}
         kwargs = self.build_create_kwargs(effort=effort, input=input, max_output_tokens=max_out, text=text)
-        prompt_preview = summarize_input(input)
 
+        cache_key = kwargs.get("prompt_cache_key")
+        warm_event: asyncio.Event | None = None
+        if cache_key is not None:
+            existing = self._prefix_warm.get(cache_key)
+            if existing is None:
+                warm_event = self._prefix_warm[cache_key] = asyncio.Event()
+            elif not existing.is_set():
+                with contextlib.suppress(TimeoutError):
+                    await asyncio.wait_for(existing.wait(), timeout=self.warm_wait_s)
+        try:
+            return await self._create_response_inner(
+                kwargs=kwargs, text=text, input=input, chip_id=chip_id, stage=stage, effort=effort,
+                ingest_mode=ingest_mode, pages=pages, max_out=max_out, json_schema=json_schema,
+            )
+        finally:
+            if warm_event is not None:
+                warm_event.set()
+
+    async def _create_response_inner(
+        self, *, kwargs: dict[str, Any], text: dict[str, Any] | None, input: list[dict[str, Any]], chip_id: str,
+        stage: str, effort: str, ingest_mode: str, pages: list[int], max_out: int,
+        json_schema: dict[str, Any] | None,
+    ) -> EmberResponse:
+        prompt_preview = summarize_input(input)
         # 1. Free pre-flight count. Over the limit -> no reservation, no create call.
         preflight = await self.count_input_tokens(input=input, text=text)
         if preflight > PREFLIGHT_MAX_INPUT_TOKENS:

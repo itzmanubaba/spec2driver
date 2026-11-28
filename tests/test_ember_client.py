@@ -423,3 +423,34 @@ def test_possibly_billed_classification() -> None:
     assert possibly_billed(openai.APITimeoutError(request=req))
     assert not possibly_billed(_httpx.ConnectError("refused", request=req))
     assert not possibly_billed(ValueError("bad"))
+
+
+async def test_prefix_warm_gate_serializes_first_call(make) -> None:
+    import asyncio as _asyncio
+
+    from spec2driver.prompts import build_extraction_prefix
+
+    h = make()
+    events: list[str] = []
+
+    async def fake_inner(**kw):
+        tag = kw["chip_id"]
+        events.append(f"start:{tag}")
+        await _asyncio.sleep(0.05 if tag == "first" else 0.0)
+        events.append(f"end:{tag}")
+        return tag
+
+    h.client._create_response_inner = fake_inner  # type: ignore[method-assign]
+
+    def call(tag: str):
+        return h.client.create_response(
+            chip_id=tag, stage="extract", effort="low", pages=[1], ingest_mode="png",
+            input=[build_extraction_prefix(), {"role": "user", "content": [{"type": "input_text", "text": tag}]}],
+        )
+
+    first = _asyncio.create_task(call("first"))
+    await _asyncio.sleep(0)
+    rest = await _asyncio.gather(call("a"), call("b"))
+    assert await first == "first" and rest == ["a", "b"]
+    assert events.index("end:first") < events.index("start:a")
+    assert events.index("end:first") < events.index("start:b")
