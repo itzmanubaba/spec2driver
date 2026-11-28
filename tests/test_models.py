@@ -156,3 +156,12 @@ def test_hard_cap_cannot_exceed_safety_limit(tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("SPEC2DRIVER_HARD_CAP_USD", "9.99")
     with pytest.raises(ValueError):
         load_settings(tmp_path)
+
+
+def test_muse_api_key_alias(tmp_path, monkeypatch) -> None:
+    monkeypatch.delenv("MODEL_API_KEY", raising=False)
+    monkeypatch.delenv("MUSE_API_KEY", raising=False)
+    (tmp_path / ".env").write_text('MUSE_API_KEY="abc123"\n')
+    assert load_settings(tmp_path).model_api_key == "abc123"
+    (tmp_path / ".env").write_text('MUSE_API_KEY="abc123"\nMODEL_API_KEY=preferred\n')
+    assert load_settings(tmp_path).model_api_key == "preferred"

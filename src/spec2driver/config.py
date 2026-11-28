@@ -117,6 +117,8 @@ def load_settings(repo_root: Path | None = None) -> Settings:
     root = Path(repo_root) if repo_root is not None else REPO_ROOT
     env_file = parse_env_file(root / ".env")
     key = _lookup("MODEL_API_KEY", env_file, "").strip()
+    if key.lower() in PLACEHOLDER_KEYS:
+        key = _lookup("MUSE_API_KEY", env_file, "").strip()
     api_key = None if key.lower() in PLACEHOLDER_KEYS else key
     hard_cap = float(_lookup("SPEC2DRIVER_HARD_CAP_USD", env_file, str(DEFAULT_HARD_CAP_USD)))
     if hard_cap > DEFAULT_HARD_CAP_USD:
