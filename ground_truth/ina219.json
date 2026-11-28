@@ -1,0 +1,174 @@
+{
+  "chip_id": "ina219",
+  "part_number": "INA219",
+  "vendor": "Texas Instruments",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x40",
+      "0x41",
+      "0x42",
+      "0x43",
+      "0x44",
+      "0x45",
+      "0x46",
+      "0x47",
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B",
+      "0x4C",
+      "0x4D",
+      "0x4E",
+      "0x4F"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 16,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "CONFIGURATION",
+      "address": "0x00",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x399F",
+      "source_page": 19,
+      "description": "All-register reset, bus voltage range, PGA gain, ADC resolution/averaging, operating mode",
+      "fields": [
+        {
+          "name": "rst",
+          "msb": 15,
+          "lsb": 15,
+          "access": "RW",
+          "description": "Reset bit; self-clearing system reset"
+        },
+        {
+          "name": "brng",
+          "msb": 13,
+          "lsb": 13,
+          "access": "RW",
+          "description": "Bus voltage range: 0 = 16 V, 1 = 32 V FSR"
+        },
+        {
+          "name": "pg",
+          "msb": 12,
+          "lsb": 11,
+          "access": "RW",
+          "description": "PGA gain and range (shunt voltage only)"
+        },
+        {
+          "name": "badc",
+          "msb": 10,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Bus ADC resolution/averaging"
+        },
+        {
+          "name": "sadc",
+          "msb": 6,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Shunt ADC resolution/averaging"
+        },
+        {
+          "name": "mode",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Operating mode"
+        }
+      ]
+    },
+    {
+      "name": "SHUNT_VOLTAGE",
+      "address": "0x01",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 20,
+      "description": "Shunt voltage measurement data (two's complement, sign-extended per PGA setting, LSB 10 uV)",
+      "fields": []
+    },
+    {
+      "name": "BUS_VOLTAGE",
+      "address": "0x02",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 23,
+      "description": "Bus voltage measurement data (LSB 4 mV)",
+      "fields": [
+        {
+          "name": "bd",
+          "msb": 15,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Bus voltage BD12..BD0"
+        },
+        {
+          "name": "cnvr",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Conversion ready"
+        },
+        {
+          "name": "ovf",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Math overflow flag"
+        }
+      ]
+    },
+    {
+      "name": "POWER",
+      "address": "0x03",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 23,
+      "description": "Power measurement data (scaled by calibration)",
+      "fields": []
+    },
+    {
+      "name": "CURRENT",
+      "address": "0x04",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 23,
+      "description": "Current through the shunt resistor (two's complement, scaled by calibration)",
+      "fields": []
+    },
+    {
+      "name": "CALIBRATION",
+      "address": "0x05",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x0000",
+      "source_page": 23,
+      "description": "Full-scale range and LSB of current and power measurements (FS0 is void, always 0)",
+      "fields": [
+        {
+          "name": "fs",
+          "msb": 15,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Calibration value FS15..FS1"
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x00",
+      "value": "0x399F",
+      "source_page": 19
+    }
+  ]
+}
