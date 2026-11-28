@@ -29,7 +29,7 @@
   ```bash
   pytest -q tests/test_ledger.py tests/test_ember_client.py
   ```
-- [ ] **Live Connectivity Check (requires `MODEL_API_KEY` in `.env`):** Run a 1-call ping verifying `muse-ember-1.0`, `usage.input_tokens`, `usage.output_tokens`, and `traces/trace.jsonl` write.
+- [x] **Live Connectivity Check (requires `MODEL_API_KEY` in `.env`):** Run a 1-call ping verifying `muse-ember-1.0`, `usage.input_tokens`, `usage.output_tokens`, and `traces/trace.jsonl` write.
 
 ---
 

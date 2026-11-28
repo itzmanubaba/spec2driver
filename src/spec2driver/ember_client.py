@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import email.utils
+import hashlib
 import json
 import random
 import re
@@ -26,10 +27,12 @@ from spec2driver.models import Effort, Stage, TraceRecord
 # Hard limit published by Meta for muse-ember-1.0.
 MAX_OUTPUT_TOKENS_LIMIT = 524_288
 # The only keyword arguments ever sent to `responses.create`. Anything else is a bug.
-ALLOWED_CREATE_KWARGS = frozenset({"model", "input", "reasoning", "store", "max_output_tokens", "text"})
+ALLOWED_CREATE_KWARGS = frozenset(
+    {"model", "input", "reasoning", "store", "max_output_tokens", "text", "prompt_cache_key"}
+)
 FORBIDDEN_CREATE_KWARGS = frozenset(
     {"stop", "logit_bias", "logprobs", "top_logprobs", "truncation", "temperature", "top_p",
-     "prompt_cache_retention", "prompt_cache_key", "previous_response_id"}
+     "prompt_cache_retention", "previous_response_id"}
 )
 RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
 MAX_RETRIES = 4
@@ -89,6 +92,7 @@ class EmberResponse:
     latency_ms: int
     preflight_input_tokens: int
     trace: TraceRecord | None = None
+    raw_usage: dict[str, Any] | None = None
 
 
 # --------------------------------------------------------------------------- helpers
@@ -232,6 +236,31 @@ def extract_usage(response: Any) -> EmberUsage | None:
     )
 
 
+def prefix_cache_key(input: list[dict[str, Any]]) -> str | None:
+    """Routing hint for Meta's automatic prefix cache (documented, routing-only: requests sharing a key land on
+    the same backend; the hit itself still requires a byte-identical prefix). Derived ONLY from the static
+    developer/system prefix message, so it is identical for every call sharing that prefix and never contains
+    chip-specific data."""
+    if not input or not isinstance(input[0], dict) or input[0].get("role") not in {"developer", "system"}:
+        return None
+    blob = json.dumps(input[0], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return "s2d-" + hashlib.sha256(blob).hexdigest()[:24]
+
+
+def raw_usage_dict(response: Any) -> dict[str, Any] | None:
+    """Raw usage object as returned by the server (for diagnostics; never used for billing)."""
+    usage = getattr(response, "usage", None)
+    if usage is None:
+        return None
+    if isinstance(usage, dict):
+        return usage
+    dump = getattr(usage, "model_dump", None)
+    try:
+        return dump() if callable(dump) else None
+    except Exception:
+        return None
+
+
 def _output_text(response: Any) -> str:
     try:
         text = getattr(response, "output_text", None)
@@ -371,6 +400,9 @@ class EmberClient:
         }
         if text is not None:
             kwargs["text"] = text
+        cache_key = prefix_cache_key(input)
+        if cache_key is not None:
+            kwargs["prompt_cache_key"] = cache_key
         extra = set(kwargs) - ALLOWED_CREATE_KWARGS
         if extra or set(kwargs) & FORBIDDEN_CREATE_KWARGS:
             raise AssertionError(f"refusing to send unsupported parameters to responses.create: {sorted(extra)}")
@@ -478,6 +510,7 @@ class EmberClient:
             latency_ms=latency_ms,
             preflight_input_tokens=preflight,
             trace=trace,
+            raw_usage=raw_usage_dict(response),
         )
 
     async def aclose(self) -> None:

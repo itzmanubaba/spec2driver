@@ -286,8 +286,12 @@ async def test_missing_api_key_raises_clearly(make):
 def test_kwargs_allowlist_enforced(make):
     h = make()
     kw = h.client.build_create_kwargs(effort="xhigh", input=INPUT, max_output_tokens=10, text=None)
-    assert set(kw) == {"model", "input", "reasoning", "store", "max_output_tokens"}
+    expected = {"model", "input", "reasoning", "store", "max_output_tokens"}
+    if INPUT and INPUT[0].get("role") in {"developer", "system"}:
+        expected.add("prompt_cache_key")
+    assert set(kw) == expected
     assert ALLOWED_CREATE_KWARGS.isdisjoint(FORBIDDEN_CREATE_KWARGS)
+    assert "prompt_cache_retention" in FORBIDDEN_CREATE_KWARGS
 
 
 # ----------------------------------------------------------------------------- retries
@@ -389,3 +393,18 @@ async def test_aclose_does_not_close_injected_client(make):
     await h.client.aclose()
     assert not h.http.is_closed
     await h.http.aclose()
+
+
+def test_prefix_cache_key_static_and_prefix_only() -> None:
+    from spec2driver.ember_client import prefix_cache_key
+    from spec2driver.prompts import build_extraction_prefix, build_triage_prefix
+
+    def user(t: str) -> dict:
+        return {"role": "user", "content": [{"type": "input_text", "text": t}]}
+
+    a = prefix_cache_key([build_extraction_prefix(), user("chip bme280 pages 27-30")])
+    b = prefix_cache_key([build_extraction_prefix(), user("chip ina219 pages 19-23")])
+    c = prefix_cache_key([build_triage_prefix(), user("chip bme280")])
+    assert a == b and a != c and a is not None and a.startswith("s2d-")
+    assert "bme280" not in a
+    assert prefix_cache_key([user("no prefix")]) is None
