@@ -360,3 +360,14 @@ def test_dashboard_renders_without_tty() -> None:
 def test_tokens_saved_formula() -> None:
     assert tokens_saved_usd(1_000_000) == pytest.approx(0.096)
     assert tokens_saved_usd(0) == 0.0
+
+
+def test_demo_and_production_use_separate_cargo_targets(tmp_path: Path) -> None:
+    from spec2driver.cli import cargo_target_for
+    from spec2driver.config import load_settings
+
+    settings = load_settings(tmp_path)
+    prod = cargo_target_for(settings, settings.generated_crates_dir)
+    demo = cargo_target_for(settings, tmp_path / "demo_output" / "generated_crates")
+    assert prod == settings.cargo_target_dir
+    assert demo == tmp_path / "demo_output" / "cargo_target" and demo != prod

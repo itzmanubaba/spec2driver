@@ -271,6 +271,14 @@ def _gate1b_members(crates_dir: Path, work_dir: Path) -> set[str]:
     return members
 
 
+def cargo_target_for(settings: Any, crates_dir: Path) -> Path:
+    """Separate Cargo target dir per crate tree. Demo and production crates share package names
+    (`spec2driver-<chip>`); sharing one target dir lets cargo reuse a stale same-named binary."""
+    if Path(crates_dir).resolve() == Path(settings.generated_crates_dir).resolve():
+        return Path(settings.cargo_target_dir)
+    return Path(crates_dir).parent / "cargo_target"
+
+
 def build_deps(
     settings: Any,
     client: Any,
@@ -287,6 +295,7 @@ def build_deps(
     from spec2driver.pipeline import ChipJob, PipelineDeps, make_heal_dep
 
     mode = settings.ingest_mode
+    target_dir = cargo_target_for(settings, crates_dir)
 
     async def triage_dep(job: ChipJob) -> TriageResult:
         return await triage.triage_chip(
@@ -302,7 +311,7 @@ def build_deps(
         )
 
     async def verify_dep(chip_id: str, ir: Any, crate_dir: Path) -> VerifyReport:
-        return await verifier.averify_chip(chip_id, ir, crate_dir, cargo_target_dir=settings.cargo_target_dir)
+        return await verifier.averify_chip(chip_id, ir, crate_dir, cargo_target_dir=target_dir)
 
     async def page_count_dep(job: ChipJob) -> int:
         info = await asyncio.to_thread(pdf_tools.get_pdf_info, job.pdf_path)
@@ -682,7 +691,7 @@ def verify(
     members = _workspace_members(ws)
     env = dict(os.environ)
     settings = _load_settings_or_exit(root)
-    env.setdefault("CARGO_TARGET_DIR", str(settings.cargo_target_dir))
+    env["CARGO_TARGET_DIR"] = str(cargo_target_for(settings, ws))
     cmd = ["cargo", "test", "--workspace", "--no-fail-fast", "--manifest-path", str(manifest)]
     console.print(f"[dim]$ {' '.join(cmd)}[/dim]")
     try:
