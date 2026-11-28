@@ -1,0 +1,661 @@
+{
+  "chip_id": "ds3231",
+  "part_number": "DS3231",
+  "vendor": "Analog Devices / Maxim",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x68"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "SECONDS",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 11,
+      "description": "Seconds, BCD 00-59.",
+      "fields": [
+        {
+          "name": "ten_seconds",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "seconds",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "MINUTES",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 11,
+      "description": "Minutes, BCD 00-59.",
+      "fields": [
+        {
+          "name": "ten_minutes",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "minutes",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "HOURS",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 11,
+      "description": "Hours, BCD; bit 6 selects 12/24-hour mode.",
+      "fields": [
+        {
+          "name": "mode_12_24",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "am_pm_20_hour",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "ten_hour",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "hour",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "DAY",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x01",
+      "source_page": 11,
+      "description": "Day of week 1-7.",
+      "fields": [
+        {
+          "name": "day",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "DATE",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x01",
+      "source_page": 11,
+      "description": "Date, BCD 01-31.",
+      "fields": [
+        {
+          "name": "ten_date",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "date",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "MONTH_CENTURY",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x01",
+      "source_page": 11,
+      "description": "Month BCD 01-12 and century bit.",
+      "fields": [
+        {
+          "name": "century",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "ten_month",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "month",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "YEAR",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 11,
+      "description": "Year, BCD 00-99.",
+      "fields": [
+        {
+          "name": "ten_year",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "year",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ALARM1_SECONDS",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 1 seconds and mask bit A1M1.",
+      "fields": [
+        {
+          "name": "a1m1",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "ten_seconds",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "seconds",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ALARM1_MINUTES",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 1 minutes and mask bit A1M2.",
+      "fields": [
+        {
+          "name": "a1m2",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "ten_minutes",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "minutes",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ALARM1_HOURS",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 1 hours and mask bit A1M3.",
+      "fields": [
+        {
+          "name": "a1m3",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "mode_12_24",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "am_pm_20_hour",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "ten_hour",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "hour",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ALARM1_DAY_DATE",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 1 day/date, DY/DT select and mask bit A1M4.",
+      "fields": [
+        {
+          "name": "a1m4",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "dy_dt",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "ten_date",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "day_date",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ALARM2_MINUTES",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 2 minutes and mask bit A2M2.",
+      "fields": [
+        {
+          "name": "a2m2",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "ten_minutes",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "minutes",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ALARM2_HOURS",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 2 hours and mask bit A2M3.",
+      "fields": [
+        {
+          "name": "a2m3",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "mode_12_24",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "am_pm_20_hour",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "ten_hour",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "hour",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ALARM2_DAY_DATE",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 2 day/date, DY/DT select and mask bit A2M4.",
+      "fields": [
+        {
+          "name": "a2m4",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "dy_dt",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "ten_date",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "day_date",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "CONTROL",
+      "address": "0x0E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x1C",
+      "source_page": 13,
+      "description": "Control register (POR 0x1C).",
+      "fields": [
+        {
+          "name": "eosc",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "bbsqw",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "conv",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "rs",
+          "msb": 4,
+          "lsb": 3,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "intcn",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "a2ie",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "a1ie",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 14,
+      "description": "Control/status register (POR 1000 1XXX: bits 2:0 undefined, so no fixed reset value).",
+      "fields": [
+        {
+          "name": "osf",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "en32khz",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "bsy",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "a2f",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "a1f",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "AGING_OFFSET",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "Aging offset, two's complement.",
+      "fields": [
+        {
+          "name": "sign",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "data",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "TEMP_MSB",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 15,
+      "description": "Temperature integer part, two's complement (0 degC after power reset).",
+      "fields": [
+        {
+          "name": "sign",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "data",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RO",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "TEMP_LSB",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 15,
+      "description": "Temperature fractional part (0.25 degC steps) in bits 7:6.",
+      "fields": [
+        {
+          "name": "data",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RO",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x0E",
+      "value": "0x1C",
+      "source_page": 13
+    },
+    {
+      "op": "write",
+      "register_address": "0x0F",
+      "value": "0x08",
+      "source_page": 14
+    }
+  ]
+}
