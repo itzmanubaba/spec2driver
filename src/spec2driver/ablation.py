@@ -443,7 +443,7 @@ def summarize_ablation(
         else:
             casc_wall += w
 
-    records = list(trace_records)
+    records = benchmark.production_records(list(trace_records), benchmark.load_demo_windows(root))
     ablation = benchmark.build_ablation(
         chips=chip_list,
         records=records,

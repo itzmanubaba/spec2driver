@@ -1,0 +1,9 @@
+{
+  "windows": [
+    {
+      "start_utc": "2026-11-28T15:59:20.000Z",
+      "end_utc": "2026-11-28T16:01:44.000Z",
+      "note": "spec2driver run --demo --inject-demo-fault (Wave 4 live self-heal). Reconstructed: demo log mtime 16:01:43Z minus reported elapsed 142.3s; every record in this window is a demo-take record."
+    }
+  ]
+}

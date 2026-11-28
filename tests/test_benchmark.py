@@ -150,3 +150,14 @@ def test_spend_summary_and_ablation(sample_ir_dict: dict[str, Any]) -> None:
     )
     assert abl.baseline_cost_usd == pytest.approx(0.08) and abl.cascade_cost_usd == pytest.approx(0.03)
     assert abl.cost_reduction_x == pytest.approx(2.67)
+
+
+def test_production_records_excludes_demo_windows(tmp_path) -> None:
+    from spec2driver.benchmark import load_demo_windows, production_records, record_demo_window
+
+    a = _rec("bme280", "extract", 10, 0, 1, 0.01).model_copy(update={"timestamp_utc": "2026-11-28T10:00:00.000Z"})
+    b = _rec("bme280", "extract", 10, 0, 1, 0.02).model_copy(update={"timestamp_utc": "2026-11-28T11:00:30.000Z"})
+    record_demo_window(tmp_path, "2026-11-28T11:00:00.000Z", "2026-11-28T11:01:00.000Z", "demo")
+    kept = production_records([a, b], load_demo_windows(tmp_path))
+    assert [r.cost_usd for r in kept] == [0.01]
+    assert load_demo_windows(tmp_path / "none") == []

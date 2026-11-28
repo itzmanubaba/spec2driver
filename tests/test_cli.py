@@ -57,10 +57,12 @@ def test_help_lists_all_commands(runner: CliRunner) -> None:
         assert cmd in res.output
 
 
-def test_ablation_is_registered_stub(runner: CliRunner, tmp_root: Path) -> None:
-    res = _invoke(runner, tmp_root, "ablation")
+def test_ablation_without_key_refuses(runner: CliRunner, tmp_root: Path, monkeypatch) -> None:
+    monkeypatch.delenv("MODEL_API_KEY", raising=False)
+    monkeypatch.delenv("MUSE_API_KEY", raising=False)
+    res = _invoke(runner, tmp_root, "ablation", "--estimate-only")
     assert res.exit_code != 0
-    assert "Wave 5" in res.output
+    assert "MODEL_API_KEY" in res.output
 
 
 # --------------------------------------------------------------------------- budget

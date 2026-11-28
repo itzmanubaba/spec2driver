@@ -199,3 +199,31 @@ def dump_json(path: Path, data: dict) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)
+
+
+# --------------------------------------------------------------------------- demo-run exclusion
+
+DEMO_RUNS_FILE = Path("traces") / "demo_runs.json"
+
+
+def load_demo_windows(root: Path) -> list[tuple[str, str]]:
+    """UTC [start, end] windows of `spec2driver run --demo` takes. Demo takes re-pay the demo chips under the
+    same chip ids, so per-chip PRODUCTION costs (ablation cascade arm, README per-chip tables) exclude them.
+    Total spend always includes every call."""
+    path = Path(root) / DEMO_RUNS_FILE
+    if not path.is_file():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return [(w["start_utc"], w["end_utc"]) for w in data.get("windows", [])]
+
+
+def record_demo_window(root: Path, start_utc: str, end_utc: str, note: str = "") -> None:
+    path = Path(root) / DEMO_RUNS_FILE
+    data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"windows": []}
+    data["windows"].append({"start_utc": start_utc, "end_utc": end_utc, "note": note})
+    dump_json(path, data)
+
+
+def production_records(records: list[TraceRecord], windows: list[tuple[str, str]]) -> list[TraceRecord]:
+    # ISO-8601 UTC strings with a fixed format compare correctly as strings.
+    return [r for r in records if not any(start <= r.timestamp_utc <= end for start, end in windows)]

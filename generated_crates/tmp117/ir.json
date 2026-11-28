@@ -1,0 +1,255 @@
+{
+  "chip_id": "tmp117",
+  "part_number": "TMP117",
+  "vendor": "Texas Instruments",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 16,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0x0F",
+    "expected_value": "0x0117",
+    "source_page": 25
+  },
+  "registers": [
+    {
+      "name": "POINTER",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": "0x00",
+      "source_page": 20,
+      "description": "8-bit pointer register used to address a given data register.",
+      "fields": [
+        {
+          "name": "register_pointer",
+          "msb": 3,
+          "lsb": 0,
+          "access": "WO",
+          "description": "Register pointer low bits selecting the data register."
+        }
+      ]
+    },
+    {
+      "name": "CONFIGURATION",
+      "address": "0x01",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x0220",
+      "source_page": 27,
+      "description": "Configuration register for conversion mode, averaging and alert behavior.",
+      "fields": [
+        {
+          "name": "high_alert",
+          "msb": 15,
+          "lsb": 15,
+          "access": "RO",
+          "description": "High alert flag."
+        },
+        {
+          "name": "low_alert",
+          "msb": 14,
+          "lsb": 14,
+          "access": "RO",
+          "description": "Low alert flag."
+        },
+        {
+          "name": "data_ready",
+          "msb": 13,
+          "lsb": 13,
+          "access": "RO",
+          "description": "Data ready flag."
+        },
+        {
+          "name": "eeprom_busy",
+          "msb": 12,
+          "lsb": 12,
+          "access": "RO",
+          "description": "EEPROM busy flag."
+        },
+        {
+          "name": "mod_",
+          "msb": 11,
+          "lsb": 10,
+          "access": "RW",
+          "description": "Conversion mode selection."
+        },
+        {
+          "name": "conv",
+          "msb": 9,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Conversion cycle time selection."
+        },
+        {
+          "name": "avg",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Conversion averaging modes."
+        },
+        {
+          "name": "t_na",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Therm or alert mode select."
+        },
+        {
+          "name": "pol",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Alert pin polarity bit."
+        },
+        {
+          "name": "dr_alert",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Alert pin select bit."
+        },
+        {
+          "name": "soft_reset",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Software reset."
+        }
+      ]
+    },
+    {
+      "name": "HIGH_LIMIT",
+      "address": "0x02",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x6000",
+      "source_page": 29,
+      "description": "High limit for comparison with the temperature result.",
+      "fields": []
+    },
+    {
+      "name": "LOW_LIMIT",
+      "address": "0x03",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x8000",
+      "source_page": 29,
+      "description": "Low limit for comparison with the temperature result.",
+      "fields": []
+    },
+    {
+      "name": "EEPROM_UNLOCK",
+      "address": "0x04",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x0000",
+      "source_page": 30,
+      "description": "EEPROM unlock and busy status register.",
+      "fields": [
+        {
+          "name": "eun",
+          "msb": 15,
+          "lsb": 15,
+          "access": "RW",
+          "description": "EEPROM unlock."
+        },
+        {
+          "name": "eeprom_busy",
+          "msb": 14,
+          "lsb": 14,
+          "access": "RO",
+          "description": "EEPROM busy flag."
+        }
+      ]
+    },
+    {
+      "name": "EEPROM1",
+      "address": "0x05",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 30,
+      "description": "EEPROM1 scratch pad for general-purpose data.",
+      "fields": []
+    },
+    {
+      "name": "EEPROM2",
+      "address": "0x06",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 31,
+      "description": "EEPROM2 scratch pad for general-purpose data.",
+      "fields": []
+    },
+    {
+      "name": "TEMPERATURE_OFFSET",
+      "address": "0x07",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x0000",
+      "source_page": 31,
+      "description": "User-defined temperature offset for system calibration.",
+      "fields": []
+    },
+    {
+      "name": "EEPROM3",
+      "address": "0x08",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 32,
+      "description": "EEPROM3 scratch pad for general-purpose data.",
+      "fields": []
+    },
+    {
+      "name": "DEVICE_ID",
+      "address": "0x0F",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0117",
+      "source_page": 32,
+      "description": "Device ID and revision register.",
+      "fields": [
+        {
+          "name": "rev",
+          "msb": 15,
+          "lsb": 12,
+          "access": "RO",
+          "description": "Revision number."
+        },
+        {
+          "name": "did",
+          "msb": 11,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Device ID."
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x0F",
+      "value": "0x0117",
+      "source_page": 25
+    },
+    {
+      "op": "write",
+      "register_address": "0x01",
+      "value": "0x0220",
+      "source_page": 27
+    }
+  ]
+}

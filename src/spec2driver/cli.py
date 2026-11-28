@@ -533,11 +533,20 @@ def run(
         work_dir, crates_dir = settings.work_dir, settings.generated_crates_dir
         failed_dir = settings.failed_crates_dir
     fault_chips = frozenset({sel.jobs[0].chip_id}) if inject_demo_fault else frozenset()
-    outcomes, _dash, summary = asyncio.run(_run_jobs_live(
-        settings, sel.jobs, work_dir=work_dir, crates_dir=crates_dir, failed_dir=failed_dir,
-        concurrency=concurrency, force=force, fault_chips=fault_chips,
-        title="spec2driver run --demo" if demo else "spec2driver run",
-    ))
+    from spec2driver.benchmark import record_demo_window
+    from spec2driver.ledger import utc_now_iso
+
+    started = utc_now_iso()
+    try:
+        outcomes, _dash, summary = asyncio.run(_run_jobs_live(
+            settings, sel.jobs, work_dir=work_dir, crates_dir=crates_dir, failed_dir=failed_dir,
+            concurrency=concurrency, force=force, fault_chips=fault_chips,
+            title="spec2driver run --demo" if demo else "spec2driver run",
+        ))
+    finally:
+        if demo:
+            record_demo_window(root, started, utc_now_iso(), "spec2driver run --demo"
+                               + (" --inject-demo-fault" if inject_demo_fault else ""))
     _print_spend(summary)
     raise typer.Exit(_print_outcomes(outcomes))
 
@@ -817,10 +826,79 @@ def bench(ctx: typer.Context) -> None:
 # --------------------------------------------------------------------------- ablation
 
 
+ABLATION_CHIPS = "bme280,ina219,ads1115,mpu6050,mcp23017"
+
+
 @app.command()
-def ablation(ctx: typer.Context) -> None:
-    """Cascade vs All-xhigh cost/accuracy ablation (5 chips). Not implemented yet."""
-    raise _fail("ablation runner lands in Wave 5 (not implemented yet); no API calls were made", code=2)
+def ablation(
+    ctx: typer.Context,
+    chips: Annotated[str, typer.Option("--chips", help="Comma-separated chip ids (spec 06: 5 chips).")] = ABLATION_CHIPS,
+    manifest: Annotated[Path, typer.Option("--manifest")] = DEFAULT_MANIFEST,
+    estimate_only: Annotated[bool, typer.Option("--estimate-only", help="Free pre-flight pricing only.")] = False,
+    force: Annotated[bool, typer.Option("--force", help="Ignore baseline checkpoints and re-pay.")] = False,
+    concurrency: Annotated[int, typer.Option("--concurrency", min=1, max=12)] = 6,
+) -> None:
+    """Cascade vs All-xhigh/no-triage ablation: free estimate -> capped ($1.50) baseline run -> report."""
+    import json as _json
+
+    from spec2driver import ablation as abl
+    from spec2driver.benchmark import read_trace
+    from spec2driver.ember_client import EmberClient
+    from spec2driver.ledger import BudgetLedger
+    from spec2driver.models import BenchmarkReport
+
+    root = _root(ctx)
+    settings = _load_settings_or_exit(root)
+    if not settings.has_api_key:
+        raise _fail("MODEL_API_KEY is not set; ablation needs live calls", code=2)
+    chip_list = [c.strip() for c in chips.split(",") if c.strip()]
+    sel = select_chips(root, _load_manifest(_resolve_manifest(root, manifest)), chips=chip_list)
+    for chip_id, why in sel.skipped:
+        err_console.print(f"[yellow]skipping {chip_id}[/yellow]: {why}")
+    if not sel.jobs:
+        raise _fail("no runnable chips selected")
+
+    async def _go() -> tuple[Any, Any]:
+        ledger = BudgetLedger(settings.ledger_db, settings.trace_jsonl, settings.hard_cap_usd)
+        async with EmberClient(settings, ledger) as client:
+            est = await abl.estimate_baseline(client, sel.jobs, mode=settings.ingest_mode)
+            if estimate_only:
+                return est, None
+            res = await abl.run_baseline(client, sel.jobs, work_dir=settings.work_dir, mode=settings.ingest_mode,
+                                         ledger=ledger, force=force, concurrency=concurrency)
+            return est, res
+
+    try:
+        est, res = asyncio.run(_go())
+    except abl.AblationBudgetError as exc:
+        raise _fail(str(exc), code=2) from exc
+    console.print(f"baseline estimate: ${est.total_est_cost_usd:.4f} for {len(est.chips)} chips "
+                  f"({est.total_input_tokens:,} input tokens; cap ${abl.config.ABLATION_BUDGET_CAP_USD:.2f})")
+    if res is None:
+        return
+    for c in res.chips:
+        console.print(f"  {c.chip_id:10} {c.status:18} chunks {c.chunks_done}/{c.chunks_total}  {c.wall_s:6.1f}s"
+                      + (f"  {c.error}" if c.error else ""))
+    abl_block, extras = abl.summarize_ablation(root=root, chips=[j.chip_id for j in sel.jobs],
+                                               trace_records=read_trace(settings.trace_jsonl),
+                                               ground_truth_dir=settings.ground_truth_dir)
+    out_path = settings.traces_dir / "benchmark_report.json"
+    if out_path.is_file():
+        report = _json.loads(out_path.read_text(encoding="utf-8"))
+        report["ablation"] = abl_block.model_dump()
+        BenchmarkReport.model_validate(report)
+        from spec2driver.benchmark import dump_json
+
+        dump_json(out_path, report)
+        dump_json(settings.traces_dir / "ablation_tokens.json", extras)
+        console.print(f"updated {out_path}")
+    else:
+        err_console.print("[yellow]no benchmark_report.json yet; run `spec2driver bench` then re-run ablation "
+                          "(baseline checkpoints are reused, no re-spend)[/yellow]")
+    a = abl_block
+    console.print(f"baseline ${a.baseline_cost_usd:.4f} vs cascade ${a.cascade_cost_usd:.4f} -> "
+                  f"{a.cost_reduction_x:.2f}x cheaper; reg F1 {a.baseline_register_f1:.3f} vs "
+                  f"{a.cascade_register_f1:.3f}; bitfield F1 {a.baseline_bitfield_f1:.3f} vs {a.cascade_bitfield_f1:.3f}")
 
 
 # --------------------------------------------------------------------------- budget

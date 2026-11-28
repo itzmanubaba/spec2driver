@@ -1,0 +1,280 @@
+{
+  "chip_id": "ina226",
+  "part_number": "INA226",
+  "vendor": "Texas Instruments",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x40",
+      "0x41",
+      "0x42",
+      "0x43",
+      "0x44",
+      "0x45",
+      "0x46",
+      "0x47",
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B",
+      "0x4C",
+      "0x4D",
+      "0x4E",
+      "0x4F"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 16,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0xFE",
+    "expected_value": "0x5449",
+    "source_page": 22
+  },
+  "registers": [
+    {
+      "name": "CONFIGURATION",
+      "address": "0x00",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x4127",
+      "source_page": 22,
+      "description": "All-register reset, shunt and bus conversion times, averaging and operating mode.",
+      "fields": [
+        {
+          "name": "rst",
+          "msb": 15,
+          "lsb": 15,
+          "access": "WO",
+          "description": "Reset bit, setting to 1 generates a system reset."
+        },
+        {
+          "name": "avg",
+          "msb": 11,
+          "lsb": 9,
+          "access": "RW",
+          "description": "Averaging mode number of samples collected and averaged."
+        },
+        {
+          "name": "vbusct",
+          "msb": 8,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Bus voltage conversion time."
+        },
+        {
+          "name": "vshct",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Shunt voltage conversion time."
+        },
+        {
+          "name": "mode",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Operating mode, continuous, triggered or power-down."
+        }
+      ]
+    },
+    {
+      "name": "SHUNT_VOLTAGE",
+      "address": "0x01",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 24,
+      "description": "Shunt voltage measurement data in two's complement format.",
+      "fields": []
+    },
+    {
+      "name": "BUS_VOLTAGE",
+      "address": "0x02",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 24,
+      "description": "Bus voltage measurement data.",
+      "fields": []
+    },
+    {
+      "name": "POWER",
+      "address": "0x03",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 26,
+      "description": "Calculated power being delivered to the load.",
+      "fields": []
+    },
+    {
+      "name": "CURRENT",
+      "address": "0x04",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 26,
+      "description": "Calculated current flowing through the shunt resistor.",
+      "fields": []
+    },
+    {
+      "name": "CALIBRATION",
+      "address": "0x05",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x0000",
+      "source_page": 26,
+      "description": "Sets full-scale range and LSB of current and power measurements.",
+      "fields": []
+    },
+    {
+      "name": "MASK_ENABLE",
+      "address": "0x06",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x0000",
+      "source_page": 27,
+      "description": "Mask/Enable register for alert functions, flags, polarity and latch.",
+      "fields": [
+        {
+          "name": "sol",
+          "msb": 15,
+          "lsb": 15,
+          "access": "RW",
+          "description": "Shunt voltage over-voltage alert enable."
+        },
+        {
+          "name": "sul",
+          "msb": 14,
+          "lsb": 14,
+          "access": "RW",
+          "description": "Shunt voltage under-voltage alert enable."
+        },
+        {
+          "name": "bol",
+          "msb": 13,
+          "lsb": 13,
+          "access": "RW",
+          "description": "Bus voltage over-voltage alert enable."
+        },
+        {
+          "name": "bul",
+          "msb": 12,
+          "lsb": 12,
+          "access": "RW",
+          "description": "Bus voltage under-voltage alert enable."
+        },
+        {
+          "name": "pol",
+          "msb": 11,
+          "lsb": 11,
+          "access": "RW",
+          "description": "Power over-limit alert enable."
+        },
+        {
+          "name": "cnvr",
+          "msb": 10,
+          "lsb": 10,
+          "access": "RW",
+          "description": "Conversion ready alert enable."
+        },
+        {
+          "name": "aff",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Alert function flag."
+        },
+        {
+          "name": "cvrf",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Conversion ready flag."
+        },
+        {
+          "name": "ovf",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Math overflow flag."
+        },
+        {
+          "name": "apol",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Alert pin polarity."
+        },
+        {
+          "name": "len",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Alert latch enable."
+        }
+      ]
+    },
+    {
+      "name": "ALERT_LIMIT",
+      "address": "0x07",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x0000",
+      "source_page": 28,
+      "description": "Alert limit value used for comparison to the selected register.",
+      "fields": []
+    },
+    {
+      "name": "MANUFACTURER_ID",
+      "address": "0xFE",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x5449",
+      "source_page": 22,
+      "description": "Unique manufacturer identification number.",
+      "fields": []
+    },
+    {
+      "name": "DIE_ID",
+      "address": "0xFF",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 28,
+      "description": "Device identification and die revision identification.",
+      "fields": [
+        {
+          "name": "did",
+          "msb": 15,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Device identification bits."
+        },
+        {
+          "name": "rid",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Die revision identification bits."
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0xFE",
+      "value": "0x5449",
+      "source_page": 22
+    },
+    {
+      "op": "write",
+      "register_address": "0x00",
+      "value": "0x4127",
+      "source_page": 22
+    }
+  ]
+}

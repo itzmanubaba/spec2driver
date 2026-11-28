@@ -108,6 +108,7 @@ class Artifacts:
     root: Path
     report: BenchmarkReport | None = None
     trace: list[TraceRecord] | None = None
+    prod_trace: list[TraceRecord] | None = None  # trace minus `run --demo` windows
     manifest: dict[str, dict] = field(default_factory=dict)
     chips: dict[str, ChipArtifacts] = field(default_factory=dict)
     missing: list[str] = field(default_factory=list)
@@ -148,6 +149,9 @@ def load_artifacts(root: Path) -> Artifacts:
             raise RenderError(f"invalid artifact {_rel(root, trace_path)}: {exc}") from exc
         if records:
             art.trace = records
+            from spec2driver.benchmark import load_demo_windows, production_records
+
+            art.prod_trace = production_records(records, load_demo_windows(root))
         else:
             art.missing.append(f"{_rel(root, trace_path)} (file has no records)")
     else:
@@ -282,7 +286,7 @@ def table_spend(groups: list[tuple[str, Agg]], label: str, total_cost: float) ->
 
 def table_corpus(art: Artifacts) -> str:
     assert art.trace is not None
-    cost_by_chip = aggregate((r for r in art.trace if r.stage in PRODUCTION_STAGES), lambda r: r.chip_id)
+    cost_by_chip = aggregate((r for r in (art.prod_trace or []) if r.stage in PRODUCTION_STAGES), lambda r: r.chip_id)
     failed = set(art.report.corpus_summary.failed_chips) if art.report else set()
     rows = []
     for cid in sorted(art.chips):
@@ -448,7 +452,7 @@ def build_context(art: Artifacts) -> Context:
             }
         )
         v["table:gate3"] = table_gate3(report)
-        v["table:ablation"] = table_ablation(report, trace)
+        v["table:ablation"] = table_ablation(report, art.prod_trace)
     else:
         ctx.missing_namespaces |= {"report", "corpus", "gate3", "table:gate3", "table:ablation"}
 
@@ -488,7 +492,7 @@ def build_context(art: Artifacts) -> Context:
 
     if report is not None and trace is not None:
         cs = report.corpus_summary
-        prod = [r for r in trace if r.stage in PRODUCTION_STAGES]
+        prod = [r for r in (art.prod_trace or []) if r.stage in PRODUCTION_STAGES]
         prod_cost = sum(r.cost_usd for r in prod)
         v.update(
             {

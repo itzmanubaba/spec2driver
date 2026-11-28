@@ -1,0 +1,133 @@
+{
+  "chip_id": "tmp102",
+  "part_number": "TMP102",
+  "vendor": "Texas Instruments",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 16,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "TEMPERATURE",
+      "address": "0x00",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 8,
+      "description": "Read-only temperature register storing the most recent conversion result.",
+      "fields": []
+    },
+    {
+      "name": "CONFIGURATION",
+      "address": "0x01",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x60A0",
+      "source_page": 17,
+      "description": "Operational modes, fault queue, polarity and conversion settings.",
+      "fields": [
+        {
+          "name": "os",
+          "msb": 15,
+          "lsb": 15,
+          "access": "RW",
+          "description": "One-shot conversion control."
+        },
+        {
+          "name": "resolution",
+          "msb": 14,
+          "lsb": 13,
+          "access": "RO",
+          "description": "Converter resolution, read-only."
+        },
+        {
+          "name": "f",
+          "msb": 12,
+          "lsb": 11,
+          "access": "RW",
+          "description": "Fault queue consecutive faults setting."
+        },
+        {
+          "name": "pol",
+          "msb": 10,
+          "lsb": 10,
+          "access": "RW",
+          "description": "Alert pin polarity."
+        },
+        {
+          "name": "tm",
+          "msb": 9,
+          "lsb": 9,
+          "access": "RW",
+          "description": "Thermostat mode, comparator or interrupt."
+        },
+        {
+          "name": "sd",
+          "msb": 8,
+          "lsb": 8,
+          "access": "RW",
+          "description": "Shutdown mode."
+        },
+        {
+          "name": "cr",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Conversion rate."
+        },
+        {
+          "name": "al",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Alert status in comparator mode."
+        },
+        {
+          "name": "em",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Extended mode enable."
+        }
+      ]
+    },
+    {
+      "name": "T_LOW",
+      "address": "0x02",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 19,
+      "description": "Low temperature limit in temperature register format.",
+      "fields": []
+    },
+    {
+      "name": "T_HIGH",
+      "address": "0x03",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 19,
+      "description": "High temperature limit in temperature register format.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x01",
+      "value": "0x60A0",
+      "source_page": 17
+    }
+  ]
+}
