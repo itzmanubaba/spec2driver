@@ -1,0 +1,238 @@
+{
+  "chip_id": "opt3001",
+  "part_number": "OPT3001",
+  "vendor": "Texas Instruments",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x44",
+      "0x45",
+      "0x46",
+      "0x47"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 16,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0x7E",
+    "expected_value": "0x5449",
+    "source_page": 26
+  },
+  "registers": [
+    {
+      "name": "RESULT",
+      "address": "0x00",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 20,
+      "description": "Result of the most recent light to digital conversion.",
+      "fields": [
+        {
+          "name": "e",
+          "msb": 15,
+          "lsb": 12,
+          "access": "RO",
+          "description": "Exponent bits."
+        },
+        {
+          "name": "r",
+          "msb": 11,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Fractional result, straight binary coding."
+        }
+      ]
+    },
+    {
+      "name": "CONFIGURATION",
+      "address": "0x01",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0xC810",
+      "source_page": 21,
+      "description": "Major operational modes of the device.",
+      "fields": [
+        {
+          "name": "rn",
+          "msb": 15,
+          "lsb": 12,
+          "access": "RW",
+          "description": "Range number field, full-scale lux range selection."
+        },
+        {
+          "name": "ct",
+          "msb": 11,
+          "lsb": 11,
+          "access": "RW",
+          "description": "Conversion time field, 100 ms or 800 ms."
+        },
+        {
+          "name": "m",
+          "msb": 10,
+          "lsb": 9,
+          "access": "RW",
+          "description": "Mode of conversion operation field."
+        },
+        {
+          "name": "ovf",
+          "msb": 8,
+          "lsb": 8,
+          "access": "RO",
+          "description": "Overflow flag field."
+        },
+        {
+          "name": "crf",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Conversion ready field."
+        },
+        {
+          "name": "fh",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Flag high field."
+        },
+        {
+          "name": "fl",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Flag low field."
+        },
+        {
+          "name": "l",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Latch field for interrupt reporting mechanisms."
+        },
+        {
+          "name": "pol",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Polarity field for the INT pin."
+        },
+        {
+          "name": "me",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Mask exponent field."
+        },
+        {
+          "name": "fc",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Fault count field."
+        }
+      ]
+    },
+    {
+      "name": "LOW_LIMIT",
+      "address": "0x02",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0xC000",
+      "source_page": 24,
+      "description": "Lower comparison limit for interrupt reporting.",
+      "fields": [
+        {
+          "name": "le",
+          "msb": 15,
+          "lsb": 12,
+          "access": "RW",
+          "description": "Exponent bits."
+        },
+        {
+          "name": "tl",
+          "msb": 11,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Result, straight binary coding."
+        }
+      ]
+    },
+    {
+      "name": "HIGH_LIMIT",
+      "address": "0x03",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0xBFFF",
+      "source_page": 25,
+      "description": "Upper comparison limit for interrupt reporting.",
+      "fields": [
+        {
+          "name": "he",
+          "msb": 15,
+          "lsb": 12,
+          "access": "RW",
+          "description": "Exponent bits."
+        },
+        {
+          "name": "th",
+          "msb": 11,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Result, straight binary coding."
+        }
+      ]
+    },
+    {
+      "name": "MANUFACTURER_ID",
+      "address": "0x7E",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x5449",
+      "source_page": 26,
+      "description": "Manufacturer ID register intended to uniquely identify the device.",
+      "fields": [
+        {
+          "name": "id",
+          "msb": 15,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Manufacturer ID, reads 5449h."
+        }
+      ]
+    },
+    {
+      "name": "DEVICE_ID",
+      "address": "0x7F",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x3001",
+      "source_page": 26,
+      "description": "Device ID register intended to uniquely identify the device.",
+      "fields": [
+        {
+          "name": "did",
+          "msb": 15,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Device ID, reads 3001h."
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x01",
+      "value": "0xCC10",
+      "source_page": 22
+    },
+    {
+      "op": "read_expect",
+      "register_address": "0x7E",
+      "value": "0x5449",
+      "source_page": 26
+    }
+  ]
+}

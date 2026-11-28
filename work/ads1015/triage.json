@@ -1,0 +1,380 @@
+{
+  "chip_id": "ads1015",
+  "page_count": 50,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover features description block diagrams"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents only"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "device comparison and pin functions"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum ESD thermal specs"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics table"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timing requirements and timing diagram"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical characteristic graphs"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "detailed overview and block diagrams prose"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MUX bits in Config register described"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "analog input circuit prose no registers"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "PGA and DR Config register bits FSR table"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "comparator Config bits COMP_MODE COMP_LAT"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "alert pin configured via Hi_thresh Lo_thresh bits"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bitfield_detail",
+        "init_sequence"
+      ],
+      "reason": "Config MODE OS bits power modes"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C interface description"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "ADDR pin I2C address table pointer operation"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "register read timing diagram Address Pointer"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C write and SMBus alert timing diagrams"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "data format code transition diagram"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register map Address Pointer Conversion bitfields"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "Config register bit diagrams field descriptions"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Config register field descriptions continued"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "Lo_thresh Hi_thresh register bit diagrams"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application circuit typical connections"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "single-ended input application circuit"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "aliasing and analog filtering graphs"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "multiple devices I2C ADDR pin configuration"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "bus_protocol",
+        "init_sequence"
+      ],
+      "reason": "quick-start I2C byte sequence example"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical shunt application circuit"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "shunt resistor design equations"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "noise and filter design equations"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "circuit parameters and results tables"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application curves and power decoupling"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "PCB layout guidelines"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "PCB layout examples"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "documentation support and revision history"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "revision history and mechanical section intro"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package option addendum ordering table"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package option addendum ordering table continued"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package disclaimer and qualified versions"
+    },
+    {
+      "page_number": 41,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel dimensions"
+    },
+    {
+      "page_number": 42,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel box dimensions"
+    },
+    {
+      "page_number": 43,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "generic package view RUG10"
+    },
+    {
+      "page_number": 44,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline drawing RUG"
+    },
+    {
+      "page_number": 45,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example board layout footprint"
+    },
+    {
+      "page_number": 46,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example stencil design solder paste"
+    },
+    {
+      "page_number": 47,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline drawing VSSOP"
+    },
+    {
+      "page_number": 48,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example board layout footprint"
+    },
+    {
+      "page_number": 49,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package stencil design drawing"
+    },
+    {
+      "page_number": 50,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "important notice disclaimer legal"
+    }
+  ],
+  "kept_pages": [
+    6,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    27,
+    28
+  ],
+  "fallback_used": false
+}

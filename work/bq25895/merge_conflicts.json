@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "access",
+    "address": "0x0D",
+    "kept": "RO",
+    "discarded": "RW",
+    "kept_name": "REG13",
+    "discarded_name": "REG0D",
+    "kept_source_page": 48,
+    "discarded_source_page": 45
+  },
+  {
+    "kind": "access",
+    "address": "0x0E",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "REG14",
+    "discarded_name": "REG0E",
+    "kept_source_page": 48,
+    "discarded_source_page": 45
+  },
+  {
+    "kind": "access",
+    "address": "0x0E",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "REG14",
+    "discarded_name": "REG0E",
+    "kept_source_page": 48,
+    "discarded_source_page": 25
+  }
+]

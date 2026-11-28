@@ -1,0 +1,15 @@
+{
+  "chip_id": "mpu6050",
+  "status": "done",
+  "chunks_done": 6,
+  "chunks_total": 6,
+  "wall_s": 42.118,
+  "error": null,
+  "settings": {
+    "effort": "xhigh",
+    "chunk_size": 8,
+    "mode": "png",
+    "triage": false,
+    "prefix_salt": "[ablation run mpu6050]"
+  }
+}

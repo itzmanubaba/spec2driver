@@ -1,0 +1,305 @@
+{
+  "chip_id": "mcp23017",
+  "page_count": 40,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover features and package types"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "functional block diagram"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum ratings"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "DC characteristics table"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "AC characteristics reset timing"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "I2C bus timing requirements"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "I2C bus timing continued"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SPI input output timing"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SPI timing and GPIO INT timing"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "GP and INT pins requirements"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pinout description table"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "register addresses table 3-1"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "byte sequential mode I2C write framing"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C read sequential protocol diagrams"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SPI I2C addressing control byte formats"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "register_map",
+        "bus_protocol"
+      ],
+      "reason": "SPI addressing and GPIO register summary tables"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "control register summary tables addresses bits"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register summary continued IODIR IPOL bitfields"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GPINTEN DEFVAL bit descriptions"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INTCON IOCON register bit descriptions"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "IOCON BANK MIRROR SEQOP bit details"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GPPU INTF bit descriptions"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INTCAP GPIO bit descriptions"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "OLAT bit description interrupt logic"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "interrupt operation with DEFVAL register bit diagram"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package marking information"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "QFN package drawing"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "QFN package dimensions"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "QFN land pattern drawing"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SOIC package drawing"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SOIC package dimensions"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SOIC land pattern drawing"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "PDIP package drawing"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SSOP package drawing"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SSOP package dimensions"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SSOP land pattern drawing"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "revision history appendix"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "product identification ordering codes"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "legal notices trademarks disclaimer"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "worldwide sales and service contacts"
+    }
+  ],
+  "kept_pages": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "fallback_used": false
+}

@@ -1,0 +1,305 @@
+{
+  "chip_id": "adxl345",
+  "page_count": 40,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover and features"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "revision history"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical specifications table"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "specifications footnotes"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum ratings package"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin configuration descriptions"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical performance graphs"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical performance graphs"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical performance graphs"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical performance graphs"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical performance graphs"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "power sequencing POWER_CTL measure bit"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "power modes register bits BW_RATE POWER_CTL"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SPI I2C serial communications multi-byte framing"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SPI timing diagrams R/W address data bits"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SPI electrical and timing spec tables"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C slave address ALT ADDRESS device addressing"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timing diagram and timing table"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "interrupt functions via INT_ENABLE INT_MAP register bits"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO modes FIFO_CTL register bits FIFO retrieval"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "self-test performance characteristic tables"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "full register map address reset values"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "register definitions bit tables ACT_INACT_CTL"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "register bit tables 0x28-0x2D"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_ENABLE, INT_MAP, DATA_FORMAT bit tables"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "DATA, FIFO_CTL, FIFO_STATUS bit tables"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "power decoupling mounting tap prose"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tap detection prose no bit tables"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "offset calibration registers 0x1E-0x20"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "self-test configuration register steps values"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "DATAX register bit formatting diagrams"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "noise performance graphs"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "offset performance temperature graphs"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "axes sensitivity orientation diagrams"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "PCB layout soldering profile"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "outline dimensions and ordering guide"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "blank notes page"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "blank notes page"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "notes and legal footer"
+    }
+  ],
+  "kept_pages": [
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    30,
+    31,
+    32
+  ],
+  "fallback_used": false
+}

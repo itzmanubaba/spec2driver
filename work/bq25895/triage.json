@@ -1,0 +1,491 @@
+{
+  "chip_id": "bq25895",
+  "page_count": 65,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover, features and applications"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents and revision history"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "device description prose"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin configuration and functions"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin functions continued"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum and operating ratings"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "thermal and electrical characteristics"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics continued"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics continued"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics ADC logic I2C levels"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "timing requirements table"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical performance graphs"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical characteristics graphs"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "functional block diagram"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "power-on feature description prose"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "input source detection prose"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SDP_STAT VBUS_STAT encodings table"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "feature description prose no bit tables"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "boost and power path prose"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "DPM supplement mode graphs prose"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "charging defaults and CHRG_STAT encodings"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "charging profile and termination prose"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "thermistor network thresholds prose"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "safety timer battery monitor prose"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "interrupt and STAT register references"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "BATFET and pump control bits prose"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "fault and protection register bits prose"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C target address 6AH register range"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timing R/W address framing"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C single multi read write framing"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "host default mode watchdog programming sequence"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "REG00 bit table and I2C address"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG01 bit field table"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG02 bit field table"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG03 bit field table"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG04 bit field table"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG05 bit field table"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG06 bit field table"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG07 bit field table"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG08 bit field table"
+    },
+    {
+      "page_number": 41,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG09 bit field table"
+    },
+    {
+      "page_number": 42,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG0A bit field table"
+    },
+    {
+      "page_number": 43,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG0B bit field table"
+    },
+    {
+      "page_number": 44,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG0C bit field table"
+    },
+    {
+      "page_number": 45,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG0D REG0E bit field tables"
+    },
+    {
+      "page_number": 46,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG0F REG10 bit field tables"
+    },
+    {
+      "page_number": 47,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG11 REG12 bit field tables"
+    },
+    {
+      "page_number": 48,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "REG13 REG14 bit field tables"
+    },
+    {
+      "page_number": 49,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application schematic and design parameters"
+    },
+    {
+      "page_number": 50,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "inductor capacitor selection calculations"
+    },
+    {
+      "page_number": 51,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application curves oscilloscope waveforms"
+    },
+    {
+      "page_number": 52,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application curves oscilloscope waveforms"
+    },
+    {
+      "page_number": 53,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "system example application circuit"
+    },
+    {
+      "page_number": 54,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "power supply recommendations prose"
+    },
+    {
+      "page_number": 55,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "PCB layout guidelines and example"
+    },
+    {
+      "page_number": 56,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "documentation support and legal notices"
+    },
+    {
+      "page_number": 57,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package ordering information"
+    },
+    {
+      "page_number": 58,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "blank package addendum page"
+    },
+    {
+      "page_number": 59,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel information"
+    },
+    {
+      "page_number": 60,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel box dimensions"
+    },
+    {
+      "page_number": 61,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "generic package view image"
+    },
+    {
+      "page_number": 62,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "mechanical data package drawing"
+    },
+    {
+      "page_number": 63,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "thermal pad mechanical data"
+    },
+    {
+      "page_number": 64,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "land pattern layout drawing"
+    },
+    {
+      "page_number": 65,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "legal disclaimer notice"
+    }
+  ],
+  "kept_pages": [
+    17,
+    21,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+  ],
+  "fallback_used": false
+}

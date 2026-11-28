@@ -1,0 +1,318 @@
+{
+  "chip_id": "ina226",
+  "page_count": 41,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover and features"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "pin functions address pins"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum and thermal"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics table"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics continued"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical characteristic graphs"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical characteristic graphs"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical characteristic graphs"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "overview block diagram prose"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Configuration Register MODE bits description"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Alert Limit and Mask/Enable register bits"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "alert bits and conversion mode prose"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "input filtering application circuit"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "calibration register programming example values"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "register_map",
+        "init_sequence"
+      ],
+      "reason": "step table with register addresses values"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C SMBus start stop acknowledge overview"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C address pins and register pointer write"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C write read timing diagrams register pointer"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SMBus alert and register pointer timing"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "bus timing definitions SMBus alert response"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register summary and configuration bit table"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "configuration register AVG VBUSCT VSHCT bit tables"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MODE shunt bus voltage bit tables"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Bus Voltage Register bit table continued"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Power Current Calibration Mask bit tables"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Mask/Enable register bit descriptions continued"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Alert Limit Manufacturer Die ID bit tables"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical application circuit diagram"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "init_sequence",
+        "bitfield_detail"
+      ],
+      "reason": "example register settings values for figures"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "layout guidelines and example"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "support and revision history"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "mechanical packaging introduction"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "packaging ordering information"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "disclaimer and qualified versions"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel information"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel box dimensions package info"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline drawing VSSOP"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example board layout land pattern"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example stencil design solder paste"
+    },
+    {
+      "page_number": 41,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "important notice and disclaimer legal"
+    }
+  ],
+  "kept_pages": [
+    3,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30
+  ],
+  "fallback_used": false
+}

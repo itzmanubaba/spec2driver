@@ -1,0 +1,283 @@
+{
+  "chip_id": "pct2075",
+  "page_count": 37,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "general description cover page"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "features and applications list"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "ordering information tables"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "block diagram and pin configuration"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin description tables"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "functional prose with configuration bits"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "OS modes with configuration register bits"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C slave address table"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "bus_protocol",
+        "register_map"
+      ],
+      "reason": "slave address and register list table"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "pointer register bits and pointer values"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Conf and Temp register bit tables"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Temp values and Tos register bits"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Thyst and Tidle register bit allocation tables"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "OS polarity and comparator modes via Conf bits"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Fault queue bits, shutdown bit, power-up defaults"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C register read/write protocol definitions"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timing diagrams with device address pointer"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timing diagrams for 2-byte register access"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical application and temperature accuracy prose"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "limiting values and recommended operating conditions"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "static electrical characteristics table"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical performance graphs"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical performance graphs"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "dynamic electrical characteristics table and timing"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline drawing"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline drawing"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline drawing"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline drawing"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "soldering instructions"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "soldering reflow tables"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "PCB footprint and temperature profile"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "PCB footprints drawings"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "PCB footprint drawing"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "abbreviations and revision history"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "legal information disclaimers"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "legal trademarks contact info"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents only"
+    }
+  ],
+  "kept_pages": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "fallback_used": false
+}

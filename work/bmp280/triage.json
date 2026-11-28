@@ -1,0 +1,374 @@
+{
+  "chip_id": "bmp280",
+  "page_count": 49,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover page"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "key parameters and applications"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "general description and comparison"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents only"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents only"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents only"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical specification table"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical specification table continued"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum ratings"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "functional description prose only"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "block diagram and power management prose"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "osrs_p[2:0] bits in control register 0xF4"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "osrs_t and filter bit field encodings"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bitfield_detail",
+        "init_sequence"
+      ],
+      "reason": "filter settings and recommended use-case settings"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "mode[1:0] bit settings table"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "power mode timing with mode and t_sb bits"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "t_sb bit settings and mode transition bits"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "current consumption and measurement time tables"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "recommended sensor timing settings by use case"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "burst read 0xF7-0xFC, SPI/I2C framing"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "calibration register addresses 0x88-0xA1 table"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "compensation formula code no register data"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "sample trimming register addresses and values"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "memory map table and register descriptions"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "status and ctrl_meas register bit tables"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "config and press register bit tables"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "temp register bits and digital interface selection"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C slave address SDO strapping and write framing"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C read framing and SPI interface description"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SPI protocol RW bit write and read framing"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SPI multiple byte read figure, interface parameters"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "I2C timing diagram only"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "I2C and SPI timing values diagrams"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SPI timings and pin-out diagram"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "4-wire SPI connection diagram"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "3-wire SPI connection diagram"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C connection diagram with address bit strapping"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline dimensions"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "landing pattern recommendation"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "device marking tables"
+    },
+    {
+      "page_number": 41,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "soldering guidelines profile"
+    },
+    {
+      "page_number": 42,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel specification"
+    },
+    {
+      "page_number": 43,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "mounting and environmental safety"
+    },
+    {
+      "page_number": 44,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "compensation formulae code appendix"
+    },
+    {
+      "page_number": 45,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "compensation formulae code continuation"
+    },
+    {
+      "page_number": 46,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "legal disclaimer"
+    },
+    {
+      "page_number": 47,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "document history modification table"
+    },
+    {
+      "page_number": 48,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "document history continuation"
+    },
+    {
+      "page_number": 49,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "back cover contact legal notices"
+    }
+  ],
+  "kept_pages": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    37
+  ],
+  "fallback_used": false
+}

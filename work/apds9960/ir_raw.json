@@ -1,0 +1,849 @@
+{
+  "chip_id": "apds9960",
+  "part_number": "APDS-9960",
+  "vendor": "Broadcom",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x39"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0x92",
+    "expected_value": "0xAB",
+    "source_page": 25
+  },
+  "registers": [
+    {
+      "name": "ENABLE",
+      "address": "0x80",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 20,
+      "description": "Enable states and interrupts.",
+      "fields": [
+        {
+          "name": "gen_",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Gesture enable."
+        },
+        {
+          "name": "pien",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Proximity interrupt enable."
+        },
+        {
+          "name": "aien",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ALS interrupt enable."
+        },
+        {
+          "name": "wen",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Wait enable."
+        },
+        {
+          "name": "pen",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Proximity detect enable."
+        },
+        {
+          "name": "aen",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "ALS enable."
+        },
+        {
+          "name": "pon",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Power on."
+        }
+      ]
+    },
+    {
+      "name": "ATIME",
+      "address": "0x81",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0xFF",
+      "source_page": 20,
+      "description": "ADC integration time.",
+      "fields": []
+    },
+    {
+      "name": "WTIME",
+      "address": "0x83",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0xFF",
+      "source_page": 21,
+      "description": "Wait time between proximity and ALS cycles in low power mode.",
+      "fields": []
+    },
+    {
+      "name": "AILTL",
+      "address": "0x84",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Low byte of the ALS low interrupt threshold.",
+      "fields": []
+    },
+    {
+      "name": "AILTH",
+      "address": "0x85",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "High byte of the ALS low interrupt threshold.",
+      "fields": []
+    },
+    {
+      "name": "AIHTL",
+      "address": "0x86",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "ALS interrupt high threshold low byte.",
+      "fields": []
+    },
+    {
+      "name": "AIHTH",
+      "address": "0x87",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "ALS interrupt high threshold high byte.",
+      "fields": []
+    },
+    {
+      "name": "PILT",
+      "address": "0x89",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Proximity interrupt low threshold.",
+      "fields": []
+    },
+    {
+      "name": "PIHT",
+      "address": "0x8B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Proximity interrupt high threshold.",
+      "fields": []
+    },
+    {
+      "name": "PERS",
+      "address": "0x8C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 10,
+      "description": "Interrupt persistence filters (non-gesture).",
+      "fields": [
+        {
+          "name": "ppers",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Proximity interrupt persistence."
+        },
+        {
+          "name": "apers",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "ALS interrupt persistence."
+        }
+      ]
+    },
+    {
+      "name": "CONFIG1",
+      "address": "0x8D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x60",
+      "source_page": 12,
+      "description": "Configuration register one.",
+      "fields": [
+        {
+          "name": "wlong",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Wait long enable."
+        }
+      ]
+    },
+    {
+      "name": "PROX_PULSE_COUNT",
+      "address": "0x8E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x40",
+      "source_page": 23,
+      "description": "Proximity pulse length and pulse count settings.",
+      "fields": [
+        {
+          "name": "pplen",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Proximity pulse length."
+        },
+        {
+          "name": "ppulse",
+          "msb": 5,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Proximity pulse count."
+        }
+      ]
+    },
+    {
+      "name": "CONTROL",
+      "address": "0x8F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 10,
+      "description": "Gain control.",
+      "fields": [
+        {
+          "name": "ldrive",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "LED drive strength."
+        },
+        {
+          "name": "pgain",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Proximity gain control."
+        },
+        {
+          "name": "again",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "ALS gain control."
+        }
+      ]
+    },
+    {
+      "name": "CONFIG2",
+      "address": "0x90",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x01",
+      "source_page": 10,
+      "description": "Configuration register two.",
+      "fields": [
+        {
+          "name": "psien",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Proximity saturation interrupt enable."
+        },
+        {
+          "name": "cpsien",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Clear diode saturation interrupt enable."
+        },
+        {
+          "name": "ledboost",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Proximity/gesture LED boost."
+        }
+      ]
+    },
+    {
+      "name": "ID",
+      "address": "0x92",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0xAB",
+      "source_page": 25,
+      "description": "Device identification register.",
+      "fields": []
+    },
+    {
+      "name": "STATUS",
+      "address": "0x93",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x04",
+      "source_page": 25,
+      "description": "Device status flags for saturation, interrupts and valid data.",
+      "fields": [
+        {
+          "name": "cpsat",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Clear photodiode saturation."
+        },
+        {
+          "name": "pgsat",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Proximity or gesture analog saturation."
+        },
+        {
+          "name": "pint",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Proximity interrupt."
+        },
+        {
+          "name": "aint",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "ALS interrupt."
+        },
+        {
+          "name": "gint",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Gesture interrupt."
+        },
+        {
+          "name": "pvalid",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Proximity valid."
+        },
+        {
+          "name": "avalid",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "ALS valid."
+        }
+      ]
+    },
+    {
+      "name": "CDATAL",
+      "address": "0x94",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Low byte of clear channel data.",
+      "fields": []
+    },
+    {
+      "name": "CDATAH",
+      "address": "0x95",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "High byte of clear channel data.",
+      "fields": []
+    },
+    {
+      "name": "RDATAL",
+      "address": "0x96",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Low byte of red channel data.",
+      "fields": []
+    },
+    {
+      "name": "RDATAH",
+      "address": "0x97",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "High byte of red channel data.",
+      "fields": []
+    },
+    {
+      "name": "GDATAL",
+      "address": "0x98",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Low byte of green channel data.",
+      "fields": []
+    },
+    {
+      "name": "GDATAH",
+      "address": "0x99",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "High byte of green channel data.",
+      "fields": []
+    },
+    {
+      "name": "BDATAL",
+      "address": "0x9A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Low byte of blue channel data.",
+      "fields": []
+    },
+    {
+      "name": "BDATAH",
+      "address": "0x9B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "High byte of blue channel data.",
+      "fields": []
+    },
+    {
+      "name": "PDATA",
+      "address": "0x9C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Proximity data.",
+      "fields": []
+    },
+    {
+      "name": "POFFSET_UR",
+      "address": "0x9D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Proximity offset for UP and RIGHT photodiodes.",
+      "fields": []
+    },
+    {
+      "name": "POFFSET_DL",
+      "address": "0x9E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Proximity offset for DOWN and LEFT photodiodes.",
+      "fields": []
+    },
+    {
+      "name": "CONFIG3",
+      "address": "0x9F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 27,
+      "description": "Proximity gain compensation, sleep after interrupt and photodiode masks.",
+      "fields": [
+        {
+          "name": "pcmp",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Proximity gain compensation enable."
+        },
+        {
+          "name": "sai",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Sleep after interrupt."
+        },
+        {
+          "name": "pmask_u",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Proximity mask UP enable, writing 1 disables this photodiode."
+        },
+        {
+          "name": "pmask_d",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Proximity mask DOWN enable, writing 1 disables this photodiode."
+        },
+        {
+          "name": "pmask_l",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Proximity mask LEFT enable, writing 1 disables this photodiode."
+        },
+        {
+          "name": "pmask_r",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Proximity mask RIGHT enable, writing 1 disables this photodiode."
+        }
+      ]
+    },
+    {
+      "name": "GPENTH",
+      "address": "0xA0",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Gesture proximity entry threshold.",
+      "fields": []
+    },
+    {
+      "name": "GEXTH",
+      "address": "0xA1",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Gesture exit threshold.",
+      "fields": []
+    },
+    {
+      "name": "GCONF1",
+      "address": "0xA2",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "Gesture configuration one.",
+      "fields": [
+        {
+          "name": "gfifoth",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Gesture FIFO threshold."
+        },
+        {
+          "name": "gexmsk",
+          "msb": 5,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Gesture exit mask."
+        },
+        {
+          "name": "gexpers",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Gesture exit persistence."
+        }
+      ]
+    },
+    {
+      "name": "GCONF2",
+      "address": "0xA3",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "Gesture configuration two.",
+      "fields": [
+        {
+          "name": "ggain",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Gesture gain control."
+        },
+        {
+          "name": "gldrive",
+          "msb": 4,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Gesture LED drive strength."
+        },
+        {
+          "name": "gwtime",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Gesture wait time."
+        }
+      ]
+    },
+    {
+      "name": "GOFFSET_U",
+      "address": "0xA4",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Gesture UP offset register.",
+      "fields": []
+    },
+    {
+      "name": "GOFFSET_D",
+      "address": "0xA5",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Gesture DOWN offset register.",
+      "fields": []
+    },
+    {
+      "name": "GESTURE_PULSE_COUNT_AND_LENGTH",
+      "address": "0xA6",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x40",
+      "source_page": 31,
+      "description": "Gesture pulse length and number of gesture pulses on LDR.",
+      "fields": [
+        {
+          "name": "gplen",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Gesture pulse length, LED_ON pulse width during gesture LDR pulse."
+        },
+        {
+          "name": "gpulse",
+          "msb": 5,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Number of gesture pulses to be generated on LDR, value plus one."
+        }
+      ]
+    },
+    {
+      "name": "GOFFSET_L",
+      "address": "0xA7",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Gesture LEFT offset register.",
+      "fields": []
+    },
+    {
+      "name": "GOFFSET_R",
+      "address": "0xA9",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Gesture RIGHT offset register.",
+      "fields": []
+    },
+    {
+      "name": "GCONF3",
+      "address": "0xAA",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "Gesture configuration three.",
+      "fields": [
+        {
+          "name": "gdims",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Gesture dimension select."
+        }
+      ]
+    },
+    {
+      "name": "GCONF4",
+      "address": "0xAB",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "Gesture configuration four.",
+      "fields": [
+        {
+          "name": "gfifo_clr",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Gesture FIFO clear."
+        },
+        {
+          "name": "gien",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Gesture interrupt enable."
+        },
+        {
+          "name": "gmode",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Gesture mode."
+        }
+      ]
+    },
+    {
+      "name": "GFLVL",
+      "address": "0xAE",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Gesture FIFO level.",
+      "fields": []
+    },
+    {
+      "name": "GSTATUS",
+      "address": "0xAF",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Gesture status.",
+      "fields": [
+        {
+          "name": "gfov",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Gesture FIFO overflow."
+        },
+        {
+          "name": "gvalid",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Gesture FIFO data valid."
+        }
+      ]
+    },
+    {
+      "name": "IFORCE",
+      "address": "0xE4",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Force interrupt.",
+      "fields": []
+    },
+    {
+      "name": "PICLEAR",
+      "address": "0xE5",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Proximity interrupt clear.",
+      "fields": []
+    },
+    {
+      "name": "CICLEAR",
+      "address": "0xE6",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "ALS clear channel interrupt clear.",
+      "fields": []
+    },
+    {
+      "name": "AICLEAR",
+      "address": "0xE7",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "All non-gesture interrupts clear.",
+      "fields": []
+    },
+    {
+      "name": "GFIFO_U",
+      "address": "0xFC",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Gesture FIFO UP value.",
+      "fields": []
+    },
+    {
+      "name": "GFIFO_D",
+      "address": "0xFD",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Gesture FIFO DOWN value.",
+      "fields": []
+    },
+    {
+      "name": "GFIFO_L",
+      "address": "0xFE",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Gesture FIFO LEFT value.",
+      "fields": []
+    },
+    {
+      "name": "GFIFO_R",
+      "address": "0xFF",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Gesture FIFO RIGHT value.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x92",
+      "value": "0xAB",
+      "source_page": 25
+    }
+  ]
+}

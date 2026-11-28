@@ -1,0 +1,756 @@
+[
+  {
+    "kind": "access",
+    "address": "0x08",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ACC_CONFIG",
+    "discarded_name": "ACC_DATA_X_LSB",
+    "kept_source_page": 87,
+    "discarded_source_page": 62
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x08",
+    "kept": "0x0D",
+    "discarded": "0x00",
+    "kept_source_page": 87,
+    "discarded_source_page": 62
+  },
+  {
+    "kind": "access",
+    "address": "0x09",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "MAG_CONFIG",
+    "discarded_name": "ACC_DATA_X_MSB",
+    "kept_source_page": 87,
+    "discarded_source_page": 62
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x09",
+    "kept": "0x0B",
+    "discarded": "0x00",
+    "kept_source_page": 87,
+    "discarded_source_page": 62
+  },
+  {
+    "kind": "access",
+    "address": "0x0A",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_CONFIG_0",
+    "discarded_name": "ACC_DATA_Y_LSB",
+    "kept_source_page": 88,
+    "discarded_source_page": 62
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x0A",
+    "kept": "0x38",
+    "discarded": "0x00",
+    "kept_source_page": 88,
+    "discarded_source_page": 62
+  },
+  {
+    "kind": "access",
+    "address": "0x0B",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_CONFIG_1",
+    "discarded_name": "ACC_DATA_Y_MSB",
+    "kept_source_page": 88,
+    "discarded_source_page": 62
+  },
+  {
+    "kind": "access",
+    "address": "0x0C",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ACC_SLEEP_CONFIG",
+    "discarded_name": "ACC_DATA_Z_LSB",
+    "kept_source_page": 89,
+    "discarded_source_page": 63
+  },
+  {
+    "kind": "access",
+    "address": "0x0D",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_SLEEP_CONFIG",
+    "discarded_name": "ACC_DATA_Z_MSB",
+    "kept_source_page": 90,
+    "discarded_source_page": 63
+  },
+  {
+    "kind": "access",
+    "address": "0x0F",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "INT_MSK",
+    "discarded_name": "MAG_DATA_X_MSB",
+    "kept_source_page": 91,
+    "discarded_source_page": 63
+  },
+  {
+    "kind": "access",
+    "address": "0x10",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "INT_EN",
+    "discarded_name": "MAG_DATA_Y_LSB",
+    "kept_source_page": 92,
+    "discarded_source_page": 64
+  },
+  {
+    "kind": "access",
+    "address": "0x10",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "INT_EN",
+    "discarded_name": "MAG_DATA_Y_LSB",
+    "kept_source_page": 92,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "access",
+    "address": "0x11",
+    "kept": "RO",
+    "discarded": "RW",
+    "kept_name": "MAG_DATA_Y_MSB",
+    "discarded_name": "ACC_AM_THRES",
+    "kept_source_page": 64,
+    "discarded_source_page": 92
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x11",
+    "kept": "0x00",
+    "discarded": "0x28",
+    "kept_source_page": 64,
+    "discarded_source_page": 92
+  },
+  {
+    "kind": "access",
+    "address": "0x12",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ACC_INT_SETTINGS",
+    "discarded_name": "MAG_DATA_Z_LSB",
+    "kept_source_page": 93,
+    "discarded_source_page": 64
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x12",
+    "kept": "0x03",
+    "discarded": "0x00",
+    "kept_source_page": 93,
+    "discarded_source_page": 64
+  },
+  {
+    "kind": "access",
+    "address": "0x12",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ACC_INT_SETTINGS",
+    "discarded_name": "MAG_DATA_Z_LSB",
+    "kept_source_page": 93,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x12",
+    "kept": "0x03",
+    "discarded": "0x00",
+    "kept_source_page": 93,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "access",
+    "address": "0x13",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ACC_HG_DURATION",
+    "discarded_name": "MAG_DATA_Z_MSB",
+    "kept_source_page": 93,
+    "discarded_source_page": 64
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x13",
+    "kept": "0x0F",
+    "discarded": "0x00",
+    "kept_source_page": 93,
+    "discarded_source_page": 64
+  },
+  {
+    "kind": "access",
+    "address": "0x13",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ACC_HG_DURATION",
+    "discarded_name": "MAG_DATA_Z_MSB",
+    "kept_source_page": 93,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x13",
+    "kept": "0x0F",
+    "discarded": "0x00",
+    "kept_source_page": 93,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "access",
+    "address": "0x14",
+    "kept": "RO",
+    "discarded": "RW",
+    "kept_name": "GYR_DATA_X_LSB",
+    "discarded_name": "ACC_HG_THRES",
+    "kept_source_page": 65,
+    "discarded_source_page": 93
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x14",
+    "kept": "0x00",
+    "discarded": "0xC0",
+    "kept_source_page": 65,
+    "discarded_source_page": 93
+  },
+  {
+    "kind": "access",
+    "address": "0x15",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ACC_NM_THRES",
+    "discarded_name": "GYR_DATA_X_MSB",
+    "kept_source_page": 94,
+    "discarded_source_page": 65
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x15",
+    "kept": "0x14",
+    "discarded": "0x00",
+    "kept_source_page": 94,
+    "discarded_source_page": 65
+  },
+  {
+    "kind": "access",
+    "address": "0x15",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ACC_NM_THRES",
+    "discarded_name": "GYR_DATA_X_MSB",
+    "kept_source_page": 94,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x15",
+    "kept": "0x14",
+    "discarded": "0x00",
+    "kept_source_page": 94,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "access",
+    "address": "0x16",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ACC_NM_SET",
+    "discarded_name": "GYR_DATA_Y_LSB",
+    "kept_source_page": 94,
+    "discarded_source_page": 65
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x16",
+    "kept": "0x13",
+    "discarded": "0x00",
+    "kept_source_page": 94,
+    "discarded_source_page": 65
+  },
+  {
+    "kind": "access",
+    "address": "0x16",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ACC_NM_SET",
+    "discarded_name": "GYR_DATA_Y_LSB",
+    "kept_source_page": 94,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x16",
+    "kept": "0x13",
+    "discarded": "0x00",
+    "kept_source_page": 94,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "access",
+    "address": "0x17",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_INT_SETTING",
+    "discarded_name": "GYR_DATA_Y_MSB",
+    "kept_source_page": 95,
+    "discarded_source_page": 65
+  },
+  {
+    "kind": "access",
+    "address": "0x17",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_INT_SETTING",
+    "discarded_name": "GYR_DATA_Y_MSB",
+    "kept_source_page": 95,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "access",
+    "address": "0x18",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_HR_X_SET",
+    "discarded_name": "GYR_DATA_Z_LSB",
+    "kept_source_page": 95,
+    "discarded_source_page": 66
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x18",
+    "kept": "0x01",
+    "discarded": "0x00",
+    "kept_source_page": 95,
+    "discarded_source_page": 66
+  },
+  {
+    "kind": "access",
+    "address": "0x18",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_HR_X_SET",
+    "discarded_name": "GYR_DATA_Z_LSB",
+    "kept_source_page": 95,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x18",
+    "kept": "0x01",
+    "discarded": "0x00",
+    "kept_source_page": 95,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "access",
+    "address": "0x19",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_DUR_X",
+    "discarded_name": "GYR_DATA_Z_MSB",
+    "kept_source_page": 96,
+    "discarded_source_page": 66
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x19",
+    "kept": "0x19",
+    "discarded": "0x00",
+    "kept_source_page": 96,
+    "discarded_source_page": 66
+  },
+  {
+    "kind": "access",
+    "address": "0x19",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_DUR_X",
+    "discarded_name": "GYR_DATA_Z_MSB",
+    "kept_source_page": 96,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x19",
+    "kept": "0x19",
+    "discarded": "0x00",
+    "kept_source_page": 96,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x1A",
+    "kept": "0x01",
+    "discarded": "0x00",
+    "kept_source_page": 96,
+    "discarded_source_page": 66
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x1A",
+    "kept": "0x01",
+    "discarded": "0x00",
+    "kept_source_page": 96,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "access",
+    "address": "0x1B",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_DUR_Y",
+    "discarded_name": "EUL_DATA_X_MSB",
+    "kept_source_page": 96,
+    "discarded_source_page": 66
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x1B",
+    "kept": "0x19",
+    "discarded": "0x00",
+    "kept_source_page": 96,
+    "discarded_source_page": 66
+  },
+  {
+    "kind": "access",
+    "address": "0x1B",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_DUR_Y",
+    "discarded_name": "EUL_HEADING_MSB",
+    "kept_source_page": 96,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x1B",
+    "kept": "0x19",
+    "discarded": "0x00",
+    "kept_source_page": 96,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x1C",
+    "kept": "0x01",
+    "discarded": "0x00",
+    "kept_source_page": 97,
+    "discarded_source_page": 67
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x1C",
+    "kept": "0x01",
+    "discarded": "0x00",
+    "kept_source_page": 97,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "access",
+    "address": "0x1D",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_DUR_Z",
+    "discarded_name": "EUL_DATA_Y_MSB",
+    "kept_source_page": 97,
+    "discarded_source_page": 67
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x1D",
+    "kept": "0x19",
+    "discarded": "0x00",
+    "kept_source_page": 97,
+    "discarded_source_page": 67
+  },
+  {
+    "kind": "access",
+    "address": "0x1D",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_DUR_Z",
+    "discarded_name": "EUL_ROLL_MSB",
+    "kept_source_page": 97,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x1D",
+    "kept": "0x19",
+    "discarded": "0x00",
+    "kept_source_page": 97,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "access",
+    "address": "0x1E",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_AM_THRES",
+    "discarded_name": "EUL_DATA_Z_LSB",
+    "kept_source_page": 97,
+    "discarded_source_page": 67
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x1E",
+    "kept": "0x04",
+    "discarded": "0x00",
+    "kept_source_page": 97,
+    "discarded_source_page": 67
+  },
+  {
+    "kind": "access",
+    "address": "0x1E",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_AM_THRES",
+    "discarded_name": "EUL_PITCH_LSB",
+    "kept_source_page": 97,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x1E",
+    "kept": "0x04",
+    "discarded": "0x00",
+    "kept_source_page": 97,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "access",
+    "address": "0x1F",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_AM_SET",
+    "discarded_name": "EUL_DATA_Z_MSB",
+    "kept_source_page": 98,
+    "discarded_source_page": 67
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x1F",
+    "kept": "0x14",
+    "discarded": "0x00",
+    "kept_source_page": 98,
+    "discarded_source_page": 67
+  },
+  {
+    "kind": "access",
+    "address": "0x1F",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "GYR_AM_SET",
+    "discarded_name": "EUL_PITCH_MSB",
+    "kept_source_page": 98,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x1F",
+    "kept": "0x14",
+    "discarded": "0x00",
+    "kept_source_page": 98,
+    "discarded_source_page": 57
+  },
+  {
+    "kind": "access",
+    "address": "0x39",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ACC_CONFIG",
+    "discarded_name": "SYS_STATUS",
+    "kept_source_page": 29,
+    "discarded_source_page": 56
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x39",
+    "kept": "0x0D",
+    "discarded": "0x00",
+    "kept_source_page": 29,
+    "discarded_source_page": 56
+  },
+  {
+    "kind": "access",
+    "address": "0x39",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ACC_CONFIG",
+    "discarded_name": "SYS_STATUS",
+    "kept_source_page": 29,
+    "discarded_source_page": 74
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x39",
+    "kept": "0x0D",
+    "discarded": "0x00",
+    "kept_source_page": 29,
+    "discarded_source_page": 74
+  },
+  {
+    "kind": "access",
+    "address": "0x3A",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "MAG_CONFIG",
+    "discarded_name": "SYS_ERR",
+    "kept_source_page": 31,
+    "discarded_source_page": 56
+  },
+  {
+    "kind": "access",
+    "address": "0x3A",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "MAG_CONFIG",
+    "discarded_name": "SYS_ERR",
+    "kept_source_page": 31,
+    "discarded_source_page": 75
+  },
+  {
+    "kind": "access",
+    "address": "0x3A",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "MAG_CONFIG",
+    "discarded_name": "SYS_ERROR",
+    "kept_source_page": 31,
+    "discarded_source_page": 50
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x3B",
+    "kept": "0x80",
+    "discarded": "0x38",
+    "kept_source_page": 56,
+    "discarded_source_page": 30
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x3D",
+    "kept": "0x00",
+    "discarded": "0x10",
+    "kept_source_page": 32,
+    "discarded_source_page": 56
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x3D",
+    "kept": "0x00",
+    "discarded": "0x10",
+    "kept_source_page": 32,
+    "discarded_source_page": 76
+  },
+  {
+    "kind": "access",
+    "address": "0x40",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "TEMP_SOURCE",
+    "discarded_name": "TEMP_SOURCE",
+    "kept_source_page": 76,
+    "discarded_source_page": 56
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x44",
+    "kept": "0x40",
+    "discarded": "0x00",
+    "kept_source_page": 56,
+    "discarded_source_page": 77
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x4C",
+    "kept": "0x40",
+    "discarded": "0x00",
+    "kept_source_page": 56,
+    "discarded_source_page": 79
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x54",
+    "kept": "0x40",
+    "discarded": "0x00",
+    "kept_source_page": 56,
+    "discarded_source_page": 81
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x69",
+    "kept": "0x00",
+    "discarded": "0xE0",
+    "kept_source_page": 35,
+    "discarded_source_page": 55
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x69",
+    "kept": "0x00",
+    "discarded": "0xE0",
+    "kept_source_page": 35,
+    "discarded_source_page": 86
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x6A",
+    "kept": "0x00",
+    "discarded": "0x01",
+    "kept_source_page": 35,
+    "discarded_source_page": 55
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x6A",
+    "kept": "0x00",
+    "discarded": "0x01",
+    "kept_source_page": 35,
+    "discarded_source_page": 86
+  },
+  {
+    "kind": "duplicate_name",
+    "address": "0x39",
+    "original": "ACC_CONFIG",
+    "renamed": "ACC_CONFIG_2"
+  },
+  {
+    "kind": "duplicate_name",
+    "address": "0x3A",
+    "original": "MAG_CONFIG",
+    "renamed": "MAG_CONFIG_2"
+  },
+  {
+    "kind": "duplicate_name",
+    "address": "0x3C",
+    "original": "GYR_CONFIG_1",
+    "renamed": "GYR_CONFIG_1_2"
+  },
+  {
+    "kind": "duplicate_name",
+    "address": "0x3D",
+    "original": "UNIT_SEL",
+    "renamed": "UNIT_SEL_2"
+  },
+  {
+    "kind": "duplicate_name",
+    "address": "0x48",
+    "original": "ACC_NM_SET",
+    "renamed": "ACC_NM_SET_2"
+  },
+  {
+    "kind": "duplicate_name",
+    "address": "0x4B",
+    "original": "ACC_INT_SETTINGS",
+    "renamed": "ACC_INT_SETTINGS_2"
+  }
+]

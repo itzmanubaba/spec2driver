@@ -1,0 +1,9 @@
+{
+  "chip_id": "mpu6050",
+  "gate1a_pass": true,
+  "gate1b_pass": true,
+  "gate2_pass": true,
+  "repair_attempts": 0,
+  "healed_on_attempt": null,
+  "failures": []
+}

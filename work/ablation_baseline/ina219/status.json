@@ -1,0 +1,15 @@
+{
+  "chip_id": "ina219",
+  "status": "done",
+  "chunks_done": 5,
+  "chunks_total": 5,
+  "wall_s": 66.986,
+  "error": null,
+  "settings": {
+    "effort": "xhigh",
+    "chunk_size": 8,
+    "mode": "png",
+    "triage": false,
+    "prefix_salt": "[ablation run ina219]"
+  }
+}

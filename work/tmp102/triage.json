@@ -1,0 +1,255 @@
+{
+  "chip_id": "tmp102",
+  "page_count": 33,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover features applications block diagram"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents only"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin functions package diagram only"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum ESD thermal ratings"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics power specs"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "I2C timing requirements table"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical characteristic graphs"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "temperature register format EM bit description"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "temperature register data format tables"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "serial interface bus address overview"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "bus_protocol",
+        "register_map"
+      ],
+      "reason": "target addresses pointer register read write"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "general call high-speed timing bus definitions"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "Two-Wire write timing with address R/W pointer"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "Read word and SMBus Alert timing diagrams"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CR1 CR0 conversion rate table and mode bits"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "Pointer addresses and pointer byte bit tables"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Temperature and Configuration register bit tables"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Fault queue F1 F0 settings table and config bits"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "THIGH TLOW register byte bit tables"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "TLOW Byte 2 bit table continuation"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "Application circuit and step response graph"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "Layout guidelines and layout example"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "Documentation support and revision history"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "Revision history continued list"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "revision history and packaging intro"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "packaging and ordering information"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "qualified version definitions note"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel information"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel box dimensions"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline drawing"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example board layout"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example stencil design"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "legal notice and disclaimer"
+    }
+  ],
+  "kept_pages": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "fallback_used": false
+}

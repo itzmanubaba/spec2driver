@@ -1,0 +1,406 @@
+{
+  "chip_id": "bq24195",
+  "part_number": "BQ24195",
+  "vendor": "Texas Instruments",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x6B"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "REG00",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x30",
+      "source_page": 27,
+      "description": "Input Source Control Register.",
+      "fields": [
+        {
+          "name": "en_hiz",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "0 - Disable, 1 - Enable HIZ."
+        },
+        {
+          "name": "vindpm",
+          "msb": 6,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Input voltage limit offset 3.88 V, range 3.88 V to 5.08 V."
+        },
+        {
+          "name": "iinlim",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Input current limit selection."
+        }
+      ]
+    },
+    {
+      "name": "REG01",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x1B",
+      "source_page": 28,
+      "description": "Power-on configuration register.",
+      "fields": [
+        {
+          "name": "register_reset",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Register reset."
+        },
+        {
+          "name": "i2c_watchdog_timer_reset",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "I2C watchdog timer reset."
+        },
+        {
+          "name": "chg_config",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Charger configuration."
+        },
+        {
+          "name": "sys_min",
+          "msb": 3,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Minimum system voltage limit."
+        }
+      ]
+    },
+    {
+      "name": "REG02",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x60",
+      "source_page": 29,
+      "description": "Charge current control register.",
+      "fields": [
+        {
+          "name": "ichg",
+          "msb": 7,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Fast charge current limit."
+        },
+        {
+          "name": "force_20pct",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Force ICHG to 20 percent."
+        }
+      ]
+    },
+    {
+      "name": "REG03",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x11",
+      "source_page": 29,
+      "description": "Pre-charge and termination current control register.",
+      "fields": [
+        {
+          "name": "iprechg",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Pre-charge current limit."
+        },
+        {
+          "name": "iterm",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Termination current limit."
+        }
+      ]
+    },
+    {
+      "name": "REG04",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0xB2",
+      "source_page": 30,
+      "description": "Charge voltage control register.",
+      "fields": [
+        {
+          "name": "vreg",
+          "msb": 7,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Charge voltage limit."
+        },
+        {
+          "name": "batlowv",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Battery precharge to fast charge threshold."
+        },
+        {
+          "name": "vrechg",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Battery recharge threshold."
+        }
+      ]
+    },
+    {
+      "name": "REG05",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x9A",
+      "source_page": 30,
+      "description": "Charge termination and timer control register.",
+      "fields": [
+        {
+          "name": "en_term",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Charging termination enable."
+        },
+        {
+          "name": "term_stat",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Termination indicator threshold."
+        },
+        {
+          "name": "watchdog",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "I2C watchdog timer setting."
+        },
+        {
+          "name": "en_timer",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Charging safety timer enable."
+        },
+        {
+          "name": "chg_timer",
+          "msb": 2,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Fast charge timer setting."
+        }
+      ]
+    },
+    {
+      "name": "REG06",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x03",
+      "source_page": 31,
+      "description": "Thermal regulation threshold register.",
+      "fields": [
+        {
+          "name": "treg",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Thermal regulation threshold."
+        }
+      ]
+    },
+    {
+      "name": "REG07",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x4B",
+      "source_page": 31,
+      "description": "Misc operation control register.",
+      "fields": [
+        {
+          "name": "dpdm_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Force DPDM detection."
+        },
+        {
+          "name": "tmr2x_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Safety timer slowed by 2X during input DPM and thermal regulation."
+        },
+        {
+          "name": "batfet_disable",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Force BATFET off."
+        },
+        {
+          "name": "int_mask",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Interrupt mask."
+        }
+      ]
+    },
+    {
+      "name": "REG08",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 32,
+      "description": "System status register.",
+      "fields": [
+        {
+          "name": "vbus_stat",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RO",
+          "description": "VBUS status."
+        },
+        {
+          "name": "chrg_stat",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Charging status."
+        },
+        {
+          "name": "dpm_stat",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "DPM status."
+        },
+        {
+          "name": "pg_stat",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Power good status."
+        },
+        {
+          "name": "therm_stat",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Thermal regulation status."
+        },
+        {
+          "name": "vsys_stat",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "VSYS minimum regulation status."
+        }
+      ]
+    },
+    {
+      "name": "REG09",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 32,
+      "description": "Fault status register.",
+      "fields": [
+        {
+          "name": "watchdog_fault",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Watchdog timer expiration fault."
+        },
+        {
+          "name": "chrg_fault",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Charging fault."
+        },
+        {
+          "name": "bat_fault",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Battery overvoltage fault."
+        },
+        {
+          "name": "ntc_fault",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RO",
+          "description": "NTC thermistor fault."
+        }
+      ]
+    },
+    {
+      "name": "REG0A",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x23",
+      "source_page": 33,
+      "description": "Vendor, part and revision status register.",
+      "fields": [
+        {
+          "name": "pn",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Part number."
+        },
+        {
+          "name": "ts_profile",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "TS profile."
+        },
+        {
+          "name": "dev_reg",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Device revision."
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x00",
+      "value": "0x30",
+      "source_page": 26
+    }
+  ]
+}

@@ -453,8 +453,11 @@ def build_context(art: Artifacts) -> Context:
         )
         v["table:gate3"] = table_gate3(report)
         v["table:ablation"] = table_ablation(report, art.prod_trace)
+        v["ablation.cost_reduction_x"] = (
+            f"{report.ablation.cost_reduction_x:.2f}" if report.ablation is not None else "not measured (ablation not run)"
+        )
     else:
-        ctx.missing_namespaces |= {"report", "corpus", "gate3", "table:gate3", "table:ablation"}
+        ctx.missing_namespaces |= {"report", "corpus", "gate3", "ablation", "table:gate3", "table:ablation"}
 
     if trace is not None:
         s = spend_summary(trace, DEFAULT_HARD_CAP_USD)

@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "access",
+    "address": "0xF4",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "CTRL_MEAS",
+    "discarded_name": "REG_F4",
+    "kept_source_page": 25,
+    "discarded_source_page": 30
+  },
+  {
+    "kind": "access",
+    "address": "0xF5",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "CONFIG",
+    "discarded_name": "REG_F5",
+    "kept_source_page": 26,
+    "discarded_source_page": 30
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "chip_id": "ads1115",
+  "status": "done",
+  "chunks_done": 8,
+  "chunks_total": 8,
+  "wall_s": 52.151,
+  "error": null,
+  "settings": {
+    "effort": "xhigh",
+    "chunk_size": 8,
+    "mode": "png",
+    "triage": false,
+    "prefix_salt": "[ablation run ads1115]"
+  }
+}

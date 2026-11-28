@@ -1,0 +1,210 @@
+{
+  "chip_id": "max30102",
+  "page_count": 26,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "distributor company contact page"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "general description features system diagram"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum and electrical characteristics"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics continued"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C write read addresses timing characteristics"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "I2C timing diagram no address"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical operating characteristics graphs"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical operating characteristics graphs"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin configuration description"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "functional diagram prose description"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register map with bit positions addresses"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register map continued bit positions addresses"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Interrupt Status register bit table"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Interrupt Enable and FIFO register bit tables"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "FIFO data register reading and bit structure"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "FIFO data byte bit mapping table"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C FIFO read pseudocode transactions"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO Configuration register bit descriptions"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Mode and SpO2 Configuration bit tables"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SpO2 sample rate and LED pulse width bits"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "LED Pulse Amplitude register bit table"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Multi-LED Mode Control register bits"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Temperature Data register bit tables"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Proximity Interrupt Threshold register table"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "LED temperature rise and interrupt pin prose"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "LED slot timing table and diagram"
+    }
+  ],
+  "kept_pages": [
+    5,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "fallback_used": false
+}

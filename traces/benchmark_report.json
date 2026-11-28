@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-28T16:13:08Z",
+  "generated_at_utc": "2026-11-28T16:21:52Z",
   "corpus_summary": {
     "total_chips": 36,
     "total_pdf_pages": 1704,
@@ -162,14 +162,14 @@
     "cascade_wall_s": 258.53
   },
   "spend_summary": {
-    "total_calls": 318,
-    "total_input_tokens": 5861840,
-    "total_cached_tokens": 894056,
-    "cache_hit_pct": 15.25,
-    "total_output_tokens": 391757,
-    "total_reasoning_tokens": 164919,
+    "total_calls": 372,
+    "total_input_tokens": 7111094,
+    "total_cached_tokens": 1351128,
+    "cache_hit_pct": 19.0,
+    "total_output_tokens": 532713,
+    "total_reasoning_tokens": 265141,
     "calls_over_200k": 0,
-    "total_cost_usd": 0.696233,
+    "total_cost_usd": 0.847758,
     "hard_cap_usd": 8.5
   }
 }

@@ -1,0 +1,18 @@
+[
+  {
+    "kind": "reset_value",
+    "address": "0x8D",
+    "kept": "0x60",
+    "discarded": "0x40",
+    "kept_source_page": 12,
+    "discarded_source_page": 23
+  },
+  {
+    "kind": "reset_value",
+    "address": "0x93",
+    "kept": "0x04",
+    "discarded": "0x00",
+    "kept_source_page": 25,
+    "discarded_source_page": 12
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "chip_id": "mcp23017",
+  "status": "done",
+  "chunks_done": 5,
+  "chunks_total": 5,
+  "wall_s": 87.513,
+  "error": null,
+  "settings": {
+    "effort": "xhigh",
+    "chunk_size": 8,
+    "mode": "png",
+    "triage": false,
+    "prefix_salt": "[ablation run mcp23017]"
+  }
+}

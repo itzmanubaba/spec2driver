@@ -1,0 +1,915 @@
+{
+  "chip_id": "bno055",
+  "page_count": 117,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover page datasheet title"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "features description no registers"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "features applications no registers"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "general description prose"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents only"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents only"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents only"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents only"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents only"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of figures only"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "list of tables only"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "list of tables only"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical specification table"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical performance characteristics table"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "gyro mechanical performance table"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "magnetometer performance table"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "magnetometer noise table continuation"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum ratings"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "architecture power management mentions SYS_TRIGGER register"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "PWR_MODE and interrupt register bit values"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "operating modes overview no register values"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "OPR_MODE register values for modes"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "fusion mode descriptions prose"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "fusion mode descriptions prose"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "fusion mode prose no registers"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "AXIS_MAP_CONFIG SIGN bit tables"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "placement example AXIS_REMAP register values"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "default sensor configuration at power-on"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ACC_Config register value encodings"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR_Config register value encodings"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MAG_Config register value encodings"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "UNIT_SEL register value encodings"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "accelerometer offset calibration registers defaults"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "magnetometer gyroscope offset register list"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "radius and output data register lists"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "output data register names and types"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Euler and quaternion register data representations"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Linear acceleration and gravity register data formats"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "TEMP and TEMP_SOURCE values plus multi-byte read shadowing"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Interrupt resets and enables via named registers bits"
+    },
+    {
+      "page_number": 41,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "Data ready interrupt timing behavior prose only"
+    },
+    {
+      "page_number": 42,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Slow/no-motion interrupt register bits and thresholds"
+    },
+    {
+      "page_number": 43,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "No-motion register values and bit patterns table"
+    },
+    {
+      "page_number": 44,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Any-motion threshold and duration register bits"
+    },
+    {
+      "page_number": 45,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Any-motion and high-G interrupt register bit tables"
+    },
+    {
+      "page_number": 46,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Gyro high-rate interrupt enable and threshold bits"
+    },
+    {
+      "page_number": 47,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "High-rate interrupt parameters register values table"
+    },
+    {
+      "page_number": 48,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Gyro any-motion threshold and slope sample bits"
+    },
+    {
+      "page_number": 49,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "any-motion register bits table"
+    },
+    {
+      "page_number": 50,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "self-test register bits described"
+    },
+    {
+      "page_number": 51,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "bootloader and calibration prose only"
+    },
+    {
+      "page_number": 52,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "soft-iron calibration matrix description"
+    },
+    {
+      "page_number": 53,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "calibration profile setting steps"
+    },
+    {
+      "page_number": 54,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "register description general remarks"
+    },
+    {
+      "page_number": 55,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register map Page 0 table"
+    },
+    {
+      "page_number": 56,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register map continuation with bits"
+    },
+    {
+      "page_number": 57,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register map continuation with bits"
+    },
+    {
+      "page_number": 58,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register map Page 0 and Page 1"
+    },
+    {
+      "page_number": 59,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register map Page 1 continuation"
+    },
+    {
+      "page_number": 60,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CHIP_ID register bit tables"
+    },
+    {
+      "page_number": 61,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SW_REV_ID and PAGE_ID bit tables"
+    },
+    {
+      "page_number": 62,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ACC_DATA_X/Y bit tables"
+    },
+    {
+      "page_number": 63,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ACC_DATA_Z and MAG_DATA_X bit tables"
+    },
+    {
+      "page_number": 64,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MAG_DATA_Y/Z bit tables"
+    },
+    {
+      "page_number": 65,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR_DATA_X/Y bit tables"
+    },
+    {
+      "page_number": 66,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR_DATA_Z and EUL_DATA_X bit tables"
+    },
+    {
+      "page_number": 67,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "EUL_DATA_Y/Z bit tables"
+    },
+    {
+      "page_number": 68,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "QUA_DATA_W/X bit tables"
+    },
+    {
+      "page_number": 69,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "QUA_DATA_Y/Z bit tables"
+    },
+    {
+      "page_number": 70,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "LIA_DATA_X/Y bit tables"
+    },
+    {
+      "page_number": 71,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "LIA_DATA_Z and GRV_DATA_X bit tables"
+    },
+    {
+      "page_number": 72,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GRV_DATA_Y/Z bit tables"
+    },
+    {
+      "page_number": 73,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "TEMP CALIB_STAT ST_RESULT bit tables"
+    },
+    {
+      "page_number": 74,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_STA SYS_STATUS bit tables"
+    },
+    {
+      "page_number": 75,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SYS_ERR UNIT_SEL bit tables"
+    },
+    {
+      "page_number": 76,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "OPR_MODE PWR_MODE SYS_TRIGGER bit tables"
+    },
+    {
+      "page_number": 77,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "AXIS_MAP SIC_MATRIX bit tables"
+    },
+    {
+      "page_number": 78,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SIC_MATRIX LSB MSB bit tables"
+    },
+    {
+      "page_number": 79,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SIC_MATRIX MSB LSB continuation bit tables"
+    },
+    {
+      "page_number": 80,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SIC_MATRIX MSB LSB bit tables"
+    },
+    {
+      "page_number": 81,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SIC_MATRIX ACC_OFFSET bit tables"
+    },
+    {
+      "page_number": 82,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ACC_OFFSET X Y Z bit tables"
+    },
+    {
+      "page_number": 83,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ACC_OFFSET MAG_OFFSET bit tables"
+    },
+    {
+      "page_number": 84,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MAG_OFFSET GYR_OFFSET bit tables"
+    },
+    {
+      "page_number": 85,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR offset register bit tables"
+    },
+    {
+      "page_number": 86,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR offset radius register bit tables"
+    },
+    {
+      "page_number": 87,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Page ID ACC MAG config bits"
+    },
+    {
+      "page_number": 88,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR config register bits"
+    },
+    {
+      "page_number": 89,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ACC sleep config bit details"
+    },
+    {
+      "page_number": 90,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR sleep config bit details"
+    },
+    {
+      "page_number": 91,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT MSK interrupt bits"
+    },
+    {
+      "page_number": 92,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT EN threshold bits"
+    },
+    {
+      "page_number": 93,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ACC interrupt settings bits"
+    },
+    {
+      "page_number": 94,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ACC NM threshold settings bits"
+    },
+    {
+      "page_number": 95,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR interrupt setting bits"
+    },
+    {
+      "page_number": 96,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR high rate duration bits"
+    },
+    {
+      "page_number": 97,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR register bit tables"
+    },
+    {
+      "page_number": 98,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR_AM_SET bit table"
+    },
+    {
+      "page_number": 99,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "digital interface protocol select I2C address pin"
+    },
+    {
+      "page_number": 100,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C slave address selection table"
+    },
+    {
+      "page_number": 101,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timing diagram read write bit"
+    },
+    {
+      "page_number": 102,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C read write framing auto-increment"
+    },
+    {
+      "page_number": 103,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "UART register read write packet framing"
+    },
+    {
+      "page_number": 104,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "HID over I2C prose no register detail"
+    },
+    {
+      "page_number": 105,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin-out package drawing"
+    },
+    {
+      "page_number": 106,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "pin description I2C address select"
+    },
+    {
+      "page_number": 107,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "I2C connection application circuit"
+    },
+    {
+      "page_number": 108,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "UART connection application circuit"
+    },
+    {
+      "page_number": 109,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "HID-I2C connection diagram application circuit"
+    },
+    {
+      "page_number": 110,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "clock source selection via SYS_TRIGGER CLK_SEL bits"
+    },
+    {
+      "page_number": 111,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "internal clock mode via CLK_SEL register bit"
+    },
+    {
+      "page_number": 112,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline dimensions drawing"
+    },
+    {
+      "page_number": 113,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "marking soldering and handling instructions"
+    },
+    {
+      "page_number": 114,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape reel and environmental safety information"
+    },
+    {
+      "page_number": 115,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "legal disclaimer text"
+    },
+    {
+      "page_number": 116,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "document history and modifications table"
+    },
+    {
+      "page_number": 117,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "document history continuation and contact info"
+    }
+  ],
+  "kept_pages": [
+    19,
+    20,
+    22,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    106,
+    110,
+    111
+  ],
+  "fallback_used": false
+}

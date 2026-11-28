@@ -1,0 +1,93 @@
+{
+  "chip_id": "tca9548a",
+  "part_number": "TCA9548A",
+  "vendor": "Texas Instruments",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x70",
+      "0x71",
+      "0x72",
+      "0x73",
+      "0x74",
+      "0x75",
+      "0x76",
+      "0x77"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "CONTROL",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 18,
+      "description": "Channel selection control register written immediately after the device address.",
+      "fields": [
+        {
+          "name": "channel_0",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Channel 0 selection, 1 enables SC0/SD0."
+        },
+        {
+          "name": "channel_1",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Channel 1 selection, 1 enables SC1/SD1."
+        },
+        {
+          "name": "channel_2",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Channel 2 selection, 1 enables SC2/SD2."
+        },
+        {
+          "name": "channel_3",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Channel 3 selection, 1 enables SC3/SD3."
+        },
+        {
+          "name": "channel_4",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Channel 4 selection, 1 enables SC4/SD4."
+        },
+        {
+          "name": "channel_5",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Channel 5 selection, 1 enables SC5/SD5."
+        },
+        {
+          "name": "channel_6",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Channel 6 selection, 1 enables SC6/SD6."
+        },
+        {
+          "name": "channel_7",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Channel 7 selection, 1 enables SC7/SD7."
+        }
+      ]
+    }
+  ],
+  "init_sequence": []
+}

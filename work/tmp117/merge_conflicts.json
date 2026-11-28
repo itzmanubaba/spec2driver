@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "width_bits",
+    "address": "0x00",
+    "kept": 8,
+    "discarded": 16,
+    "kept_name": "POINTER",
+    "discarded_name": "TEMP_RESULT",
+    "kept_source_page": 20,
+    "discarded_source_page": 26
+  },
+  {
+    "kind": "access",
+    "address": "0x00",
+    "kept": "WO",
+    "discarded": "RO",
+    "kept_name": "POINTER",
+    "discarded_name": "TEMP_RESULT",
+    "kept_source_page": 20,
+    "discarded_source_page": 26
+  }
+]

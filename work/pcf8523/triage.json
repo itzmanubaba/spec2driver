@@ -1,0 +1,600 @@
+{
+  "chip_id": "pcf8523",
+  "page_count": 78,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover features applications"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "ordering marking information"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "block diagram"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin configuration drawings"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin description table"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "register_map",
+        "bus_protocol"
+      ],
+      "reason": "register addresses and auto-increment described"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "register_map",
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "registers overview table with bit positions"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "registers overview continued timer registers"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Control_1 bit description table"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Control_2 bit description table"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Control_3 bit description table"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "register_map",
+        "bus_protocol"
+      ],
+      "reason": "reset values table and I2C reset timing"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "interrupt sources and control bits described"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "interrupt block diagram with flag enable bits"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "PM bits encodings in Control_3 register"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "battery switch bits BSIE BSF described"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "battery switch-over waveform graph"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "battery switching and low detection waveforms"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "battery low waveform and time register prose"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Seconds register address 03h bit description"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Minutes Hours Days register bit tables"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Weekdays Months register bit tables"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "Years bit table and slave address timing"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Minute_alarm Hour_alarm register bit tables"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Day_alarm Weekday_alarm bit tables"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Control_2 flag bits and clear example"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "AF timing diagram only"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Offset register bit description"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Offset correction values tables"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Offset correction pulses tables"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "Offset calibration calculation workflow"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Tmr_CLKOUT_ctrl bit description"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Tmr_A freq and value bit tables"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Tmr_B freq and value bit tables"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Timer A register bit configuration prose"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Watchdog countdown register bit prose"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "countdown timer register bits CTAF CTAIE"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Timer B register bits CTBF Tmr_B_reg"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "second interrupt SIE SF register bits"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "timer interrupt TAM TBM register bits"
+    },
+    {
+      "page_number": 41,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "timer pulse width TBW register bits"
+    },
+    {
+      "page_number": 42,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "clearing CTAF CTAIE flag diagram"
+    },
+    {
+      "page_number": 43,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "STOP bit function description"
+    },
+    {
+      "page_number": 44,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C interface bit transfer"
+    },
+    {
+      "page_number": 45,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C START STOP system configuration"
+    },
+    {
+      "page_number": 46,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C slave address byte table"
+    },
+    {
+      "page_number": 47,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C read write bus protocol framing"
+    },
+    {
+      "page_number": 48,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "safety notes ESD light"
+    },
+    {
+      "page_number": 49,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "limiting values absolute maximum ratings"
+    },
+    {
+      "page_number": 50,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "static characteristics electrical specifications"
+    },
+    {
+      "page_number": 51,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "static characteristics continued electrical specs"
+    },
+    {
+      "page_number": 52,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "dynamic characteristics I2C timing electrical table"
+    },
+    {
+      "page_number": 53,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timing diagram showing R/W bit"
+    },
+    {
+      "page_number": 54,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application circuit battery switchover RC network"
+    },
+    {
+      "page_number": 55,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application diagram circuit"
+    },
+    {
+      "page_number": 56,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline SO8 drawing"
+    },
+    {
+      "page_number": 57,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline HVSON8 drawing"
+    },
+    {
+      "page_number": 58,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline TSSOP14 drawing"
+    },
+    {
+      "page_number": 59,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "bare die outline dimensions"
+    },
+    {
+      "page_number": 60,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "bare die bump locations alignment"
+    },
+    {
+      "page_number": 61,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "handling and tape reel packing"
+    },
+    {
+      "page_number": 62,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "wafer and film frame carrier"
+    },
+    {
+      "page_number": 63,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "film frame carrier drawing"
+    },
+    {
+      "page_number": 64,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "soldering SMD packages prose"
+    },
+    {
+      "page_number": 65,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "reflow soldering temperatures"
+    },
+    {
+      "page_number": 66,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "temperature profile and footprint drawing"
+    },
+    {
+      "page_number": 67,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "footprint information drawing"
+    },
+    {
+      "page_number": 68,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "RTC selection comparison table"
+    },
+    {
+      "page_number": 69,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "RTC selection table continued"
+    },
+    {
+      "page_number": 70,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "abbreviations list"
+    },
+    {
+      "page_number": 71,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "references list"
+    },
+    {
+      "page_number": 72,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "revision history table"
+    },
+    {
+      "page_number": 73,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "legal disclaimers and definitions"
+    },
+    {
+      "page_number": 74,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "trademarks and contact information"
+    },
+    {
+      "page_number": 75,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "list of tables"
+    },
+    {
+      "page_number": 76,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "list of figures"
+    },
+    {
+      "page_number": 77,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents"
+    },
+    {
+      "page_number": 78,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents continued"
+    }
+  ],
+  "kept_pages": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    53
+  ],
+  "fallback_used": false
+}

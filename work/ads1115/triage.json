@@ -1,0 +1,427 @@
+{
+  "chip_id": "ads1115",
+  "page_count": 57,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover features description"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "device comparison pin functions"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum ratings thermal"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics table"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics I2C timing"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical characteristics graphs"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical characteristics graphs"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical characteristics graphs"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical characteristics graphs"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "noise performance tables"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "detailed description block diagrams"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "multiplexer configured by Config MUX bits"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "analog input circuit impedance"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "PGA and data rate Config bits"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "comparator Config bits and threshold registers"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "conversion ready bits and SMBus alert"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "bitfield_detail",
+        "init_sequence"
+      ],
+      "reason": "power-up reset and MODE OS bits"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C interface description"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "ADDR pin I2C addresses and pointer byte order"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C read timing and address pointer"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C write and SMBus alert timing diagrams"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "data format code transitions"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register map and bit field tables"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Config register bit diagrams and field descriptions"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Config register field descriptions continued"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Lo_thresh and Hi_thresh register bit diagrams"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "Application basic I2C connections circuit"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "Application single-ended input circuit guidance"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "Analog input filtering and aliasing discussion"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "ADDR pin selects I2C address multiple devices"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "init_sequence",
+        "bus_protocol"
+      ],
+      "reason": "Quick-start example write Config register bytes"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "Typical shunt current application design"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "Shunt resistor and op-amp design considerations"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "Noise RC filter circuit implementation parameters"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "Application results and measurement curves"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "power supply decoupling recommendations"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "layout guidelines"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "layout example drawings"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "documentation support and legal"
+    },
+    {
+      "page_number": 41,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "revision history"
+    },
+    {
+      "page_number": 42,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package ordering information"
+    },
+    {
+      "page_number": 43,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package ordering information continued"
+    },
+    {
+      "page_number": 44,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "disclaimer and qualified versions"
+    },
+    {
+      "page_number": 45,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel information"
+    },
+    {
+      "page_number": 46,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel box dimensions"
+    },
+    {
+      "page_number": 47,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "generic package view"
+    },
+    {
+      "page_number": 48,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline drawing"
+    },
+    {
+      "page_number": 49,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example board layout land pattern"
+    },
+    {
+      "page_number": 50,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example stencil design solder paste"
+    },
+    {
+      "page_number": 51,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline mechanical drawing"
+    },
+    {
+      "page_number": 52,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example board layout land pattern"
+    },
+    {
+      "page_number": 53,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example stencil design solder paste"
+    },
+    {
+      "page_number": 54,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline mechanical drawing"
+    },
+    {
+      "page_number": 55,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example board layout land pattern"
+    },
+    {
+      "page_number": 56,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example stencil design solder paste"
+    },
+    {
+      "page_number": 57,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "legal disclaimer notice"
+    }
+  ],
+  "kept_pages": [
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    27,
+    31,
+    32
+  ],
+  "fallback_used": false
+}

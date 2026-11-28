@@ -1,0 +1,467 @@
+{
+  "chip_id": "max30102",
+  "part_number": "MAX30102",
+  "vendor": "Analog Devices / Maxim",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x57"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0xFF",
+    "expected_value": "0x15",
+    "source_page": 12
+  },
+  "registers": [
+    {
+      "name": "INTERRUPT_STATUS_1",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 13,
+      "description": "Interrupt status 1 flags.",
+      "fields": [
+        {
+          "name": "a_full",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "FIFO almost full flag."
+        },
+        {
+          "name": "ppg_rdy",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "New FIFO data ready."
+        },
+        {
+          "name": "alc_ovf",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Ambient light cancellation overflow."
+        },
+        {
+          "name": "prox_int",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Proximity threshold triggered."
+        },
+        {
+          "name": "pwr_rdy",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Power ready flag."
+        }
+      ]
+    },
+    {
+      "name": "INTERRUPT_STATUS_2",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 13,
+      "description": "Interrupt status 2 flags.",
+      "fields": [
+        {
+          "name": "die_temp_rdy",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Internal die temperature ready."
+        }
+      ]
+    },
+    {
+      "name": "INTERRUPT_ENABLE_1",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "Interrupt enable 1 controls.",
+      "fields": [
+        {
+          "name": "a_full_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "FIFO almost full interrupt enable."
+        },
+        {
+          "name": "ppg_rdy_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "PPG ready interrupt enable."
+        },
+        {
+          "name": "alc_ovf_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Ambient light cancellation overflow interrupt enable."
+        },
+        {
+          "name": "prox_int_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Proximity interrupt enable."
+        }
+      ]
+    },
+    {
+      "name": "INTERRUPT_ENABLE_2",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "Interrupt enable 2 controls.",
+      "fields": [
+        {
+          "name": "die_temp_rdy_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Die temperature ready interrupt enable."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_WRITE_POINTER",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "FIFO write pointer.",
+      "fields": [
+        {
+          "name": "fifo_wr_ptr",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FIFO write pointer."
+        }
+      ]
+    },
+    {
+      "name": "OVERFLOW_COUNTER",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "FIFO overflow counter.",
+      "fields": [
+        {
+          "name": "ovf_counter",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Overflow counter."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_READ_POINTER",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "FIFO read pointer.",
+      "fields": [
+        {
+          "name": "fifo_rd_ptr",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FIFO read pointer."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_DATA",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "FIFO data register.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_CONFIGURATION",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 18,
+      "description": "Controls FIFO sample averaging, rollover on full, and almost-full interrupt level.",
+      "fields": [
+        {
+          "name": "smp_ave",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Number of samples averaged per FIFO sample."
+        },
+        {
+          "name": "fifo_rollover_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "FIFO rolls over to zero when full if set."
+        },
+        {
+          "name": "fifo_a_full",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Number of empty FIFO samples remaining when interrupt is issued."
+        }
+      ]
+    },
+    {
+      "name": "MODE_CONFIGURATION",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Controls shutdown, reset, and operating mode of the device.",
+      "fields": [
+        {
+          "name": "shdn",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Shutdown control, set to one for power-save mode."
+        },
+        {
+          "name": "reset",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Reset control, set to one to reset the device."
+        },
+        {
+          "name": "mode",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Operating mode control for heart rate, SpO2, or multi-LED mode."
+        }
+      ]
+    },
+    {
+      "name": "SPO2_CONFIGURATION",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Controls SpO2 ADC range, sample rate, and LED pulse width.",
+      "fields": [
+        {
+          "name": "spo2_adc_rge",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "SpO2 ADC full-scale range control."
+        },
+        {
+          "name": "spo2_sr",
+          "msb": 4,
+          "lsb": 2,
+          "access": "RW",
+          "description": "SpO2 sample rate control."
+        },
+        {
+          "name": "led_pw",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED pulse width and ADC resolution control."
+        }
+      ]
+    },
+    {
+      "name": "LED1_PA",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED1 pulse amplitude current level setting.",
+      "fields": []
+    },
+    {
+      "name": "LED2_PA",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED2 pulse amplitude current level setting.",
+      "fields": []
+    },
+    {
+      "name": "PILOT_PA",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "Pilot LED pulse amplitude for proximity and multi-LED modes.",
+      "fields": []
+    },
+    {
+      "name": "MULTI_LED_MODE_CONTROL_1",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "Multi-LED mode control for time slots 1 and 2.",
+      "fields": [
+        {
+          "name": "slot2",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Slot 2 LED selection."
+        },
+        {
+          "name": "slot1",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Slot 1 LED selection."
+        }
+      ]
+    },
+    {
+      "name": "MULTI_LED_MODE_CONTROL_2",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "Multi-LED mode control for time slots 3 and 4.",
+      "fields": [
+        {
+          "name": "slot4",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Slot 4 LED selection."
+        },
+        {
+          "name": "slot3",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Slot 3 LED selection."
+        }
+      ]
+    },
+    {
+      "name": "DIE_TEMP_INTEGER",
+      "address": "0x1F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "Integer part of die temperature measurement in two's complement.",
+      "fields": []
+    },
+    {
+      "name": "DIE_TEMP_FRACTION",
+      "address": "0x20",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "Fractional part of die temperature measurement.",
+      "fields": [
+        {
+          "name": "tfrac",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Fractional temperature value."
+        }
+      ]
+    },
+    {
+      "name": "DIE_TEMPERATURE_CONFIG",
+      "address": "0x21",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "Die temperature configuration and temperature enable control.",
+      "fields": [
+        {
+          "name": "temp_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Temperature enable, self-clearing single temperature reading trigger."
+        }
+      ]
+    },
+    {
+      "name": "PROXIMITY_INTERRUPT_THRESHOLD",
+      "address": "0x30",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Proximity mode interrupt threshold for IR ADC count.",
+      "fields": []
+    },
+    {
+      "name": "REVISION_ID",
+      "address": "0xFE",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 12,
+      "description": "Revision identification.",
+      "fields": []
+    },
+    {
+      "name": "PART_ID",
+      "address": "0xFF",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x15",
+      "source_page": 12,
+      "description": "Part identification.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0xFF",
+      "value": "0x15",
+      "source_page": 12
+    }
+  ]
+}

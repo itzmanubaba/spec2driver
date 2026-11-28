@@ -1,0 +1,667 @@
+{
+  "chip_id": "bq25895",
+  "part_number": "BQ25895",
+  "vendor": "Texas Instruments",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x6A"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "REG00",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x08",
+      "source_page": 32,
+      "description": "HIZ mode, ILIM pin enable and input current limit.",
+      "fields": [
+        {
+          "name": "en_hiz",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Enable HIZ mode."
+        },
+        {
+          "name": "en_ilim",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Enable ILIM pin."
+        },
+        {
+          "name": "iinlim",
+          "msb": 5,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Input current limit."
+        }
+      ]
+    },
+    {
+      "name": "REG01",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x05",
+      "source_page": 33,
+      "description": "Boost thermal thresholds and input voltage limit offset.",
+      "fields": [
+        {
+          "name": "bhot",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Boost mode hot temperature monitor threshold."
+        },
+        {
+          "name": "bcold",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Boost mode cold temperature monitor threshold."
+        },
+        {
+          "name": "vindpm_os",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Input voltage limit offset."
+        }
+      ]
+    },
+    {
+      "name": "REG02",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x3D",
+      "source_page": 34,
+      "description": "ADC conversion control, boost frequency and adapter detection enables.",
+      "fields": [
+        {
+          "name": "conv_start",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "ADC conversion start control."
+        },
+        {
+          "name": "conv_rate",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "ADC conversion rate selection."
+        },
+        {
+          "name": "boost_freq",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Boost mode frequency selection."
+        },
+        {
+          "name": "ico_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Input current optimizer enable."
+        },
+        {
+          "name": "hvdcp_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "High voltage DCP handshake enable."
+        },
+        {
+          "name": "maxc_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "MaxCharge adapter enable."
+        },
+        {
+          "name": "force_dpdm",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Force D+/D- detection."
+        },
+        {
+          "name": "auto_dpdm_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Automatic D+/D- detection enable."
+        }
+      ]
+    },
+    {
+      "name": "REG03",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x3A",
+      "source_page": 35,
+      "description": "Battery load, watchdog reset, OTG, charge enable and minimum system voltage.",
+      "fields": [
+        {
+          "name": "bat_loaden",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Battery load enable."
+        },
+        {
+          "name": "wd_rst",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "I2C watchdog timer reset."
+        },
+        {
+          "name": "otg_config",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Boost OTG mode configuration."
+        },
+        {
+          "name": "chg_config",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Charge enable configuration."
+        },
+        {
+          "name": "sys_min",
+          "msb": 3,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Minimum system voltage limit."
+        }
+      ]
+    },
+    {
+      "name": "REG04",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x20",
+      "source_page": 36,
+      "description": "Current pulse control enable and fast charge current limit.",
+      "fields": [
+        {
+          "name": "en_pumpx",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Current pulse control enable."
+        },
+        {
+          "name": "ichg",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Fast charge current limit."
+        }
+      ]
+    },
+    {
+      "name": "REG05",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x13",
+      "source_page": 37,
+      "description": "Precharge and termination current limits.",
+      "fields": [
+        {
+          "name": "iprechg",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Precharge current limit."
+        },
+        {
+          "name": "iterm",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Termination current limit."
+        }
+      ]
+    },
+    {
+      "name": "REG06",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x5E",
+      "source_page": 38,
+      "description": "Charge voltage limit and battery recharge thresholds.",
+      "fields": [
+        {
+          "name": "vreg",
+          "msb": 7,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Charge voltage limit."
+        },
+        {
+          "name": "batlowv",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Battery precharge to fast charge threshold."
+        },
+        {
+          "name": "vrechg",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Battery recharge threshold offset."
+        }
+      ]
+    },
+    {
+      "name": "REG07",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x9D",
+      "source_page": 39,
+      "description": "Charging termination, STAT pin, watchdog and charge timer settings.",
+      "fields": [
+        {
+          "name": "en_term",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Charging Termination Enable."
+        },
+        {
+          "name": "stat_dis",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "STAT Pin Disable."
+        },
+        {
+          "name": "watchdog",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "I2C Watchdog Timer Setting."
+        },
+        {
+          "name": "en_timer",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Charging Safety Timer Enable."
+        },
+        {
+          "name": "chg_timer",
+          "msb": 2,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Fast Charge Timer Setting."
+        }
+      ]
+    },
+    {
+      "name": "REG08",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x03",
+      "source_page": 40,
+      "description": "IR compensation and thermal regulation threshold settings.",
+      "fields": [
+        {
+          "name": "bat_comp",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "IR Compensation Resistor Setting."
+        },
+        {
+          "name": "vclamp",
+          "msb": 4,
+          "lsb": 2,
+          "access": "RW",
+          "description": "IR Compensation Voltage Clamp above VREG."
+        },
+        {
+          "name": "treg",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Thermal Regulation Threshold."
+        }
+      ]
+    },
+    {
+      "name": "REG09",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x44",
+      "source_page": 41,
+      "description": "Force ICO, safety timer, BATFET and current pulse control.",
+      "fields": [
+        {
+          "name": "force_ico",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Force Start Input Current Optimizer (ICO)."
+        },
+        {
+          "name": "tmr2x_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Safety Timer Setting during DPM or Thermal Regulation."
+        },
+        {
+          "name": "batfet_dis",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Force BATFET off to enable ship mode."
+        },
+        {
+          "name": "batfet_dly",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "BATFET turn off delay control."
+        },
+        {
+          "name": "batfet_rst_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "BATFET full system reset enable."
+        },
+        {
+          "name": "pumpx_up",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Current pulse control voltage up enable."
+        },
+        {
+          "name": "pumpx_dn",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Current pulse control voltage down enable."
+        }
+      ]
+    },
+    {
+      "name": "REG0A",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x93",
+      "source_page": 42,
+      "description": "Boost Mode Voltage Regulation setting.",
+      "fields": [
+        {
+          "name": "boostv",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Boost Mode Voltage Regulation."
+        }
+      ]
+    },
+    {
+      "name": "REG0B",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 43,
+      "description": "VBUS, charging, power good, USB and VSYS status.",
+      "fields": [
+        {
+          "name": "vbus_stat",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RO",
+          "description": "VBUS Status register."
+        },
+        {
+          "name": "chrg_stat",
+          "msb": 4,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Charging Status."
+        },
+        {
+          "name": "pg_stat",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Power Good Status."
+        },
+        {
+          "name": "sdp_stat",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "USB Input Status."
+        },
+        {
+          "name": "vsys_stat",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "VSYS Regulation Status."
+        }
+      ]
+    },
+    {
+      "name": "REG0C",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 44,
+      "description": "Watchdog, boost, charge, battery and NTC fault status.",
+      "fields": [
+        {
+          "name": "watchdog_fault",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Watchdog Fault Status."
+        },
+        {
+          "name": "boost_fault",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Boost Mode Fault Status."
+        },
+        {
+          "name": "chrg_fault",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Charge Fault Status."
+        },
+        {
+          "name": "bat_fault",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Battery Fault Status."
+        },
+        {
+          "name": "ntc_fault",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RO",
+          "description": "NTC Fault Status."
+        }
+      ]
+    },
+    {
+      "name": "REG13",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x12",
+      "source_page": 48,
+      "description": "VINDPM and IINDPM status and input current limit in effect.",
+      "fields": [
+        {
+          "name": "vdpn_stat",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "VINDPM Status: 0 = not in VINDPM, 1 = VINDPM."
+        },
+        {
+          "name": "idpm_stat",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "IINDPM Status: 0 = not in IINDPM, 1 = IINDPM."
+        },
+        {
+          "name": "idpm_lim",
+          "msb": 5,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Input current limit in effect while ICO is enabled."
+        }
+      ]
+    },
+    {
+      "name": "REG14",
+      "address": "0x0E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 48,
+      "description": "Register reset, ICO status, device configuration and revision.",
+      "fields": [
+        {
+          "name": "reg_rst",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Write 1 to reset to default register values and reset safety timer."
+        },
+        {
+          "name": "ico_optimized",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Input Current Optimizer status: 0 = in progress, 1 = maximum detected."
+        },
+        {
+          "name": "pn",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Device configuration: 111 = BQ25895."
+        },
+        {
+          "name": "ts_profile",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Temperature profile: 0 = cold/hot (default)."
+        },
+        {
+          "name": "dev_rev",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Device revision: 01."
+        }
+      ]
+    },
+    {
+      "name": "REG0F",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 46,
+      "description": "ADC conversion of System Voltage (VSYS).",
+      "fields": [
+        {
+          "name": "sysv",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RO",
+          "description": "ADDC conversion of System Voltage (VSYS)."
+        }
+      ]
+    },
+    {
+      "name": "REG10",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 46,
+      "description": "ADC conversion of TS Voltage as percentage of REGN.",
+      "fields": [
+        {
+          "name": "tspct",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RO",
+          "description": "ADC conversion of TS Voltage as percentage of REGN."
+        }
+      ]
+    },
+    {
+      "name": "REG11",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 25,
+      "description": "VBUS voltage measurement register.",
+      "fields": []
+    },
+    {
+      "name": "REG12",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 25,
+      "description": "Battery charge current measurement register.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x03",
+      "value": "0x7A",
+      "source_page": 31
+    }
+  ]
+}

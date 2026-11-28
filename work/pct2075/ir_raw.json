@@ -1,0 +1,139 @@
+{
+  "chip_id": "pct2075",
+  "part_number": "PCT2075",
+  "vendor": "NXP",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x28",
+      "0x29",
+      "0x2A",
+      "0x2B",
+      "0x2C",
+      "0x2D",
+      "0x2E",
+      "0x2F",
+      "0x35",
+      "0x36",
+      "0x37",
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B",
+      "0x4C",
+      "0x4D",
+      "0x4E",
+      "0x4F",
+      "0x70",
+      "0x71",
+      "0x72",
+      "0x73",
+      "0x74",
+      "0x75",
+      "0x76",
+      "0x77"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 16,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "TEMP",
+      "address": "0x00",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 11,
+      "description": "Temperature register storing measured temperature data.",
+      "fields": []
+    },
+    {
+      "name": "CONF",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 11,
+      "description": "Configuration register to set the device operating condition.",
+      "fields": [
+        {
+          "name": "os_f_que",
+          "msb": 4,
+          "lsb": 3,
+          "access": "RW",
+          "description": "OS fault queue programming."
+        },
+        {
+          "name": "os_pol",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "OS polarity selection."
+        },
+        {
+          "name": "os_comp_int",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "OS operation mode selection."
+        },
+        {
+          "name": "shutdown",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Device operation mode selection."
+        }
+      ]
+    },
+    {
+      "name": "THYST",
+      "address": "0x02",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x4B00",
+      "source_page": 13,
+      "description": "Hysteresis temperature limit Thyst, default 75 C.",
+      "fields": []
+    },
+    {
+      "name": "TOS",
+      "address": "0x03",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x5000",
+      "source_page": 12,
+      "description": "Overtemperature shutdown threshold Tos, default 80 C.",
+      "fields": []
+    },
+    {
+      "name": "TIDLE",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 13,
+      "description": "Temperature conversion idle cycle time, default 100 ms.",
+      "fields": [
+        {
+          "name": "tidle",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Temperature idle time value."
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x01",
+      "value": "0x00",
+      "source_page": 11
+    }
+  ]
+}

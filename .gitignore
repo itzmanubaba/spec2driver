@@ -13,7 +13,18 @@ __pycache__/
 *.egg-info/
 
 # Local runtime work & large raw PDFs (fetchable via scripts/fetch_datasheets.py)
-work/
+work/**
+!work/*/
+!work/*/triage.json
+!work/*/ir_raw.json
+!work/*/merge_conflicts.json
+!work/*/verify_report.json
+!work/*/timing.json
+!work/ablation_baseline/*/
+!work/ablation_baseline/*/ir_raw.json
+!work/ablation_baseline/*/status.json
+!work/ablation_baseline/timing.json
+work/cargo_target/
 demo_output/
 datasheets/pdfs/
 traces/ledger.db

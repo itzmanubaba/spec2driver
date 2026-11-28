@@ -98,10 +98,10 @@
 
 ## Wave 6 — Rich CLI, Demo Readiness, README & Submission Audit (~$0.30–$0.50)
 **Specs to read:** `specs/07-cli-demo-and-submission.md`
-- [ ] Polish `src/spec2driver/cli.py` (`smoke`, `run`, `verify`, `bench`, `ablation`, `budget`, `demo-reset`) with Rich live progress table, cache-hit %, live `$0.0000` spend ticker, and Gate 1/2/3 pass badges.
-- [ ] Implement `scripts/demo_reset.py` to clean a 3-chip demo workspace (`bme280`, `ina219`, `ads1115`) without touching the full 35-chip `generated_crates/` or wiping `traces/trace.jsonl`.
-- [ ] Generate publication-grade `README.md` with architecture diagram, real benchmark tables, ablation numbers, unit economics, and exact CLI reproduction commands.
-- [ ] Run full offline + security hygiene audit (no secrets, clean `git status`, reproducible `cargo test --workspace`, `traces/trace.jsonl` valid JSONL).
+- [x] Polish `src/spec2driver/cli.py` (`smoke`, `run`, `verify`, `bench`, `ablation`, `budget`, `demo-reset`) with Rich live progress table, cache-hit %, live `$0.0000` spend ticker, and Gate 1/2/3 pass badges.
+- [x] Implement `scripts/demo_reset.py` to clean a 3-chip demo workspace (`bme280`, `ina219`, `ads1115`) without touching the full 35-chip `generated_crates/` or wiping `traces/trace.jsonl`.
+- [x] Generate publication-grade `README.md` with architecture diagram, real benchmark tables, ablation numbers, unit economics, and exact CLI reproduction commands.
+- [x] Run full offline + security hygiene audit (no secrets, clean `git status`, reproducible `cargo test --workspace`, `traces/trace.jsonl` valid JSONL).
 - **Wave 6 Gate:**
   - Dry-run the 3-minute demo end-to-end (`spec2driver run --demo` + `cargo test --workspace` + `spec2driver bench`).
   - Confirm `python scripts/check_budget.py` reports total spend strictly `< $8.50`.

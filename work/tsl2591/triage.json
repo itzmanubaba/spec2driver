@@ -1,0 +1,195 @@
+{
+  "chip_id": "tsl2591",
+  "page_count": 25,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover and features"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "block diagram and prose"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin diagram and description"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C address in ordering table"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "ALS performance characteristics table"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "I2C timing characteristics"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical spectral graphs"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical performance graphs"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "register summary table with addresses"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "COMMAND register bit fields"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ENABLE register bit fields"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CONTROL register bit fields AGAIN ATIME"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "ALS interrupt threshold register addresses table"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "PERSIST register APERS bit table"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "PID ID Status registers bit details"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "register_map",
+        "bus_protocol"
+      ],
+      "reason": "ALS data register addresses and auto-increment read"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical application hardware circuit"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "PCB pad layout drawing"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package drawings and markings"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel mechanical data"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "solder reflow profile information"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "storage moisture sensitivity information"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "RoHS compliant statement"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "copyright and disclaimer legal notice"
+    }
+  ],
+  "kept_pages": [
+    4,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "fallback_used": false
+}

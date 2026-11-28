@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "access",
+    "address": "0xFA",
+    "kept": "WO",
+    "discarded": "RW",
+    "kept_name": "ALL_LED_ON_L",
+    "discarded_name": "ALL_LED_ON_L",
+    "kept_source_page": 25,
+    "discarded_source_page": 13
+  },
+  {
+    "kind": "access",
+    "address": "0xFB",
+    "kept": "WO",
+    "discarded": "RW",
+    "kept_name": "ALL_LED_ON_H",
+    "discarded_name": "ALL_LED_ON_H",
+    "kept_source_page": 25,
+    "discarded_source_page": 13
+  },
+  {
+    "kind": "access",
+    "address": "0xFC",
+    "kept": "WO",
+    "discarded": "RW",
+    "kept_name": "ALL_LED_OFF_L",
+    "discarded_name": "ALL_LED_OFF_L",
+    "kept_source_page": 25,
+    "discarded_source_page": 13
+  },
+  {
+    "kind": "access",
+    "address": "0xFD",
+    "kept": "WO",
+    "discarded": "RW",
+    "kept_name": "ALL_LED_OFF_H",
+    "discarded_name": "ALL_LED_OFF_H",
+    "kept_source_page": 25,
+    "discarded_source_page": 13
+  }
+]

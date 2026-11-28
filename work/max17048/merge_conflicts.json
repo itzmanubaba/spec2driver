@@ -1,0 +1,12 @@
+[
+  {
+    "kind": "access",
+    "address": "0xFE",
+    "kept": "RW",
+    "discarded": "WO",
+    "kept_name": "CMD",
+    "discarded_name": "CMD",
+    "kept_source_page": 11,
+    "discarded_source_page": 14
+  }
+]

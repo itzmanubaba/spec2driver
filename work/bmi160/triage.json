@@ -1,0 +1,895 @@
+{
+  "chip_id": "bmi160",
+  "page_count": 114,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover page"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "features and applications"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "general description prose"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents register listing"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical parameter specification"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "accelerometer electrical characteristics"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "gyroscope electrical characteristics"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "temperature sensor electrical characteristics"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum ratings"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "block diagram data flow"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "power modes prose no bit detail"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "current consumption by power mode"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "low power operation timing diagrams"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "current noise tables PMU prose"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "magnetometer power mode prose registers"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SENSORTIME bit m resolution table"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ACC_CONF filter parameters field values"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ACC_CONF acc_bwp acc_us field values"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "gyro GYR_CONF gyr_bwp gyr_odr values"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "FIFO size prose no registers"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "FIFO burst read frames framing"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO header byte bit format table"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO header bit field tables"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO control frame bit table"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO conditions referencing registers and fields"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "interrupt controller registers and fields"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "any-motion interrupt register fields"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "significant motion INT_MOTION register field"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "step and tap interrupt register fields"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "tap and orientation interrupt registers"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "orientation coordinate math graphs"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "orientation mode field value tables"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "orientation hysteresis field tables"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "orientation hysteresis field tables continuation"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "orientation interrupt blocking register bits"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "flat and orientation interrupt register fields"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "low-g high-g interrupt register configuration"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "high-g slow-motion interrupt register fields"
+    },
+    {
+      "page_number": 41,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "slow-motion interrupt timing fields"
+    },
+    {
+      "page_number": 42,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "no-motion interrupt field logic diagrams"
+    },
+    {
+      "page_number": 43,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "interrupt FIFO PMU register bit fields"
+    },
+    {
+      "page_number": 44,
+      "tags": [
+        "init_sequence",
+        "bitfield_detail"
+      ],
+      "reason": "self-test register settings sequence"
+    },
+    {
+      "page_number": 45,
+      "tags": [
+        "bitfield_detail",
+        "init_sequence"
+      ],
+      "reason": "self-test and offset compensation registers"
+    },
+    {
+      "page_number": 46,
+      "tags": [
+        "bitfield_detail",
+        "init_sequence"
+      ],
+      "reason": "offset compensation CMD register procedure"
+    },
+    {
+      "page_number": 47,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "NVM write three-step register procedure"
+    },
+    {
+      "page_number": 48,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register map summary with bit fields"
+    },
+    {
+      "page_number": 49,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "BMI160 register map table"
+    },
+    {
+      "page_number": 50,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CHIPID ERR_REG bit definitions"
+    },
+    {
+      "page_number": 51,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "PMU_STATUS bit definitions and encodings"
+    },
+    {
+      "page_number": 52,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "DATA register address field table"
+    },
+    {
+      "page_number": 53,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SENSORTIME bit definitions"
+    },
+    {
+      "page_number": 54,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "STATUS and INT_STATUS bit definitions"
+    },
+    {
+      "page_number": 55,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_STATUS bit definitions"
+    },
+    {
+      "page_number": 56,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_STATUS TEMPERATURE definitions"
+    },
+    {
+      "page_number": 57,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO_LENGTH bit definitions"
+    },
+    {
+      "page_number": 58,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO_DATA ACC_CONF bit definitions"
+    },
+    {
+      "page_number": 59,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ACC_CONF ACC_RANGE field encodings"
+    },
+    {
+      "page_number": 60,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR_CONF bit definitions and encodings"
+    },
+    {
+      "page_number": 61,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "GYR_RANGE and MAG_CONF bit tables"
+    },
+    {
+      "page_number": 62,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MAG_CONF continuation and FIFO_DOWNS bits"
+    },
+    {
+      "page_number": 63,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO_CONFIG bit tables and fields"
+    },
+    {
+      "page_number": 64,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "MAG_IF bit definitions and I2C address"
+    },
+    {
+      "page_number": 65,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_EN bit definitions"
+    },
+    {
+      "page_number": 66,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_OUT_CTRL bit definitions"
+    },
+    {
+      "page_number": 67,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_LATCH bits and INT_MAP header"
+    },
+    {
+      "page_number": 68,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_MAP bit to pin mapping"
+    },
+    {
+      "page_number": 69,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_DATA bit tables and fields"
+    },
+    {
+      "page_number": 70,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_LOWHIGH bit tables and thresholds"
+    },
+    {
+      "page_number": 71,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_LOWHIGH continuation bit tables"
+    },
+    {
+      "page_number": 72,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_LOWHIGH continuation and INT_MOTION bits"
+    },
+    {
+      "page_number": 73,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_MOTION register bit tables"
+    },
+    {
+      "page_number": 74,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_MOTION INT_TAP bit tables"
+    },
+    {
+      "page_number": 75,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_TAP INT_ORIENT bit tables"
+    },
+    {
+      "page_number": 76,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_ORIENT bit tables continuation"
+    },
+    {
+      "page_number": 77,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_FLAT register bit tables"
+    },
+    {
+      "page_number": 78,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FOC_CONF CONF bit tables"
+    },
+    {
+      "page_number": 79,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "IF_CONF PMU_TRIGGER bit tables"
+    },
+    {
+      "page_number": 80,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "PMU_TRIGGER SELF_TEST bit tables"
+    },
+    {
+      "page_number": 81,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SELF_TEST NV_CONF bit tables"
+    },
+    {
+      "page_number": 82,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "OFFSET STEP_CNT register bit tables"
+    },
+    {
+      "page_number": 83,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "STEP_CNT STEP_CONF bit tables"
+    },
+    {
+      "page_number": 84,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "STEP_CONF bit table continuation"
+    },
+    {
+      "page_number": 85,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CMD register bit table"
+    },
+    {
+      "page_number": 86,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CMD field encodings and codes"
+    },
+    {
+      "page_number": 87,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CMD command encodings continuation"
+    },
+    {
+      "page_number": 88,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "digital interfaces I2C SPI primary secondary"
+    },
+    {
+      "page_number": 89,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "primary interface pin mapping protocol selection"
+    },
+    {
+      "page_number": 90,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SPI timing specification primary SPI"
+    },
+    {
+      "page_number": 91,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SPI timing diagram modes configuration"
+    },
+    {
+      "page_number": 92,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SPI read write sequences R/W address bits"
+    },
+    {
+      "page_number": 93,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SPI multiple read I2C slave addresses"
+    },
+    {
+      "page_number": 94,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timings specification table"
+    },
+    {
+      "page_number": 95,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timing diagram START STOP protocol"
+    },
+    {
+      "page_number": 96,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C write read access framing"
+    },
+    {
+      "page_number": 97,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C multiple read framing slave address RW bit"
+    },
+    {
+      "page_number": 98,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "secondary I2C SPI interface pin mapping"
+    },
+    {
+      "page_number": 99,
+      "tags": [
+        "bitfield_detail",
+        "init_sequence"
+      ],
+      "reason": "MAG_IF register bits setup and data mode configuration"
+    },
+    {
+      "page_number": 100,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "secondary magnetometer and OIS SPI interface timing"
+    },
+    {
+      "page_number": 101,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin-out diagrams and pin list"
+    },
+    {
+      "page_number": 102,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "primary I2C SPI connection diagrams"
+    },
+    {
+      "page_number": 103,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SPI and magnetometer connection diagrams"
+    },
+    {
+      "page_number": 104,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SPI and magnetometer connection diagrams"
+    },
+    {
+      "page_number": 105,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "primary I2C secondary SPI OIS diagrams"
+    },
+    {
+      "page_number": 106,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline dimensions"
+    },
+    {
+      "page_number": 107,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "sensing axes orientation"
+    },
+    {
+      "page_number": 108,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "landing pattern recommendation"
+    },
+    {
+      "page_number": 109,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "device marking tables"
+    },
+    {
+      "page_number": 110,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "soldering guidelines profile"
+    },
+    {
+      "page_number": 111,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "handling and tape reel"
+    },
+    {
+      "page_number": 112,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape orientation environmental safety"
+    },
+    {
+      "page_number": 113,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "legal disclaimer"
+    },
+    {
+      "page_number": 114,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "document history modifications"
+    }
+  ],
+  "kept_pages": [
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+  ],
+  "fallback_used": false
+}

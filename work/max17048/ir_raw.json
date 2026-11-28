@@ -1,0 +1,289 @@
+{
+  "chip_id": "max17048",
+  "part_number": "MAX17048",
+  "vendor": "Analog Devices / Maxim",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x36"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 16,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "VCELL",
+      "address": "0x02",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 10,
+      "description": "ADC measurement of VCELL.",
+      "fields": []
+    },
+    {
+      "name": "SOC",
+      "address": "0x04",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 10,
+      "description": "Battery state of charge.",
+      "fields": []
+    },
+    {
+      "name": "MODE",
+      "address": "0x06",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x0000",
+      "source_page": 11,
+      "description": "Initiates quick-start, reports hibernate mode, and enables sleep mode.",
+      "fields": [
+        {
+          "name": "quick_start",
+          "msb": 14,
+          "lsb": 14,
+          "access": "WO",
+          "description": "Generates a first estimate of OCV and SOC based on the immediate cell voltage."
+        },
+        {
+          "name": "en_sleep",
+          "msb": 13,
+          "lsb": 13,
+          "access": "WO",
+          "description": "Enables sleep mode."
+        },
+        {
+          "name": "hib_stat",
+          "msb": 12,
+          "lsb": 12,
+          "access": "RO",
+          "description": "Indicates when the IC is in hibernate mode."
+        }
+      ]
+    },
+    {
+      "name": "VERSION",
+      "address": "0x08",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "IC production version.",
+      "fields": []
+    },
+    {
+      "name": "HIBRT",
+      "address": "0x0A",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x8030",
+      "source_page": 12,
+      "description": "Controls thresholds for entering and exiting hibernate mode.",
+      "fields": [
+        {
+          "name": "hib_thr",
+          "msb": 15,
+          "lsb": 8,
+          "access": "RW",
+          "description": "Hibernate threshold."
+        },
+        {
+          "name": "act_thr",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Active threshold."
+        }
+      ]
+    },
+    {
+      "name": "CONFIG",
+      "address": "0x0C",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x971C",
+      "source_page": 12,
+      "description": "Compensation to optimize performance, sleep mode, alert indicators, and configuration.",
+      "fields": [
+        {
+          "name": "rcomp",
+          "msb": 15,
+          "lsb": 8,
+          "access": "RW",
+          "description": "Compensation value that can be adjusted to optimize IC performance."
+        },
+        {
+          "name": "sleep",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Forces the IC in or out of sleep mode if Mode.EnSleep is set."
+        },
+        {
+          "name": "alsc",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Enables alerting when SOC changes by at least 1%."
+        },
+        {
+          "name": "alrt",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Alert status bit set by the IC when an alert occurs."
+        },
+        {
+          "name": "athd",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Empty alert threshold setting the SOC threshold for an interrupt."
+        }
+      ]
+    },
+    {
+      "name": "VALRT",
+      "address": "0x14",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x00FF",
+      "source_page": 13,
+      "description": "Configures the VCELL range outside of which alerts are generated.",
+      "fields": [
+        {
+          "name": "valrt_min",
+          "msb": 15,
+          "lsb": 8,
+          "access": "RW",
+          "description": "Voltage alert minimum threshold."
+        },
+        {
+          "name": "valrt_max",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Voltage alert maximum threshold."
+        }
+      ]
+    },
+    {
+      "name": "CRATE",
+      "address": "0x16",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 13,
+      "description": "Approximate charge or discharge rate of the battery.",
+      "fields": []
+    },
+    {
+      "name": "VRESET_ID",
+      "address": "0x18",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 13,
+      "description": "Configures VCELL threshold below which the IC resets itself, and factory-programmable ID.",
+      "fields": [
+        {
+          "name": "vreset",
+          "msb": 15,
+          "lsb": 9,
+          "access": "RW",
+          "description": "Adjusts threshold to detect battery removal and reinsertion."
+        },
+        {
+          "name": "dis",
+          "msb": 8,
+          "lsb": 8,
+          "access": "RW",
+          "description": "Disables the analog comparator in hibernate mode."
+        },
+        {
+          "name": "id",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "One-time factory-programmable identifier value."
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "address": "0x1A",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 14,
+      "description": "Alert status identifying which alert condition was met.",
+      "fields": [
+        {
+          "name": "en_vr",
+          "msb": 14,
+          "lsb": 14,
+          "access": "RW",
+          "description": "Enable voltage reset alert."
+        },
+        {
+          "name": "sc",
+          "msb": 13,
+          "lsb": 13,
+          "access": "RW",
+          "description": "1 percent SOC change alert."
+        },
+        {
+          "name": "hd",
+          "msb": 12,
+          "lsb": 12,
+          "access": "RW",
+          "description": "SOC low alert."
+        },
+        {
+          "name": "vr",
+          "msb": 11,
+          "lsb": 11,
+          "access": "RW",
+          "description": "Voltage reset alert."
+        },
+        {
+          "name": "vl",
+          "msb": 10,
+          "lsb": 10,
+          "access": "RW",
+          "description": "Voltage low alert."
+        },
+        {
+          "name": "vh",
+          "msb": 9,
+          "lsb": 9,
+          "access": "RW",
+          "description": "Voltage high alert."
+        },
+        {
+          "name": "ri",
+          "msb": 8,
+          "lsb": 8,
+          "access": "RW",
+          "description": "Reset indicator set on power-up."
+        }
+      ]
+    },
+    {
+      "name": "CMD",
+      "address": "0xFE",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0xFFFF",
+      "source_page": 11,
+      "description": "Sends POR command.",
+      "fields": []
+    }
+  ],
+  "init_sequence": []
+}

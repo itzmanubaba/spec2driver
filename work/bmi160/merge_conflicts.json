@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "access",
+    "address": "0x02",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ERR_REG",
+    "discarded_name": "ERR_REG",
+    "kept_source_page": 50,
+    "discarded_source_page": 100
+  },
+  {
+    "kind": "access",
+    "address": "0x02",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ERR_REG",
+    "discarded_name": "ERR_REG",
+    "kept_source_page": 50,
+    "discarded_source_page": 19
+  },
+  {
+    "kind": "access",
+    "address": "0x02",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "ERR_REG",
+    "discarded_name": "ERR_REG",
+    "kept_source_page": 50,
+    "discarded_source_page": 28
+  },
+  {
+    "kind": "access",
+    "address": "0x58",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "INT_DATA_0",
+    "discarded_name": "INT_DATA_0",
+    "kept_source_page": 69,
+    "discarded_source_page": 20
+  },
+  {
+    "kind": "access",
+    "address": "0x59",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "INT_DATA_1",
+    "discarded_name": "INT_DATA_1",
+    "kept_source_page": 69,
+    "discarded_source_page": 20
+  },
+  {
+    "kind": "width_bits",
+    "address": "0x78",
+    "kept": 16,
+    "discarded": 8,
+    "kept_name": "STEP_CNT",
+    "discarded_name": "STEP_CNT_0",
+    "kept_source_page": 83,
+    "discarded_source_page": 82
+  }
+]

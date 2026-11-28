@@ -1,0 +1,153 @@
+{
+  "chip_id": "qmc5883l",
+  "page_count": 19,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover and features page"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "internal block diagram and block functions"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical specifications table"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum and IO characteristics"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package pin configuration table"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline and chip marking"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "external application circuit diagrams"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "PCB footprint and layout considerations"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "power management prose without register bits"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C slave address 0D and interface modes"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "bitfield_detail",
+        "init_sequence"
+      ],
+      "reason": "mode register 09H bits and operation modes"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "data read sequence with DRDY DOR bits"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "application examples writing named registers with values"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timings and read/write operation definitions"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C write read framing slave address pointer rollover"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register map table and output status register bits"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "status temperature control register bit descriptions"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "control register 1 2 and SETRESET bit tables"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "ordering information and legal notices"
+    }
+  ],
+  "kept_pages": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "fallback_used": false
+}

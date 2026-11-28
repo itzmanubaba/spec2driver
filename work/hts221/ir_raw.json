@@ -1,0 +1,232 @@
+{
+  "chip_id": "hts221",
+  "part_number": "HTS221",
+  "vendor": "STMicroelectronics",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x5F"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0x0F",
+    "expected_value": "0xBC",
+    "source_page": 22
+  },
+  "registers": [
+    {
+      "name": "WHO_AM_I",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0xBC",
+      "source_page": 22,
+      "description": "Device identification register.",
+      "fields": []
+    },
+    {
+      "name": "AV_CONF",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x1B",
+      "source_page": 22,
+      "description": "Humidity and temperature resolution mode.",
+      "fields": [
+        {
+          "name": "avgt",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Number of averaged temperature samples."
+        },
+        {
+          "name": "avgh",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Number of averaged humidity samples."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG1",
+      "address": "0x20",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "Control register 1.",
+      "fields": [
+        {
+          "name": "pd",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Power-down control."
+        },
+        {
+          "name": "bdu",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Block data update."
+        },
+        {
+          "name": "odr",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Output data rate selection."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG2",
+      "address": "0x21",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Control register 2.",
+      "fields": [
+        {
+          "name": "boot",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Reboot memory content."
+        },
+        {
+          "name": "heater",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Heater enable."
+        },
+        {
+          "name": "one_shot",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "One-shot enable."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG3",
+      "address": "0x22",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 25,
+      "description": "Control register for data ready output signal.",
+      "fields": [
+        {
+          "name": "drdy_h_l",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Data Ready output signal active high/low."
+        },
+        {
+          "name": "pp_od",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Push-pull/Open Drain selection."
+        },
+        {
+          "name": "drdy_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Data Ready enable."
+        }
+      ]
+    },
+    {
+      "name": "STATUS_REG",
+      "address": "0x27",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 25,
+      "description": "Status register.",
+      "fields": [
+        {
+          "name": "h_da",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Humidity data available."
+        },
+        {
+          "name": "t_da",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Temperature data available."
+        }
+      ]
+    },
+    {
+      "name": "HUMIDITY_OUT_L",
+      "address": "0x28",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Relative humidity data LSB.",
+      "fields": []
+    },
+    {
+      "name": "HUMIDITY_OUT_H",
+      "address": "0x29",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Relative humidity data MSB.",
+      "fields": []
+    },
+    {
+      "name": "TEMP_OUT_L",
+      "address": "0x2A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Temperature data LSB.",
+      "fields": []
+    },
+    {
+      "name": "TEMP_OUT_H",
+      "address": "0x2B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Temperature data MSB.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x0F",
+      "value": "0xBC",
+      "source_page": 22
+    },
+    {
+      "op": "write",
+      "register_address": "0x20",
+      "value": "0x81",
+      "source_page": 23
+    }
+  ]
+}

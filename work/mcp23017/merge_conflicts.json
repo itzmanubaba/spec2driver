@@ -1,0 +1,28 @@
+[
+  {
+    "kind": "access",
+    "address": "0x07",
+    "kept": "RO",
+    "discarded": "RW",
+    "kept_name": "INTF",
+    "discarded_name": "DEFVALB",
+    "kept_source_page": 22,
+    "discarded_source_page": 17
+  },
+  {
+    "kind": "access",
+    "address": "0x08",
+    "kept": "RO",
+    "discarded": "RW",
+    "kept_name": "INTCAP",
+    "discarded_name": "INTCONA",
+    "kept_source_page": 23,
+    "discarded_source_page": 17
+  },
+  {
+    "kind": "duplicate_name",
+    "address": "0x0A",
+    "original": "IOCON",
+    "renamed": "IOCON_2"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "access",
+    "address": "0x35",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "I2C_SLV4_DI",
+    "discarded_name": "I2C_SLV4_DI",
+    "kept_source_page": 24,
+    "discarded_source_page": 6
+  },
+  {
+    "kind": "access",
+    "address": "0x68",
+    "kept": "RW",
+    "discarded": "WO",
+    "kept_name": "SIGNAL_PATH_RESET",
+    "discarded_name": "SIGNAL_PATH_RESET",
+    "kept_source_page": 8,
+    "discarded_source_page": 38
+  },
+  {
+    "kind": "access",
+    "address": "0x72",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "FIFO_COUNTH",
+    "discarded_name": "FIFO_COUNT_H",
+    "kept_source_page": 8,
+    "discarded_source_page": 44
+  },
+  {
+    "kind": "access",
+    "address": "0x73",
+    "kept": "RW",
+    "discarded": "RO",
+    "kept_name": "FIFO_COUNTL",
+    "discarded_name": "FIFO_COUNT_L",
+    "kept_source_page": 8,
+    "discarded_source_page": 44
+  }
+]

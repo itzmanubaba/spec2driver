@@ -75,7 +75,10 @@ Per-chip cost counts only the production stages (`triage`, `extract`, `repair`).
 
 ### Gate 3 — ground-truth differential benchmark
 
-Predicted register maps are compared against hand-verified `ground_truth/*.json` references.
+Predicted register maps are compared against `ground_truth/*.json` reference maps. These were transcribed from
+the manufacturer datasheets by AI agents during the build and cross-checked against established open-source Rust
+driver crates (`ground_truth/SOURCES.md`, `ground_truth/crate_refs/`, `scripts/crosscheck_ground_truth.py`);
+they were not independently reviewed by a human.
 Registers are matched by integer address, so a naming difference never counts as an error.
 
 {{table:gate3}}
@@ -85,7 +88,9 @@ Macro averages leave out chips whose metric has an empty denominator (for exampl
 ### Ablation — Cascade vs All-`xhigh`
 
 The baseline sends every page (no triage) to extraction at `reasoning.effort="xhigh"`. The Cascade
-numbers are the production run for the same chips, so no tokens were spent twice.
+numbers are the production run for the same chips, so no tokens were spent twice. Calls made during
+`spec2driver run --demo` takes (logged in `traces/demo_runs.json`) are excluded from per-chip production costs
+because they re-pay the demo chips; they are still included in every total-spend figure.
 
 {{table:ablation}}
 
@@ -121,7 +126,7 @@ numbers are the production run for the same chips, so no tokens were spent twice
 | **1a** | Static IR invariants: unique addresses, bitfields inside the register width with no overlaps, valid reset values, consistent bus config | `invariants.py` |
 | **1b** | Generated crate compiles and its unit tests pass (register consts, masks, reset values) | `cargo test --lib` |
 | **2** | Bus-simulation tests: chip-ID check, init sequence and accessors emit the exact expected I2C/SPI transactions | `cargo test --test bus_sim` + `embedded-hal-mock` |
-| **3** | Differential F1 against hand-verified ground-truth register maps | `spec2driver bench` |
+| **3** | Differential F1 against datasheet-transcribed, crate-cross-checked ground-truth register maps | `spec2driver bench` |
 
 If any of Gates 1a, 1b or 2 fails, the healer finds the failing register's `source_page`, crops that
 page at 200 DPI, and asks for a `RepairPatch` at `xhigh`. It then re-renders and re-verifies, with at
@@ -169,11 +174,18 @@ Chips that did not pass every gate:
 
 {{corpus.failed_chips_list}}
 
-- Gate 3 covers only the {{gate3.chip_count}} Tier-1 chips that have hand-verified ground truth. Other chips are checked only by Gates 1a/1b/2.
+- Gate 3 covers only the {{gate3.chip_count}} Tier-1 chips that have ground-truth reference maps (agent-transcribed from datasheets, crate-cross-checked, not human-reviewed). Other chips are checked only by Gates 1a/1b/2.
   Those gates show a driver is internally consistent and behaves correctly on a simulated bus, but not that every value matches the datasheet.
 - Gate 2 runs against a mocked bus (`embedded-hal-mock`), not real silicon.
 - Command-stream devices (for example, OLED controllers that use command sets) are out of scope; only memory-mapped register chips are supported.
 - Extraction is non-deterministic across model runs. The committed artifacts record one measured run.
+- Triage dropped {{corpus.pages_dropped_pct}}% of pages on this corpus, below the 65–80% the design targeted.
+- The prompt cache hit rate ({{spend.cache_hit_pct}}%) is modest. Only the ~5K-token static prefix is shareable; page
+  images are unique per call and dominate input tokens.
+- The cascade is {{ablation.cost_reduction_x}}x cheaper than the all-`xhigh` baseline on these 5 chips, a smaller
+  gap than the design anticipated. Input tokens dominate cost here, and triage removes only about half the pages.
+- Reset values stated only in prose (for example DS3231 power-on time/date values) are often missed; see the
+  per-chip reset accuracy above.
 
 ## Hackathon compliance
 

@@ -1,0 +1,335 @@
+{
+  "chip_id": "opt3001",
+  "page_count": 44,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover features description"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents revision history"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "ADDR pin sets I2C address LSBs"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum ESD thermal specs"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics table"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timing requirements diagram"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical performance graphs"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical performance graphs"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical performance graphs"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "overview prose block diagram no registers"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "interrupt prose without bit positions"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C slave address ADDR table"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "interrupt modes with configuration register fields"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "flag setting tables for interrupt registers"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "end-of-conversion flag tables, register fields"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C register write read framing R/W"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C write read timing diagrams slave address"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SMBus alert response timing slave address"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register map table addresses bit fields"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Result Register bit field descriptions"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Configuration Register bit diagram field table"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Configuration Register field descriptions continued"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Configuration Register fields L POL ME FC"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Low-Limit Register bit field descriptions"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "High-Limit Register bit diagram and field descriptions"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Manufacturer ID and Device ID bit tables"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application information electrical optical interface prose"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application info and typical application schematic"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "optomechanical design and dark window selection"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "transmission spectral response and measurement fixture"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application curves and handling dos donts"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "power-supply recommendations prose"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "PCB layout guidelines and example"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "documentation support and packaging info"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "mechanical drawings package orientation"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "mechanical outline sensing area location"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "packaging ordering information"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "qualified version note only"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel information"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "tape and reel box dimensions"
+    },
+    {
+      "page_number": 41,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline drawing"
+    },
+    {
+      "page_number": 42,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example board layout drawing"
+    },
+    {
+      "page_number": 43,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "example stencil design drawing"
+    },
+    {
+      "page_number": 44,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "important notice disclaimer"
+    }
+  ],
+  "kept_pages": [
+    3,
+    6,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "fallback_used": false
+}

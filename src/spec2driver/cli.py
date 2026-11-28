@@ -150,15 +150,21 @@ def load_trace_records(path: Path) -> tuple[list[dict[str, Any]], list[str]]:
     return records, errors
 
 
-def _chip_cost_fn(db_path: Path) -> Callable[[str], float]:
-    """Per-chip finalized spend read straight from the ledger DB (read-only query)."""
+def _chip_cost_fn(db_path: Path, since_utc: str | None = None) -> Callable[[str], float]:
+    """Per-chip finalized spend for THIS run (calls at/after `since_utc`), read-only query on the ledger DB."""
+    from spec2driver.ledger import utc_now_iso
+
+    since = since_utc or utc_now_iso()
 
     def chip_cost(chip_id: str) -> float:
         if not db_path.is_file():
             return 0.0
         conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=5.0)
         try:
-            row = conn.execute("SELECT COALESCE(SUM(cost_usd), 0) FROM calls WHERE chip_id = ?", (chip_id,)).fetchone()
+            row = conn.execute(
+                "SELECT COALESCE(SUM(cost_usd), 0) FROM calls WHERE chip_id = ? AND timestamp_utc >= ?",
+                (chip_id, since),
+            ).fetchone()
         except sqlite3.Error:
             return 0.0
         finally:

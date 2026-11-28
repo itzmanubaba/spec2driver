@@ -1,0 +1,401 @@
+{
+  "chip_id": "pca9685",
+  "page_count": 52,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover general description features"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "features benefits prose no register details"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "features applications list"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "ordering information packing"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "block diagram"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pinning pin description table"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "device addresses I2C slave address intro"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "slave address All Call Sub Call addresses"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "bus_protocol",
+        "bitfield_detail"
+      ],
+      "reason": "software reset address Control register pointer"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "register summary table addresses names"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "register summary continued LED4-LED8"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "register summary continued LED9-LED13"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "register summary table"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MODE1 bit descriptions"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "restart mode register steps"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MODE2 bit descriptions"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "LEDn register calculation examples"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "LED output timing examples"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "LED output update timing examples"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "LED output update timing examples"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "LED_ON LED_OFF bit tables"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "LED_ON LED_OFF bit tables continued"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "LED_ON LED_OFF bit tables continued"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "LED_ON LED_OFF bit tables continued"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ALL_LED_ON OFF PRE_SCALE bit tables"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "SUBADR ALLCALLADR bit tables I2C subaddress"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "OE pin and power-on reset prose"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SWRST Call I2C framing diagram"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "external driver application circuits table"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C bit transfer START STOP diagrams"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C acknowledge protocol diagram"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "register write auto-increment bus transactions"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "auto-increment read write bus transactions"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "bus_protocol",
+        "init_sequence"
+      ],
+      "reason": "LED All Call programming bus sequence example"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical application circuit"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "FAQ prose on outputs"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "application circuit shows I2C address"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "limiting and static characteristics"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "static characteristics and typical graphs"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "dynamic characteristics timing table"
+    },
+    {
+      "page_number": 41,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "dynamic characteristics continued table"
+    },
+    {
+      "page_number": 42,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timing diagram with protocol bits"
+    },
+    {
+      "page_number": 43,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "test circuitry and switching test data"
+    },
+    {
+      "page_number": 44,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "TSSOP28 package outline drawing"
+    },
+    {
+      "page_number": 45,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "HVQFN28 package outline drawing"
+    },
+    {
+      "page_number": 46,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "handling and soldering information"
+    },
+    {
+      "page_number": 47,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "reflow soldering process tables"
+    },
+    {
+      "page_number": 48,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "temperature profile and abbreviations"
+    },
+    {
+      "page_number": 49,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "revision history table"
+    },
+    {
+      "page_number": 50,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "legal information and disclaimers"
+    },
+    {
+      "page_number": 51,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "contact information and trademarks"
+    },
+    {
+      "page_number": 52,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "table of contents"
+    }
+  ],
+  "kept_pages": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    28,
+    30,
+    31,
+    32,
+    33,
+    34,
+    37,
+    42
+  ],
+  "fallback_used": false
+}

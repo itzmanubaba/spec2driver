@@ -1,0 +1,160 @@
+{
+  "chip_id": "ds3231",
+  "page_count": 20,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover and features"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum and electrical characteristics"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics tables"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "AC electrical characteristics timing table"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "reset and power timing diagrams"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C data transfer timing diagram"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical operating performance graphs"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "block diagram"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin description and general operation"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "TCXO and power control prose"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "register_map",
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "register address and bit map table"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "alarm register mask bits table"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Control Register 0Eh bit descriptions"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "Status and Aging Offset register bits"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "Temperature registers bits and I2C bus"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C timing slave address RW diagrams"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C slave address pointer auto-increment"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin configuration ordering package info"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "revision history table"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "revision history continued"
+    }
+  ],
+  "kept_pages": [
+    6,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "fallback_used": false
+}

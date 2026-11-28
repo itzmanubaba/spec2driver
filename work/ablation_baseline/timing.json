@@ -1,0 +1,26 @@
+{
+  "chips": {
+    "bme280": {
+      "wall_s": 90.119,
+      "status": "done"
+    },
+    "ina219": {
+      "wall_s": 66.986,
+      "status": "done"
+    },
+    "ads1115": {
+      "wall_s": 52.151,
+      "status": "done"
+    },
+    "mpu6050": {
+      "wall_s": 42.118,
+      "status": "done"
+    },
+    "mcp23017": {
+      "wall_s": 87.513,
+      "status": "done"
+    }
+  },
+  "total_wall_s": 90.127,
+  "concurrency": 6
+}

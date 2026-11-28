@@ -1,0 +1,155 @@
+{
+  "chip_id": "max17048",
+  "page_count": 19,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover description features and circuit"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum and electrical characteristics"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C electrical timing characteristics table"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C bus timing diagram and typical graphs"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "typical operating characteristic graphs"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin bump configuration and descriptions"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "ModelGauge theory of operation prose"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "temperature compensation and battery insertion prose"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "init_sequence"
+      ],
+      "reason": "quick-start POR hibernate startup procedures"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register summary table and alert bits"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "register_map",
+        "bitfield_detail"
+      ],
+      "reason": "register summary continued MODE bit format"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "HIBRT CONFIG register bit formats"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "VALRT VRESET ID register bit diagrams"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "STATUS register bit diagram and fields"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application circuits and configurations"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C slave address and R/W bit"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C write read transaction framing"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C read data protocol auto-increment"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "revision history table"
+    }
+  ],
+  "kept_pages": [
+    3,
+    4,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18
+  ],
+  "fallback_used": false
+}

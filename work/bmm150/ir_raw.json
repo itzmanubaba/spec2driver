@@ -1,0 +1,588 @@
+{
+  "chip_id": "bmm150",
+  "part_number": "BMM150",
+  "vendor": "Bosch Sensortec",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x10",
+      "0x11",
+      "0x12",
+      "0x13"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0x40",
+    "expected_value": "0x32",
+    "source_page": 23
+  },
+  "registers": [
+    {
+      "name": "REG_02",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "Register read in the I2C multiple read example.",
+      "fields": []
+    },
+    {
+      "name": "CHIP_ID",
+      "address": "0x40",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x32",
+      "source_page": 23,
+      "description": "Magnetometer chip identification number.",
+      "fields": []
+    },
+    {
+      "name": "DATAX_LSB",
+      "address": "0x42",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 23,
+      "description": "LSB part of x-axis magnetic field data and self-test flag.",
+      "fields": [
+        {
+          "name": "datax_lsb",
+          "msb": 7,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Bits 4 to 0 of x-axis magnetic field data."
+        },
+        {
+          "name": "selftestx",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Self-test result flag for x-axis."
+        }
+      ]
+    },
+    {
+      "name": "DATAX_MSB",
+      "address": "0x43",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 23,
+      "description": "MSB part of x-axis magnetic field data.",
+      "fields": [
+        {
+          "name": "datax_msb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Bits 12 to 5 of x-axis magnetic field data."
+        }
+      ]
+    },
+    {
+      "name": "DATAY_LSB",
+      "address": "0x44",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "LSB part of y-axis magnetic field data and self-test flag.",
+      "fields": [
+        {
+          "name": "datay_lsb",
+          "msb": 7,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Bits 4 to 0 of y-axis magnetic field data."
+        },
+        {
+          "name": "selftesty",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Self-test result flag for y-axis."
+        }
+      ]
+    },
+    {
+      "name": "DATAY_MSB",
+      "address": "0x45",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "MSB part of y-axis magnetic field data.",
+      "fields": [
+        {
+          "name": "datay_msb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Bits 12 to 5 of y-axis magnetic field data."
+        }
+      ]
+    },
+    {
+      "name": "DATAZ_LSB",
+      "address": "0x46",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "LSB part of z-axis magnetic field data and self-test flag.",
+      "fields": [
+        {
+          "name": "dataz_lsb",
+          "msb": 7,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Bits 6 to 0 of z-axis magnetic field data."
+        },
+        {
+          "name": "selftestz",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Self-test result flag for z-axis."
+        }
+      ]
+    },
+    {
+      "name": "DATAZ_MSB",
+      "address": "0x47",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 25,
+      "description": "MSB part of z-axis magnetic field data.",
+      "fields": [
+        {
+          "name": "dataz_msb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Bits 14 to 7 of z-axis magnetic field data."
+        }
+      ]
+    },
+    {
+      "name": "RHALL_LSB",
+      "address": "0x48",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 25,
+      "description": "LSB part of hall resistance and data ready status.",
+      "fields": [
+        {
+          "name": "rhall_lsb",
+          "msb": 7,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Bits 5 to 0 of hall resistance."
+        },
+        {
+          "name": "data_ready_status",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Data ready status bit."
+        }
+      ]
+    },
+    {
+      "name": "RHALL_MSB",
+      "address": "0x49",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 25,
+      "description": "MSB part of hall resistance.",
+      "fields": [
+        {
+          "name": "rhall_msb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Bits 13 to 6 of hall resistance."
+        }
+      ]
+    },
+    {
+      "name": "INT_STATUS",
+      "address": "0x4A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "Magnetometer interrupt status register.",
+      "fields": [
+        {
+          "name": "data_overrun",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Data overrun status."
+        },
+        {
+          "name": "overflow",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Overflow status flag."
+        },
+        {
+          "name": "high_int_z",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "High threshold interrupt status for z axis."
+        },
+        {
+          "name": "high_int_y",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "High threshold interrupt status for y axis."
+        },
+        {
+          "name": "high_int_x",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "High threshold interrupt status for x axis."
+        },
+        {
+          "name": "low_int_z",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Low threshold interrupt status for z axis."
+        },
+        {
+          "name": "low_int_y",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Low threshold interrupt status for y axis."
+        },
+        {
+          "name": "low_int_x",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Low threshold interrupt status for x axis."
+        }
+      ]
+    },
+    {
+      "name": "POWER_CONTROL",
+      "address": "0x4B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 26,
+      "description": "Power control, soft reset and SPI mode control register.",
+      "fields": [
+        {
+          "name": "soft_reset_1",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "One of the soft reset trigger bits."
+        },
+        {
+          "name": "spi3en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Enable bit for SPI3 mode."
+        },
+        {
+          "name": "soft_reset_1_x",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "One of the soft reset trigger bits."
+        },
+        {
+          "name": "power_control_bit",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Power control bit, when set to 0 suspend mode is selected."
+        }
+      ]
+    },
+    {
+      "name": "SELF_TEST",
+      "address": "0x4C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x06",
+      "source_page": 22,
+      "description": "Self-test, operating mode and data rate configuration.",
+      "fields": [
+        {
+          "name": "self_test",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Self-test trigger."
+        },
+        {
+          "name": "opmode",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Operating mode selection."
+        },
+        {
+          "name": "data_rate",
+          "msb": 4,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Data rate selection."
+        },
+        {
+          "name": "adv_st",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Advanced self-test configuration."
+        }
+      ]
+    },
+    {
+      "name": "INT_ENABLE",
+      "address": "0x4D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x3F",
+      "source_page": 22,
+      "description": "Interrupt enable register for threshold and overflow interrupts.",
+      "fields": [
+        {
+          "name": "data_overrun_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Data overrun interrupt enable."
+        },
+        {
+          "name": "overflow_int_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Overflow interrupt enable."
+        },
+        {
+          "name": "high_int_z_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "High threshold z interrupt enable, active low."
+        },
+        {
+          "name": "high_int_y_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "High threshold y interrupt enable, active low."
+        },
+        {
+          "name": "high_int_x_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "High threshold x interrupt enable, active low."
+        },
+        {
+          "name": "low_int_z_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Low threshold z interrupt enable, active low."
+        },
+        {
+          "name": "low_int_y_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Low threshold y interrupt enable, active low."
+        },
+        {
+          "name": "low_int_x_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Low threshold x interrupt enable, active low."
+        }
+      ]
+    },
+    {
+      "name": "INT_CONFIG",
+      "address": "0x4E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x07",
+      "source_page": 22,
+      "description": "Interrupt pin configuration, channel enables and latch mode.",
+      "fields": [
+        {
+          "name": "data_ready_pin_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Data ready pin enable."
+        },
+        {
+          "name": "interrupt_pin_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Interrupt pin enable."
+        },
+        {
+          "name": "channel_z",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Channel z enable."
+        },
+        {
+          "name": "channel_y",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Channel y enable."
+        },
+        {
+          "name": "channel_x",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Channel x enable."
+        },
+        {
+          "name": "dr_polarity",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Data ready pin polarity."
+        },
+        {
+          "name": "interrupt_latch",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Interrupt latch mode, 1 means latched."
+        },
+        {
+          "name": "interrupt_polarity",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Interrupt pin polarity."
+        }
+      ]
+    },
+    {
+      "name": "LOW_THRESHOLD",
+      "address": "0x4F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "Low threshold for magnetic field interrupts.",
+      "fields": [
+        {
+          "name": "low_threshold",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Low threshold value."
+        }
+      ]
+    },
+    {
+      "name": "HIGH_THRESHOLD",
+      "address": "0x50",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "High threshold for magnetic field interrupts.",
+      "fields": [
+        {
+          "name": "high_threshold",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "High threshold value."
+        }
+      ]
+    },
+    {
+      "name": "REPXY",
+      "address": "0x51",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "Number of repetitions for XY axes.",
+      "fields": [
+        {
+          "name": "repxy",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Number of repetitions valid for XY."
+        }
+      ]
+    },
+    {
+      "name": "REPZ",
+      "address": "0x52",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "Number of repetitions for Z axis.",
+      "fields": [
+        {
+          "name": "repz",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Number of repetitions valid for Z."
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x4B",
+      "value": "0x01",
+      "source_page": 12
+    },
+    {
+      "op": "read_expect",
+      "register_address": "0x40",
+      "value": "0x32",
+      "source_page": 23
+    },
+    {
+      "op": "write",
+      "register_address": "0x4C",
+      "value": "0x00",
+      "source_page": 27
+    }
+  ]
+}

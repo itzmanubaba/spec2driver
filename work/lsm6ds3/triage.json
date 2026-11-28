@@ -1,0 +1,737 @@
+{
+  "chip_id": "lsm6ds3",
+  "page_count": 95,
+  "pages": [
+    {
+      "page_number": 1,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "cover features description"
+    },
+    {
+      "page_number": 2,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "contents table of contents"
+    },
+    {
+      "page_number": 3,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "contents lists register names only"
+    },
+    {
+      "page_number": 4,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "contents lists register names only"
+    },
+    {
+      "page_number": 5,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "contents lists register names only"
+    },
+    {
+      "page_number": 6,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "contents lists register names only"
+    },
+    {
+      "page_number": 7,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "contents table of contents"
+    },
+    {
+      "page_number": 8,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "list of tables only"
+    },
+    {
+      "page_number": 9,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "list of tables only"
+    },
+    {
+      "page_number": 10,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "list of tables only"
+    },
+    {
+      "page_number": 11,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "list of tables only"
+    },
+    {
+      "page_number": 12,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "list of tables only"
+    },
+    {
+      "page_number": 13,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "list of tables front matter"
+    },
+    {
+      "page_number": 14,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "list of figures front matter"
+    },
+    {
+      "page_number": 15,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "device overview prose"
+    },
+    {
+      "page_number": 16,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "embedded features prose no registers"
+    },
+    {
+      "page_number": 17,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "pin connections figure no addressing"
+    },
+    {
+      "page_number": 18,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SA0 I2C address bit pin table"
+    },
+    {
+      "page_number": 19,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "mechanical characteristics specifications"
+    },
+    {
+      "page_number": 20,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "mechanical characteristics continued"
+    },
+    {
+      "page_number": 21,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "electrical characteristics specifications"
+    },
+    {
+      "page_number": 22,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "temperature sensor characteristics"
+    },
+    {
+      "page_number": 23,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "SPI timing characteristics diagram"
+    },
+    {
+      "page_number": 24,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "I2C timing characteristics diagram"
+    },
+    {
+      "page_number": 25,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "absolute maximum ratings"
+    },
+    {
+      "page_number": 26,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "sensitivity terminology prose"
+    },
+    {
+      "page_number": 27,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "operating and power modes via register bits"
+    },
+    {
+      "page_number": 28,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO modes configured via register bits"
+    },
+    {
+      "page_number": 29,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO modes and status registers bits"
+    },
+    {
+      "page_number": 30,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "filter block diagrams"
+    },
+    {
+      "page_number": 31,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "gyroscope chain diagram"
+    },
+    {
+      "page_number": 32,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C and SPI interface description"
+    },
+    {
+      "page_number": 33,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C slave address and framing"
+    },
+    {
+      "page_number": 34,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "I2C transfers and SPI timing"
+    },
+    {
+      "page_number": 35,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SPI read protocol framing"
+    },
+    {
+      "page_number": 36,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SPI write protocol framing"
+    },
+    {
+      "page_number": 37,
+      "tags": [
+        "bus_protocol"
+      ],
+      "reason": "SPI read protocol timing and framing"
+    },
+    {
+      "page_number": 38,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application circuit electrical connections"
+    },
+    {
+      "page_number": 39,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application circuit electrical connections"
+    },
+    {
+      "page_number": 40,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "application circuit electrical connections"
+    },
+    {
+      "page_number": 41,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "register address map table"
+    },
+    {
+      "page_number": 42,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "register address map continued"
+    },
+    {
+      "page_number": 43,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "register address map continued"
+    },
+    {
+      "page_number": 44,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "register address map continued"
+    },
+    {
+      "page_number": 45,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FUNC_CFG_ACCESS and FIFO bitfields"
+    },
+    {
+      "page_number": 46,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO_CTRL2 and CTRL3 bitfields"
+    },
+    {
+      "page_number": 47,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO decimation encodings and CTRL4 bits"
+    },
+    {
+      "page_number": 48,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO decimation encodings and CTRL5 bits"
+    },
+    {
+      "page_number": 49,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO field encodings and ORIENT_CFG_G bit table"
+    },
+    {
+      "page_number": 50,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "ORIENT_CFG_G and INT1_CTRL bit descriptions"
+    },
+    {
+      "page_number": 51,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT2_CTRL WHO_AM_I CTRL1_XL bit tables"
+    },
+    {
+      "page_number": 52,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CTRL1_XL bit descriptions and ODR encodings"
+    },
+    {
+      "page_number": 53,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CTRL2_G bit table and ODR encodings"
+    },
+    {
+      "page_number": 54,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "CTRL3_C bit descriptions including SPI I2C increment"
+    },
+    {
+      "page_number": 55,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CTRL4_C and CTRL5_C bit tables"
+    },
+    {
+      "page_number": 56,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CTRL5_C descriptions rounding and self-test encodings"
+    },
+    {
+      "page_number": 57,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CTRL6_C and CTRL7_G bit descriptions"
+    },
+    {
+      "page_number": 58,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CTRL8_XL CTRL9_XL filter and bit tables"
+    },
+    {
+      "page_number": 59,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "CTRL9_XL and CTRL10_C bit descriptions"
+    },
+    {
+      "page_number": 60,
+      "tags": [
+        "bitfield_detail",
+        "bus_protocol"
+      ],
+      "reason": "MASTER_CONFIG and WAKE_UP_SRC bit tables"
+    },
+    {
+      "page_number": 61,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "WAKE_UP_SRC TAP_SRC bit descriptions"
+    },
+    {
+      "page_number": 62,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "D6D_SRC STATUS_REG bit descriptions"
+    },
+    {
+      "page_number": 63,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "OUT_TEMP OUTX OUTY bit layout tables"
+    },
+    {
+      "page_number": 64,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "OUTY OUTZ OUTX bit layout tables"
+    },
+    {
+      "page_number": 65,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "OUTX OUTY OUTZ XL bit tables"
+    },
+    {
+      "page_number": 66,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "OUTZ SENSORHUB bit layout tables"
+    },
+    {
+      "page_number": 67,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SENSORHUB4-7 bit layout tables"
+    },
+    {
+      "page_number": 68,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SENSORHUB8-11 bit layout tables"
+    },
+    {
+      "page_number": 69,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SENSORHUB12 FIFO status bit tables"
+    },
+    {
+      "page_number": 70,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO STATUS DATA bit layout tables"
+    },
+    {
+      "page_number": 71,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "FIFO DATA TIMESTAMP bit layout tables"
+    },
+    {
+      "page_number": 72,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "STEP TIMESTAMP COUNTER bit tables"
+    },
+    {
+      "page_number": 73,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SENSORHUB13-16 register bit tables"
+    },
+    {
+      "page_number": 74,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SENSORHUB17-18 and FUNC_SRC bits"
+    },
+    {
+      "page_number": 75,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "TAP_CFG and TAP_THS_6D bit descriptions"
+    },
+    {
+      "page_number": 76,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "INT_DUR2 and WAKE_UP_THS bit tables"
+    },
+    {
+      "page_number": 77,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "WAKE_UP_DUR and FREE_FALL bit descriptions"
+    },
+    {
+      "page_number": 78,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MD1_CFG bit descriptions and FF threshold"
+    },
+    {
+      "page_number": 79,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MD2_CFG and OUT_MAG_RAW bit tables"
+    },
+    {
+      "page_number": 80,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "OUT_MAG_RAW Y Z bit tables"
+    },
+    {
+      "page_number": 81,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "embedded functions register address map"
+    },
+    {
+      "page_number": 82,
+      "tags": [
+        "register_map"
+      ],
+      "reason": "embedded functions register map continued"
+    },
+    {
+      "page_number": 83,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SLV0_ADD SUBADD SLAVE_CONFIG bits"
+    },
+    {
+      "page_number": 84,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SLAVE0_CONFIG SLV1_ADD SUBADD bits"
+    },
+    {
+      "page_number": 85,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SLAVE1_CONFIG SLV2_ADD SLV2_SUBADD bit tables"
+    },
+    {
+      "page_number": 86,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SLAVE2_CONFIG SLV3_ADD SLV3_SUBADD bit tables"
+    },
+    {
+      "page_number": 87,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "SLAVE3_CONFIG DATAWRITE SM_THS bit tables"
+    },
+    {
+      "page_number": 88,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "STEP_COUNT MAG_SI registers bit tables"
+    },
+    {
+      "page_number": 89,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MAG_SI_YX YY YZ ZX bit tables"
+    },
+    {
+      "page_number": 90,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MAG_SI_ZY ZZ MAG_OFFX bit tables"
+    },
+    {
+      "page_number": 91,
+      "tags": [
+        "bitfield_detail"
+      ],
+      "reason": "MAG_OFFY MAG_OFFZ bit tables"
+    },
+    {
+      "page_number": 92,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "soldering information"
+    },
+    {
+      "page_number": 93,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "package outline drawing"
+    },
+    {
+      "page_number": 94,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "revision history"
+    },
+    {
+      "page_number": 95,
+      "tags": [
+        "irrelevant"
+      ],
+      "reason": "legal notice"
+    }
+  ],
+  "kept_pages": [
+    18,
+    27,
+    28,
+    29,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91
+  ],
+  "fallback_used": false
+}
