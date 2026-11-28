@@ -2,5 +2,7 @@
 [workspace]
 resolver = "2"
 members = [
+    "ads1115",
     "bme280",
+    "ina219",
 ]

@@ -54,11 +54,11 @@
 
 ## Wave 3 — PDF Tools, Modality Probe, Stage 1 Triage & Stage 2 Cached Extraction (~$0.25)
 **Specs to read:** `specs/02-pdf-ingest-and-triage.md`, `specs/03-register-ir-and-extraction.md`
-- [ ] Implement `src/spec2driver/pdf_tools.py` (page counts, sub-PDF byte slicing, 150-DPI and 200-DPI grayscale PNG rendering, targeted page cropping).
-- [ ] Implement `src/spec2driver/prompts.py` (byte-identical static prefix builders for triage, extraction, and repair—zero dynamic interpolation in prefix).
-- [ ] Implement `src/spec2driver/triage.py` (Stage 1: `reasoning.effort="minimal"`, 12–15 page windows, atomic `triage.json` checkpoint).
-- [ ] Implement `src/spec2driver/extract.py` (Stage 2: `reasoning.effort="low"`, cached prefix, 6–10 kept pages per chunk, Pydantic validation, deterministic multi-chunk merge, atomic `ir_raw.json` checkpoint).
-- [ ] Download `BME280`, `INA219`, and `ADS1115` datasheets and run `spec2driver smoke --chip bme280` to probe native PDF vs 150-DPI PNG fidelity and lock `SPEC2DRIVER_INGEST_MODE`.
+- [x] Implement `src/spec2driver/pdf_tools.py` (page counts, sub-PDF byte slicing, 150-DPI and 200-DPI grayscale PNG rendering, targeted page cropping).
+- [x] Implement `src/spec2driver/prompts.py` (byte-identical static prefix builders for triage, extraction, and repair—zero dynamic interpolation in prefix).
+- [x] Implement `src/spec2driver/triage.py` (Stage 1: `reasoning.effort="minimal"`, 12–15 page windows, atomic `triage.json` checkpoint).
+- [x] Implement `src/spec2driver/extract.py` (Stage 2: `reasoning.effort="low"`, cached prefix, 6–10 kept pages per chunk, Pydantic validation, deterministic multi-chunk merge, atomic `ir_raw.json` checkpoint).
+- [x] Download `BME280`, `INA219`, and `ADS1115` datasheets and run `spec2driver smoke --chip bme280` to probe native PDF vs 150-DPI PNG fidelity and lock `SPEC2DRIVER_INGEST_MODE`.
 - **Wave 3 Gate:**
   - `bme280`, `ina219`, and `ads1115` run through Triage -> Extract -> Codegen -> Verify.
   - `python scripts/check_budget.py` shows `cached_tokens > 0` across extraction calls and spend `< $0.40`.

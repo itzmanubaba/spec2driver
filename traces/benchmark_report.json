@@ -1,0 +1,158 @@
+{
+  "generated_at_utc": "2026-11-28T15:58:59Z",
+  "corpus_summary": {
+    "total_chips": 3,
+    "total_pdf_pages": 155,
+    "kept_pages_after_triage": 55,
+    "pages_dropped_pct": 64.52,
+    "gate1a_pass_count": 3,
+    "gate1b_pass_count": 3,
+    "gate2_pass_count": 3,
+    "healed_chips_count": 0,
+    "failed_chips": []
+  },
+  "gate3_ground_truth": {
+    "macro_avg": {
+      "register_precision": 0.3,
+      "register_recall": 0.2957,
+      "register_f1": 0.2978,
+      "reset_value_accuracy": 0.3,
+      "access_mode_accuracy": 0.3,
+      "bitfield_span_f1": 0.2569
+    },
+    "per_chip": [
+      {
+        "chip_id": "ads1115",
+        "gt_registers": 4,
+        "pred_registers": 4,
+        "matched_registers": 4,
+        "register_precision": 1.0,
+        "register_recall": 1.0,
+        "register_f1": 1.0,
+        "reset_value_accuracy": 1.0,
+        "access_mode_accuracy": 1.0,
+        "bitfield_span_f1": 0.8571
+      },
+      {
+        "chip_id": "adxl345",
+        "gt_registers": 30,
+        "pred_registers": 0,
+        "matched_registers": 0,
+        "register_precision": 0.0,
+        "register_recall": 0.0,
+        "register_f1": 0.0,
+        "reset_value_accuracy": 0.0,
+        "access_mode_accuracy": 0.0,
+        "bitfield_span_f1": 0.0
+      },
+      {
+        "chip_id": "bme280",
+        "gt_registers": 47,
+        "pred_registers": 45,
+        "matched_registers": 45,
+        "register_precision": 1.0,
+        "register_recall": 0.9574,
+        "register_f1": 0.9783,
+        "reset_value_accuracy": 1.0,
+        "access_mode_accuracy": 1.0,
+        "bitfield_span_f1": 0.7647
+      },
+      {
+        "chip_id": "bmp280",
+        "gt_registers": 35,
+        "pred_registers": 0,
+        "matched_registers": 0,
+        "register_precision": 0.0,
+        "register_recall": 0.0,
+        "register_f1": 0.0,
+        "reset_value_accuracy": 0.0,
+        "access_mode_accuracy": 0.0,
+        "bitfield_span_f1": 0.0
+      },
+      {
+        "chip_id": "ds3231",
+        "gt_registers": 19,
+        "pred_registers": 0,
+        "matched_registers": 0,
+        "register_precision": 0.0,
+        "register_recall": 0.0,
+        "register_f1": 0.0,
+        "reset_value_accuracy": 0.0,
+        "access_mode_accuracy": 0.0,
+        "bitfield_span_f1": 0.0
+      },
+      {
+        "chip_id": "ina219",
+        "gt_registers": 6,
+        "pred_registers": 6,
+        "matched_registers": 6,
+        "register_precision": 1.0,
+        "register_recall": 1.0,
+        "register_f1": 1.0,
+        "reset_value_accuracy": 1.0,
+        "access_mode_accuracy": 1.0,
+        "bitfield_span_f1": 0.9474
+      },
+      {
+        "chip_id": "lis3dh",
+        "gt_registers": 42,
+        "pred_registers": 0,
+        "matched_registers": 0,
+        "register_precision": 0.0,
+        "register_recall": 0.0,
+        "register_f1": 0.0,
+        "reset_value_accuracy": 0.0,
+        "access_mode_accuracy": 0.0,
+        "bitfield_span_f1": 0.0
+      },
+      {
+        "chip_id": "lsm6ds3",
+        "gt_registers": 86,
+        "pred_registers": 0,
+        "matched_registers": 0,
+        "register_precision": 0.0,
+        "register_recall": 0.0,
+        "register_f1": 0.0,
+        "reset_value_accuracy": 0.0,
+        "access_mode_accuracy": 0.0,
+        "bitfield_span_f1": 0.0
+      },
+      {
+        "chip_id": "mcp23017",
+        "gt_registers": 22,
+        "pred_registers": 0,
+        "matched_registers": 0,
+        "register_precision": 0.0,
+        "register_recall": 0.0,
+        "register_f1": 0.0,
+        "reset_value_accuracy": 0.0,
+        "access_mode_accuracy": 0.0,
+        "bitfield_span_f1": 0.0
+      },
+      {
+        "chip_id": "mpu6050",
+        "gt_registers": 84,
+        "pred_registers": 0,
+        "matched_registers": 0,
+        "register_precision": 0.0,
+        "register_recall": 0.0,
+        "register_f1": 0.0,
+        "reset_value_accuracy": 0.0,
+        "access_mode_accuracy": 0.0,
+        "bitfield_span_f1": 0.0
+      }
+    ]
+  },
+  "ablation": null,
+  "spend_summary": {
+    "total_calls": 31,
+    "total_input_tokens": 463485,
+    "total_cached_tokens": 54836,
+    "cache_hit_pct": 11.83,
+    "total_output_tokens": 21521,
+    "total_reasoning_tokens": 11618,
+    "calls_over_200k": 0,
+    "total_cost_usd": 0.051845,
+    "hard_cap_usd": 8.5
+  }
+}
