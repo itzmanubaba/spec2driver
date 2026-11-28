@@ -399,7 +399,10 @@ class EmberClient:
         max_out = MAX_OUTPUT_TOKENS[stage] if max_output_tokens is None else int(max_output_tokens)
         if not 0 < max_out <= MAX_OUTPUT_TOKENS_LIMIT:
             raise ValueError(f"max_output_tokens must be in 1..{MAX_OUTPUT_TOKENS_LIMIT}, got {max_out}")
-        pages = [int(p) for p in pages]
+        pages = list(pages)
+        if not all(isinstance(p, int) and not isinstance(p, bool) and p >= 1 for p in pages):
+            # Validated up front: an invalid trace record discovered after billing would be lost.
+            raise ValueError(f"pages must be 1-based integers >= 1, got {pages!r}")
         text: dict[str, Any] | None = None
         if json_schema is not None:
             text = {"format": {"type": "json_schema", "name": schema_name or "structured_output",

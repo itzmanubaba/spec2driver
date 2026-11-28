@@ -267,6 +267,15 @@ async def test_budget_exceeded_blocks_create(make, tmp_path, settings):
     assert small.pending_reservations() == 0
 
 
+async def test_invalid_pages_rejected_before_any_request(make, ledger, tmp_path):
+    h = make()
+    with pytest.raises(ValueError):
+        await _call(h, pages=[0])
+    assert h.api.count_bodies == [] and h.api.create_bodies == []
+    assert ledger.pending_reservations() == 0
+    assert not (tmp_path / "trace.jsonl").exists()
+
+
 async def test_missing_api_key_raises_clearly(make):
     h = make(model_api_key=None)
     with pytest.raises(MissingAPIKeyError):

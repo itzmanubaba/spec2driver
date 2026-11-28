@@ -3,6 +3,8 @@ from __future__ import annotations
 import asyncio
 import importlib.util
 import json
+import subprocess
+import sys
 import threading
 from pathlib import Path
 
@@ -174,7 +176,7 @@ def test_cap_above_safety_limit_rejected(tmp_path):
 
 async def test_concurrent_stress_never_exceeds_cap(tmp_path):
     cap = 0.05
-    # Two instances on one db simulate independent workers / processes.
+    # Two instances on one db, driven from worker threads (cross-process: see test below).
     ledgers = [_ledger(tmp_path, cap), _ledger(tmp_path, cap)]
     est = 0.004  # 20 tasks * $0.004 = $0.08 demand vs $0.05 cap
     refused = 0
@@ -208,6 +210,38 @@ async def test_concurrent_stress_never_exceeds_cap(tmp_path):
     cums = [x["cumulative_spend_usd"] for x in lines]
     assert cums == sorted(cums)
     assert cums[-1] == pytest.approx(total)
+
+
+_PROC_WORKER = """
+import sys
+from pathlib import Path
+from spec2driver.ledger import BudgetExceededError, BudgetLedger
+d = Path(sys.argv[1])
+ledger = BudgetLedger(d / "ledger.db", d / "trace.jsonl", hard_cap_usd=0.05)
+for i in range(40):
+    try:
+        rid = ledger.reserve_budget(chip_id="p", stage="extract", estimated_cost_usd=0.004)
+    except BudgetExceededError:
+        break
+    ledger.commit_call(rid, chip_id="p", stage="extract", model="m", reasoning_effort="low",
+                       ingest_mode="png", pages=[1], preflight_input_tokens=30000, input_tokens=30000,
+                       cached_tokens=0, output_tokens=2000, reasoning_tokens=0, latency_ms=1,
+                       status="ok", prompt_preview="", response_preview="")
+"""
+
+
+def test_cross_process_never_exceeds_cap(tmp_path):
+    # Separate processes do not share the in-process lock: BEGIN IMMEDIATE alone must hold the cap.
+    procs = [subprocess.Popen([sys.executable, "-c", _PROC_WORKER, str(tmp_path)]) for _ in range(3)]
+    assert all(p.wait(timeout=60) == 0 for p in procs)
+    ledger = _ledger(tmp_path, 0.05)
+    assert ledger.total_spent_usd() < 0.05
+    assert ledger.summary()["calls"] == 12  # floor-ish: 12 * $0.004 = $0.048 < $0.05
+    assert ledger.pending_reservations() == 0
+    lines = [json.loads(x) for x in (tmp_path / "trace.jsonl").read_text().splitlines()]
+    assert len(lines) == 12
+    cums = [x["cumulative_spend_usd"] for x in lines]
+    assert cums == sorted(cums)
 
 
 # ----------------------------------------------------------------------------- check_budget.py

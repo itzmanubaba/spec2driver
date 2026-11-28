@@ -19,6 +19,7 @@ import json
 import os
 import sqlite3
 import threading
+import time
 import uuid
 from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime
@@ -123,7 +124,7 @@ def _lock_for(path: Path) -> threading.Lock:
         return lock
 
 
-_SCHEMA = """
+_SCHEMA_CALLS = """
 CREATE TABLE IF NOT EXISTS calls (
     call_id TEXT PRIMARY KEY,
     timestamp_utc TEXT NOT NULL,
@@ -141,14 +142,16 @@ CREATE TABLE IF NOT EXISTS calls (
     cost_usd REAL NOT NULL,
     latency_ms INTEGER NOT NULL,
     status TEXT NOT NULL
-);
+)
+"""
+_SCHEMA_RESERVATIONS = """
 CREATE TABLE IF NOT EXISTS reservations (
     reservation_id TEXT PRIMARY KEY,
     chip_id TEXT NOT NULL,
     stage TEXT NOT NULL,
     estimated_cost_usd REAL NOT NULL,
     created_unix REAL NOT NULL
-);
+)
 """
 
 
@@ -171,16 +174,33 @@ class BudgetLedger:
         self.trace_path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = _lock_for(self.trace_path)
         with self._lock:
+            self._init_db()
+
+    def _init_db(self) -> None:
+        # Switching a fresh database to WAL can report "database is locked" without honoring the busy
+        # timeout when several processes create it simultaneously, so retry briefly.
+        for attempt in range(100):
             conn = self._connect()
             try:
-                conn.execute("PRAGMA journal_mode=WAL")
-                conn.executescript(_SCHEMA)
+                if conn.execute("PRAGMA journal_mode").fetchone()[0].lower() != "wal":
+                    conn.execute("PRAGMA journal_mode=WAL")
+                conn.execute("BEGIN IMMEDIATE")
+                conn.execute(_SCHEMA_CALLS)
+                conn.execute(_SCHEMA_RESERVATIONS)
                 conn.execute(
                     "DELETE FROM reservations WHERE created_unix < ?",
                     (datetime.now(UTC).timestamp() - STALE_RESERVATION_S,),
                 )
+                conn.execute("COMMIT")
+                return
+            except sqlite3.OperationalError as exc:
+                if conn.in_transaction:
+                    conn.execute("ROLLBACK")
+                if "locked" not in str(exc).lower() or attempt == 99:
+                    raise
             finally:
                 conn.close()
+            time.sleep(0.05)
 
     # ------------------------------------------------------------------ internals
 
