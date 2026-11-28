@@ -79,11 +79,11 @@ def prefix() -> str:
     return "STATIC REPAIR PREFIX"
 
 
-def user_msg(failures: list[VerificationFailure], slice_json: str, pages: list[int], media: list[dict]) -> dict:
+def user_msg(*, failures: list[VerificationFailure], ir_slice_json: str, pages: list[int], media_blocks: list[dict]) -> dict:
     return {"role": "user", "content": [
         {"type": "input_text", "text": json.dumps([f.model_dump() for f in failures])},
-        {"type": "input_text", "text": slice_json},
-        *media,
+        {"type": "input_text", "text": ir_slice_json},
+        *media_blocks,
     ]}
 
 
@@ -243,3 +243,20 @@ async def test_heal_with_inject_demo_fault_flag(good_ir, sample_ir_dict):
     assert out.demo_fault_injected and out.healed_on_attempt == 1 and out.report.all_passed
     assert overlap_failures(seen[0])  # first verify saw the corrupted IR
     assert client.calls[0]["pages"] == [28, 29, 30]
+
+
+async def test_heal_with_real_prompt_builders(broken_ir, sample_ir_dict):
+    """Integration: default (real) prompts.build_repair_prefix / build_repair_user_message wiring."""
+    from spec2driver import prompts
+
+    client = FakeClient([FakeResp(parsed=good_patch(sample_ir_dict))])
+    verify = make_verify()
+    report = await verify(broken_ir.chip_id, broken_ir, Path("/tmp/crate"))
+    out = await heal_chip_detailed(
+        client, ir=broken_ir, report=report, pdf_path=Path("/tmp/x.pdf"), crate_dir=Path("/tmp/crate"),
+        page_count=60, verify=verify, ledger=FakeLedger(), render_png=fake_render,
+    )
+    assert out.report.all_passed and out.healed_on_attempt == 1
+    sent = client.calls[0]["input"]
+    assert sent[0] == prompts.build_repair_prefix()
+    assert sent[1]["role"] == "user"

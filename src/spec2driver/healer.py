@@ -211,7 +211,9 @@ async def heal_chip_detailed(
         media = await _render_media_blocks(render, pdf_path, pages)
         input_msgs = [
             _as_developer_message(prefix_builder()),
-            _as_user_message(user_builder(failures, slice_json, pages, media)),
+            _as_user_message(
+                user_builder(failures=failures, ir_slice_json=slice_json, pages=pages, media_blocks=media)
+            ),
         ]
         log.info("%s: repair attempt %d/%d on pages %s (%d failures)", chip_id, attempt, max_retries, pages,
                  len(failures))
