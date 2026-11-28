@@ -1,0 +1,778 @@
+{
+  "chip_id": "adxl345",
+  "part_number": "ADXL345",
+  "vendor": "Analog Devices",
+  "bus": {
+    "protocol": "spi",
+    "i2c_addresses": [],
+    "spi_read_mask": "0x80",
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "little"
+  },
+  "chip_id_check": {
+    "register_address": "0x00",
+    "expected_value": "0xE5",
+    "source_page": 24
+  },
+  "registers": [
+    {
+      "name": "DEVID",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0xE5",
+      "source_page": 24,
+      "description": "Fixed device ID 0xE5.",
+      "fields": []
+    },
+    {
+      "name": "THRESH_TAP",
+      "address": "0x1D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Tap threshold (62.5 mg/LSB).",
+      "fields": []
+    },
+    {
+      "name": "OFSX",
+      "address": "0x1E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "X-axis offset (15.6 mg/LSB, two's complement).",
+      "fields": []
+    },
+    {
+      "name": "OFSY",
+      "address": "0x1F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Y-axis offset (15.6 mg/LSB, two's complement).",
+      "fields": []
+    },
+    {
+      "name": "OFSZ",
+      "address": "0x20",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Z-axis offset (15.6 mg/LSB, two's complement).",
+      "fields": []
+    },
+    {
+      "name": "DUR",
+      "address": "0x21",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Tap duration (625 us/LSB).",
+      "fields": []
+    },
+    {
+      "name": "LATENT",
+      "address": "0x22",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Tap latency (1.25 ms/LSB).",
+      "fields": []
+    },
+    {
+      "name": "WINDOW",
+      "address": "0x23",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Tap window (1.25 ms/LSB).",
+      "fields": []
+    },
+    {
+      "name": "THRESH_ACT",
+      "address": "0x24",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Activity threshold (62.5 mg/LSB).",
+      "fields": []
+    },
+    {
+      "name": "THRESH_INACT",
+      "address": "0x25",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Inactivity threshold (62.5 mg/LSB).",
+      "fields": []
+    },
+    {
+      "name": "TIME_INACT",
+      "address": "0x26",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Inactivity time (1 s/LSB).",
+      "fields": []
+    },
+    {
+      "name": "ACT_INACT_CTL",
+      "address": "0x27",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Axis enable control for activity and inactivity detection.",
+      "fields": [
+        {
+          "name": "act_ac_dc",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "act_x_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "act_y_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "act_z_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "inact_ac_dc",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "inact_x_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "inact_y_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "inact_z_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "THRESH_FF",
+      "address": "0x28",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 25,
+      "description": "Free-fall threshold (62.5 mg/LSB).",
+      "fields": []
+    },
+    {
+      "name": "TIME_FF",
+      "address": "0x29",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 25,
+      "description": "Free-fall time (5 ms/LSB).",
+      "fields": []
+    },
+    {
+      "name": "TAP_AXES",
+      "address": "0x2A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 25,
+      "description": "Axis control for single/double tap.",
+      "fields": [
+        {
+          "name": "suppress",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "tap_x_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "tap_y_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "tap_z_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ACT_TAP_STATUS",
+      "address": "0x2B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 25,
+      "description": "Source of activity/tap events.",
+      "fields": [
+        {
+          "name": "act_x_src",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "act_y_src",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "act_z_src",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "asleep",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "tap_x_src",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "tap_y_src",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "tap_z_src",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "BW_RATE",
+      "address": "0x2C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x0A",
+      "source_page": 25,
+      "description": "Data rate and power mode control.",
+      "fields": [
+        {
+          "name": "low_power",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "rate",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "POWER_CTL",
+      "address": "0x2D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 25,
+      "description": "Power-saving features control.",
+      "fields": [
+        {
+          "name": "link",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "auto_sleep",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "measure",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "sleep",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "wakeup",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "INT_ENABLE",
+      "address": "0x2E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 26,
+      "description": "Interrupt enable control.",
+      "fields": [
+        {
+          "name": "data_ready",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "single_tap",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "double_tap",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "activity",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "inactivity",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "free_fall",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "watermark",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "overrun",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "INT_MAP",
+      "address": "0x2F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 26,
+      "description": "Interrupt mapping control (0 = INT1, 1 = INT2).",
+      "fields": [
+        {
+          "name": "data_ready",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "single_tap",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "double_tap",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "activity",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "inactivity",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "free_fall",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "watermark",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "overrun",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "INT_SOURCE",
+      "address": "0x30",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x02",
+      "source_page": 26,
+      "description": "Source of interrupts.",
+      "fields": [
+        {
+          "name": "data_ready",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "single_tap",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "double_tap",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "activity",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "inactivity",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "free_fall",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "watermark",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "overrun",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "DATA_FORMAT",
+      "address": "0x31",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 26,
+      "description": "Data format control.",
+      "fields": [
+        {
+          "name": "self_test",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "spi",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "int_invert",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "full_res",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "justify",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "range",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "DATAX0",
+      "address": "0x32",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 27,
+      "description": "X-axis data byte 0 (LSB), two's complement. SPI multi-byte (burst) reads set the MB bit 0x40 together with the read bit 0x80 (first byte 0xF2 reads DATAX0..DATAZ1, 0x32-0x37).",
+      "fields": []
+    },
+    {
+      "name": "DATAX1",
+      "address": "0x33",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 27,
+      "description": "X-axis data byte 1 (MSB), two's complement. SPI multi-byte (burst) reads set the MB bit 0x40 together with the read bit 0x80 (first byte 0xF2 reads DATAX0..DATAZ1, 0x32-0x37).",
+      "fields": []
+    },
+    {
+      "name": "DATAY0",
+      "address": "0x34",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 27,
+      "description": "Y-axis data byte 0 (LSB), two's complement. SPI multi-byte (burst) reads set the MB bit 0x40 together with the read bit 0x80 (first byte 0xF2 reads DATAX0..DATAZ1, 0x32-0x37).",
+      "fields": []
+    },
+    {
+      "name": "DATAY1",
+      "address": "0x35",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 27,
+      "description": "Y-axis data byte 1 (MSB), two's complement. SPI multi-byte (burst) reads set the MB bit 0x40 together with the read bit 0x80 (first byte 0xF2 reads DATAX0..DATAZ1, 0x32-0x37).",
+      "fields": []
+    },
+    {
+      "name": "DATAZ0",
+      "address": "0x36",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 27,
+      "description": "Z-axis data byte 0 (LSB), two's complement. SPI multi-byte (burst) reads set the MB bit 0x40 together with the read bit 0x80 (first byte 0xF2 reads DATAX0..DATAZ1, 0x32-0x37).",
+      "fields": []
+    },
+    {
+      "name": "DATAZ1",
+      "address": "0x37",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 27,
+      "description": "Z-axis data byte 1 (MSB), two's complement. SPI multi-byte (burst) reads set the MB bit 0x40 together with the read bit 0x80 (first byte 0xF2 reads DATAX0..DATAZ1, 0x32-0x37).",
+      "fields": []
+    },
+    {
+      "name": "FIFO_CTL",
+      "address": "0x38",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 27,
+      "description": "FIFO control.",
+      "fields": [
+        {
+          "name": "fifo_mode",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "trigger",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": ""
+        },
+        {
+          "name": "samples",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "FIFO_STATUS",
+      "address": "0x39",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 27,
+      "description": "FIFO status.",
+      "fields": [
+        {
+          "name": "fifo_trig",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": ""
+        },
+        {
+          "name": "entries",
+          "msb": 5,
+          "lsb": 0,
+          "access": "RO",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x31",
+      "value": "0x08",
+      "source_page": 26
+    },
+    {
+      "op": "write",
+      "register_address": "0x2C",
+      "value": "0x0A",
+      "source_page": 25
+    },
+    {
+      "op": "write",
+      "register_address": "0x2D",
+      "value": "0x08",
+      "source_page": 25
+    }
+  ]
+}
