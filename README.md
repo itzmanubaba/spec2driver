@@ -57,7 +57,7 @@ PDFs ─► [1] triage (minimal) ─► [2] cached extract (low) ─► [3] Jinj
 | Technique | What it does | Measured result |
 | :--- | :--- | :--- |
 | **Reasoning-effort cascade** | `minimal` for page triage, `low` for extraction, `xhigh` only for targeted repairs, with an explicit `reasoning.effort` on every call | see [spend by effort](#spend-by-reasoning-effort) |
-| **Automatic prefix caching** | Stage 2 prompts share a byte-identical static prefix (rules + `register_ir.schema.json` + examples), so repeated prefix tokens are billed at **$0.004/1M** instead of $0.10/1M | 1,351,128 cached input tokens (19.0% hit rate), saving $0.1297 |
+| **Automatic prefix caching** | Stage 2 prompts share a byte-identical static prefix (rules + `register_ir.schema.json` + examples), so repeated prefix tokens are billed at **$0.004/1M** instead of $0.10/1M. **Deviation from our frozen spec:** the spec said to pass no caching parameters, but Meta's docs describe `prompt_cache_key` as a routing hint, and on our first live probe two identical-prefix calls without it read **0** cached tokens. The client therefore sends `prompt_cache_key` = a hash of the static prefix only (no chip data); with it, the second call read **5,364 of 5,439** input tokens from cache (`stage=smoke` records in `traces/trace.jsonl`). A warm-up gate lets the first call per prefix finish before its concurrent siblings start. `prompt_cache_retention` is never sent. | 1,351,128 cached input tokens (19.0% hit rate), saving $0.1297 |
 | **Pre-flight token guard** | Every request is counted before it is sent and must be **≤ 195,000** input tokens, so no call ever reaches the 3× long-context tier (> 200K) | largest pre-flight count 29,115; largest billed input 28,119; calls > 200K: **0** |
 | **`$8.50` ledger kill switch** | A SQLite + JSONL `BudgetLedger` reserves estimated cost before each call and refuses any call that could cross the hard cap | $0.8478 of $8.5000 used (10.0%), $7.6522 remaining |
 | **Triage page dropping** | Only register, bus and init pages are sent to extraction | 863 of 1,704 pages dropped (50.6%) |
@@ -212,12 +212,15 @@ are never hidden.
 ## Reproduce
 
 ```bash
-uv venv
+uv venv -p 3.12
 uv pip install -e '.[dev]'
+source .venv/bin/activate
 cp .env.example .env               # set MODEL_API_KEY (never committed)
+python scripts/fetch_datasheets.py # download the 36 public PDFs into datasheets/pdfs/ (SHA-256 verified)
 
-spec2driver smoke --chip bme280
+spec2driver smoke --chip bme280 --probe-modalities
 spec2driver run --manifest datasheets/manifest.json --concurrency 6
+spec2driver demo-reset && spec2driver run --demo   # 3-chip live demo into demo_output/ (concurrency 12)
 cargo test --manifest-path generated_crates/Cargo.toml --workspace
 spec2driver bench
 spec2driver ablation

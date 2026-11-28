@@ -515,7 +515,8 @@ def smoke(
 def run(
     ctx: typer.Context,
     manifest: Annotated[Path, typer.Option("--manifest")] = DEFAULT_MANIFEST,
-    concurrency: int = typer.Option(6, "--concurrency", min=1, max=12, help="API fan-out (1..12)."),
+    concurrency: int | None = typer.Option(None, "--concurrency", min=1, max=12,
+                                           help="API fan-out (1..12; default 6, or 12 with --demo)."),
     chips: str | None = typer.Option(None, "--chips", help="Comma-separated chip_ids (default: all)."),
     demo: bool = typer.Option(False, "--demo", help="Demo chips only, written under demo_output/."),
     force: bool = typer.Option(False, "--force", help="Ignore checkpoints and re-pay API stages."),
@@ -526,6 +527,8 @@ def run(
     root = _root(ctx)
     settings = _load_settings_or_exit(root)
     _require_api_key(settings)
+    if concurrency is None:
+        concurrency = 12 if demo else 6
     chip_list = [c.strip() for c in chips.split(",") if c.strip()] if chips else None
     sel = select_chips(root, _load_manifest(_resolve_manifest(root, manifest)), chips=chip_list, demo=demo)
     for chip_id, why in sel.skipped:
