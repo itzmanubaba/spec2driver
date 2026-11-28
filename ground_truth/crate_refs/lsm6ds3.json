@@ -1,0 +1,889 @@
+{
+  "chip_id": "lsm6ds3",
+  "crate": "lsm6ds3tr",
+  "version": "0.2.2",
+  "source_files": [
+    "src/registers/addresses.rs",
+    "src/consts.rs",
+    "src/interface/i2c.rs",
+    "src/interface/spi.rs",
+    "src/registers/*.rs"
+  ],
+  "i2c_addresses": [
+    "0x6A"
+  ],
+  "chip_id_check": {
+    "register": "0x0F",
+    "value": "0x6A"
+  },
+  "registers": [
+    {
+      "name": "FUNC_CFG_ACCESS",
+      "address": "0x01",
+      "notes": ""
+    },
+    {
+      "name": "SENSOR_SYNC_TIME_FRAME",
+      "address": "0x04",
+      "notes": ""
+    },
+    {
+      "name": "SENSOR_SYNC_RES_RATIO",
+      "address": "0x05",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_CTRL1",
+      "address": "0x06",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_CTRL2",
+      "address": "0x07",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_CTRL3",
+      "address": "0x08",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_CTRL4",
+      "address": "0x09",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_CTRL5",
+      "address": "0x0A",
+      "notes": ""
+    },
+    {
+      "name": "DRDY_PULSE_CFG_G",
+      "address": "0x0B",
+      "notes": ""
+    },
+    {
+      "name": "INT1_CTRL",
+      "address": "0x0D",
+      "notes": ""
+    },
+    {
+      "name": "INT2_CTRL",
+      "address": "0x0E",
+      "notes": ""
+    },
+    {
+      "name": "WHO_AM_I",
+      "address": "0x0F",
+      "notes": "LSM6DS3TR-C expects 0x6A (original LSM6DS3 returns 0x69)"
+    },
+    {
+      "name": "CTRL1_XL",
+      "address": "0x10",
+      "notes": ""
+    },
+    {
+      "name": "CTRL2_G",
+      "address": "0x11",
+      "notes": ""
+    },
+    {
+      "name": "CTRL3_C",
+      "address": "0x12",
+      "notes": ""
+    },
+    {
+      "name": "CTRL4_C",
+      "address": "0x13",
+      "notes": ""
+    },
+    {
+      "name": "CTRL5_C",
+      "address": "0x14",
+      "notes": ""
+    },
+    {
+      "name": "CTRL6_C",
+      "address": "0x15",
+      "notes": ""
+    },
+    {
+      "name": "CTRL7_G",
+      "address": "0x16",
+      "notes": ""
+    },
+    {
+      "name": "CTRL8_XL",
+      "address": "0x17",
+      "notes": ""
+    },
+    {
+      "name": "CTRL9_XL",
+      "address": "0x18",
+      "notes": ""
+    },
+    {
+      "name": "CTRL10_C",
+      "address": "0x19",
+      "notes": ""
+    },
+    {
+      "name": "MASTER_CONFIG",
+      "address": "0x1A",
+      "notes": ""
+    },
+    {
+      "name": "WAKE_UP_SRC",
+      "address": "0x1B",
+      "notes": ""
+    },
+    {
+      "name": "TAP_SRC",
+      "address": "0x1C",
+      "notes": ""
+    },
+    {
+      "name": "D6_D_SRC",
+      "address": "0x1D",
+      "notes": ""
+    },
+    {
+      "name": "STATUS_REG",
+      "address": "0x1E",
+      "notes": ""
+    },
+    {
+      "name": "OUT_TEMP_L",
+      "address": "0x20",
+      "notes": ""
+    },
+    {
+      "name": "OUT_TEMP_H",
+      "address": "0x21",
+      "notes": ""
+    },
+    {
+      "name": "OUTX_L_G",
+      "address": "0x22",
+      "notes": ""
+    },
+    {
+      "name": "OUTX_H_G",
+      "address": "0x23",
+      "notes": ""
+    },
+    {
+      "name": "OUTY_L_G",
+      "address": "0x24",
+      "notes": ""
+    },
+    {
+      "name": "OUTY_H_G",
+      "address": "0x25",
+      "notes": ""
+    },
+    {
+      "name": "OUTZ_L_G",
+      "address": "0x26",
+      "notes": ""
+    },
+    {
+      "name": "OUTZ_H_G",
+      "address": "0x27",
+      "notes": ""
+    },
+    {
+      "name": "OUTX_L_XL",
+      "address": "0x28",
+      "notes": ""
+    },
+    {
+      "name": "OUTX_H_XL",
+      "address": "0x29",
+      "notes": ""
+    },
+    {
+      "name": "OUTY_L_XL",
+      "address": "0x2A",
+      "notes": ""
+    },
+    {
+      "name": "OUTY_H_XL",
+      "address": "0x2B",
+      "notes": ""
+    },
+    {
+      "name": "OUTZ_L_XL",
+      "address": "0x2C",
+      "notes": ""
+    },
+    {
+      "name": "OUTZ_H_XL",
+      "address": "0x2D",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB1_REG",
+      "address": "0x2E",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB2_REG",
+      "address": "0x2F",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB3_REG",
+      "address": "0x30",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB4_REG",
+      "address": "0x31",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB5_REG",
+      "address": "0x32",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB6_REG",
+      "address": "0x33",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB7_REG",
+      "address": "0x34",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB8_REG",
+      "address": "0x35",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB9_REG",
+      "address": "0x36",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB10_REG",
+      "address": "0x37",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB11_REG",
+      "address": "0x38",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB12_REG",
+      "address": "0x39",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_STATUS1",
+      "address": "0x3A",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_STATUS2",
+      "address": "0x3B",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_STATUS3",
+      "address": "0x3C",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_STATUS4",
+      "address": "0x3D",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_DATA_OUT_L",
+      "address": "0x3E",
+      "notes": ""
+    },
+    {
+      "name": "FIFO_DATA_OUT_H",
+      "address": "0x3F",
+      "notes": ""
+    },
+    {
+      "name": "TIMESTAMP0_REG",
+      "address": "0x40",
+      "notes": ""
+    },
+    {
+      "name": "TIMESTAMP1_REG",
+      "address": "0x41",
+      "notes": ""
+    },
+    {
+      "name": "TIMESTAMP2_REG",
+      "address": "0x42",
+      "notes": ""
+    },
+    {
+      "name": "STEP_TIMESTAMP_L",
+      "address": "0x49",
+      "notes": ""
+    },
+    {
+      "name": "STEP_TIMESTAMP_H",
+      "address": "0x4A",
+      "notes": ""
+    },
+    {
+      "name": "STEP_COUNTER_L",
+      "address": "0x4B",
+      "notes": ""
+    },
+    {
+      "name": "STEP_COUNTER_H",
+      "address": "0x4C",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB13_REG",
+      "address": "0x4D",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB14_REG",
+      "address": "0x4E",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB15_REG",
+      "address": "0x4F",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB16_REG",
+      "address": "0x50",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB17_REG",
+      "address": "0x51",
+      "notes": ""
+    },
+    {
+      "name": "SENSORHUB18_REG",
+      "address": "0x52",
+      "notes": ""
+    },
+    {
+      "name": "FUNC_SRC1",
+      "address": "0x53",
+      "notes": ""
+    },
+    {
+      "name": "FUNC_SRC2",
+      "address": "0x54",
+      "notes": ""
+    },
+    {
+      "name": "WRIST_TILT_IA",
+      "address": "0x55",
+      "notes": ""
+    },
+    {
+      "name": "TAP_CFG",
+      "address": "0x58",
+      "notes": ""
+    },
+    {
+      "name": "TAP_THS_6_D",
+      "address": "0x59",
+      "notes": ""
+    },
+    {
+      "name": "INT_DUR2",
+      "address": "0x5A",
+      "notes": ""
+    },
+    {
+      "name": "WAKE_UP_THS",
+      "address": "0x5B",
+      "notes": ""
+    },
+    {
+      "name": "WAKE_UP_DUR",
+      "address": "0x5C",
+      "notes": ""
+    },
+    {
+      "name": "FREE_FALL",
+      "address": "0x5D",
+      "notes": ""
+    },
+    {
+      "name": "MD1_CFG",
+      "address": "0x5E",
+      "notes": ""
+    },
+    {
+      "name": "MD2_CFG",
+      "address": "0x5F",
+      "notes": ""
+    },
+    {
+      "name": "MASTER_CMD_CODE",
+      "address": "0x60",
+      "notes": ""
+    },
+    {
+      "name": "SENS_SYNC_SPI_ERROR_CODE",
+      "address": "0x61",
+      "notes": ""
+    },
+    {
+      "name": "OUT_MAG_RAW_X_L",
+      "address": "0x66",
+      "notes": ""
+    },
+    {
+      "name": "OUT_MAG_RAW_X_H",
+      "address": "0x67",
+      "notes": ""
+    },
+    {
+      "name": "OUT_MAG_RAW_Y_L",
+      "address": "0x68",
+      "notes": ""
+    },
+    {
+      "name": "OUT_MAG_RAW_Y_H",
+      "address": "0x69",
+      "notes": ""
+    },
+    {
+      "name": "OUT_MAG_RAW_Z_L",
+      "address": "0x6A",
+      "notes": ""
+    },
+    {
+      "name": "OUT_MAG_RAW_Z_H",
+      "address": "0x6B",
+      "notes": ""
+    },
+    {
+      "name": "X_OFS_USR",
+      "address": "0x73",
+      "notes": ""
+    },
+    {
+      "name": "Y_OFS_USR",
+      "address": "0x74",
+      "notes": ""
+    },
+    {
+      "name": "Z_OFS_USR",
+      "address": "0x75",
+      "notes": ""
+    }
+  ],
+  "bit_masks": [
+    {
+      "register": "0x10",
+      "name": "LOW_PASS_FILTER",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x10",
+      "name": "ANALOG_CHAIN_BANDWIDTH",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x12",
+      "name": "REBOOT_MEMORY_CONTENT",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x12",
+      "name": "BLOCK_DATA_UPDATE",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x12",
+      "name": "HIGH_LOW_ACTIVE",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x12",
+      "name": "PUSH_PULL_OPEN_DRAIN",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x12",
+      "name": "SPI_INTERFACE_MODE",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x12",
+      "name": "INTERFACE_AUTO_ADDRESS_INCREMENT",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x12",
+      "name": "BIG_LITTLE_ENDIAN",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x12",
+      "name": "SOFTWARE_RESET",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x13",
+      "name": "EXTEND_DEN",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x13",
+      "name": "GYROSCOPE_SLEEP",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x13",
+      "name": "DEN_DATA_READY_INT1",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x13",
+      "name": "INT2_ON_INT1",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x13",
+      "name": "DATA_READY_MASK",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x13",
+      "name": "I2C_DISABLE",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x13",
+      "name": "GYROSCOPE_LOW_PASS_FILTER_SELECTION",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x0B",
+      "name": "PULSED_DATA_READY",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x0B",
+      "name": "INT2_WRIST_TILT",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x5D",
+      "name": "DURATION_EVENT",
+      "mask": "0xF8"
+    },
+    {
+      "register": "0x0D",
+      "name": "PEDOMETER_STEP_RECOGNITION",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x0D",
+      "name": "SIGNIFICANT_MOTION",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x0D",
+      "name": "FIFO_FULL",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x0D",
+      "name": "FIFO_OVERRUN",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x0D",
+      "name": "FIFO_THRESHOLD",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x0D",
+      "name": "BOOT_STATUS_AVAILABLE",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x0D",
+      "name": "GYROSCOPE_DATA_READY",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x0D",
+      "name": "ACCELEROMETER_DATA_READY",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x0E",
+      "name": "PEDOMETER_STEP_RECOGNITION_DELTA_TIME",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x0E",
+      "name": "STEP_COUNTER_OVERFLOW",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x0E",
+      "name": "FIFO_FULL",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x0E",
+      "name": "FIFO_OVERRUN",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x0E",
+      "name": "FIFO_THRESHOLD",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x0E",
+      "name": "TEMPERATURE_DATA_READY",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x0E",
+      "name": "GYROSCOPE_DATA_READY",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x0E",
+      "name": "ACCELEROMETER_DATA_READY",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x5A",
+      "name": "DURATION",
+      "mask": "0xF0"
+    },
+    {
+      "register": "0x5A",
+      "name": "QUIET",
+      "mask": "0x0C"
+    },
+    {
+      "register": "0x5A",
+      "name": "SHOCK",
+      "mask": "0x03"
+    },
+    {
+      "register": "0x5E",
+      "name": "INACTIVITY_EVENT",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x5E",
+      "name": "SINGLE_TAP_EVENT",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x5E",
+      "name": "WAKE_UP_EVENT",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x5E",
+      "name": "FREE_FALL_EVENT",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x5E",
+      "name": "DOUBLE_TAP_EVENT",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x5E",
+      "name": "SIX_DEGREES_EVENT",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x5E",
+      "name": "TILT_EVENT",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x5E",
+      "name": "TIMER_END_COUNTER_EVENT",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x5F",
+      "name": "INACTIVITY_EVENT",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x5F",
+      "name": "SINGLE_TAP_EVENT",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x5F",
+      "name": "WAKE_UP_EVENT",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x5F",
+      "name": "FREE_FALL_EVENT",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x5F",
+      "name": "DOUBLE_TAP_EVENT",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x5F",
+      "name": "SIX_DEGREES_EVENT",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x5F",
+      "name": "TILT_EVENT",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x5F",
+      "name": "SOFT_HARD_IRON_ALGORITHM_END_EVENT",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x58",
+      "name": "ENABLE_BASIC_INTERRUPTS",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x58",
+      "name": "ENABLE_X_DIRECTION_TAP_RECOGNITION",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x58",
+      "name": "ENABLE_Y_DIRECTION_TAP_RECOGNITION",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x58",
+      "name": "ENABLE_Z_DIRECTION_TAP_RECOGNITION",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x58",
+      "name": "LATCHED_INTERRUPT",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x1C",
+      "name": "TAP_EVENT",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x1C",
+      "name": "SINGLE_TAP_EVENT",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x1C",
+      "name": "DOUBLE_TAP_EVENT",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x1C",
+      "name": "TAP_SIGN_ACCELERATION",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x1C",
+      "name": "TAP_X_AXIS",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x1C",
+      "name": "TAP_Y_AXIS",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x1C",
+      "name": "TAP_Z_AXIS",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x5C",
+      "name": "FREE_FALL_DURATION_EVENT",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x5C",
+      "name": "WAKE_UP_DURATION_EVENT",
+      "mask": "0x60"
+    },
+    {
+      "register": "0x5C",
+      "name": "TIMESTAMP_RESOLUTION",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x5C",
+      "name": "SLEEP_DURATION_EVENT",
+      "mask": "0x0F"
+    },
+    {
+      "register": "0x1B",
+      "name": "FREE_FALL_EVENT",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x1B",
+      "name": "SLEEP_EVENT",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x1B",
+      "name": "WAKE_UP_EVENT",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x1B",
+      "name": "WAKE_UP_EVENT_X",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x1B",
+      "name": "WAKE_UP_EVENT_Y",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x1B",
+      "name": "WAKE_UP_EVENT_Z",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x5B",
+      "name": "SINGLE_DOUBLE_TAP_ENABLED",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x5B",
+      "name": "WAKE_UP_THRESHOLD",
+      "mask": "0x3F"
+    }
+  ],
+  "notes": "NEAREST-MATCH CRATE: no maintained crate for the original LSM6DS3 exists on crates.io (`lsm6ds3` 404). lsm6ds3tr targets LSM6DS3TR-C, whose WHO_AM_I value is 0x6A vs 0x69 for LSM6DS3, and whose map differs in places (e.g. 0x02-0x03, 0x55, embedded-function bank). Only 0x6A I2C address defined (SA0-high 0x6B not defined). SPI read mask 0x80. Bit masks are only those declared via RegisterBits<N,POS>; enum-typed fields (ODR/FS in CTRL1_XL/CTRL2_G) are not listed."
+}

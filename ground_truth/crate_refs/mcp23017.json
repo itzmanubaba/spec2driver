@@ -1,0 +1,126 @@
+{
+  "chip_id": "mcp23017",
+  "crate": "mcp23017",
+  "version": "1.1.0",
+  "source_files": [
+    "src/lib.rs"
+  ],
+  "i2c_addresses": [
+    "0x20"
+  ],
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "IODIRA",
+      "address": "0x00",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "IODIRB",
+      "address": "0x01",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "IPOLA",
+      "address": "0x02",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "IPOLB",
+      "address": "0x03",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "GPINTENA",
+      "address": "0x04",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "GPINTENB",
+      "address": "0x05",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "DEFVALA",
+      "address": "0x06",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "DEFVALB",
+      "address": "0x07",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "INTCONA",
+      "address": "0x08",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "INTCONB",
+      "address": "0x09",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "IOCONA",
+      "address": "0x0A",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "IOCONB",
+      "address": "0x0B",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "GPPUA",
+      "address": "0x0C",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "GPPUB",
+      "address": "0x0D",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "INTFA",
+      "address": "0x0E",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "INTFB",
+      "address": "0x0F",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "INTCAPA",
+      "address": "0x10",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "INTCAPB",
+      "address": "0x11",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "GPIOA",
+      "address": "0x12",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "GPIOB",
+      "address": "0x13",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "OLATA",
+      "address": "0x14",
+      "notes": "IOCON.BANK=0 address map"
+    },
+    {
+      "name": "OLATB",
+      "address": "0x15",
+      "notes": "IOCON.BANK=0 address map"
+    }
+  ],
+  "bit_masks": [],
+  "notes": "Only DEFAULT_ADDRESS 0x20 is defined (new() takes an arbitrary address; A2..A0 strapping gives 0x20..0x27). init writes IODIRA/IODIRB = 0xFF (matches POR). No chip-id register."
+}

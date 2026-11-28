@@ -1,0 +1,90 @@
+{
+  "chip_id": "bme280",
+  "crate": "bme280",
+  "version": "0.5.1",
+  "source_files": [
+    "src/lib.rs",
+    "src/i2c.rs"
+  ],
+  "i2c_addresses": [
+    "0x76",
+    "0x77"
+  ],
+  "chip_id_check": {
+    "register": "0xD0",
+    "value": "0x60"
+  },
+  "registers": [
+    {
+      "name": "P_T_CALIB_DATA",
+      "address": "0x88",
+      "length": 26,
+      "notes": "BME280_P_T_CALIB_DATA_ADDR; burst-read of 26 bytes (0x88..0xA1)"
+    },
+    {
+      "name": "CHIP_ID",
+      "address": "0xD0",
+      "notes": "BME280_CHIP_ID_ADDR"
+    },
+    {
+      "name": "RESET",
+      "address": "0xE0",
+      "notes": "BME280_RESET_ADDR; soft-reset command 0xB6"
+    },
+    {
+      "name": "H_CALIB_DATA",
+      "address": "0xE1",
+      "length": 7,
+      "notes": "BME280_H_CALIB_DATA_ADDR; burst-read of 7 bytes (0xE1..0xE7)"
+    },
+    {
+      "name": "CTRL_HUM",
+      "address": "0xF2",
+      "notes": "BME280_CTRL_HUM_ADDR"
+    },
+    {
+      "name": "CTRL_MEAS",
+      "address": "0xF4",
+      "notes": "BME280_CTRL_MEAS_ADDR; crate also defines BME280_PWR_CTRL_ADDR = 0xF4 (same register)"
+    },
+    {
+      "name": "CONFIG",
+      "address": "0xF5",
+      "notes": "BME280_CONFIG_ADDR"
+    },
+    {
+      "name": "DATA",
+      "address": "0xF7",
+      "length": 8,
+      "notes": "BME280_DATA_ADDR; burst-read of 8 bytes press/temp/hum (0xF7..0xFE)"
+    }
+  ],
+  "bit_masks": [
+    {
+      "register": "0xF4",
+      "name": "SENSOR_MODE",
+      "mask": "0x03"
+    },
+    {
+      "register": "0xF4",
+      "name": "CTRL_PRESS",
+      "mask": "0x1C"
+    },
+    {
+      "register": "0xF4",
+      "name": "CTRL_TEMP",
+      "mask": "0xE0"
+    },
+    {
+      "register": "0xF2",
+      "name": "CTRL_HUM",
+      "mask": "0x07"
+    },
+    {
+      "register": "0xF5",
+      "name": "FILTER",
+      "mask": "0x1C"
+    }
+  ],
+  "notes": "STATUS (0xF3) is not defined by this crate. Crate also defines BMP280_CHIP_ID = 0x58 (accepted as an alternative chip id)."
+}

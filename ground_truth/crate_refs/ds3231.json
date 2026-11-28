@@ -1,0 +1,188 @@
+{
+  "chip_id": "ds3231",
+  "crate": "ds323x",
+  "version": "0.7.0",
+  "source_files": [
+    "src/lib.rs",
+    "src/ds3231.rs"
+  ],
+  "i2c_addresses": [
+    "0x68"
+  ],
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "SECONDS",
+      "address": "0x00",
+      "notes": ""
+    },
+    {
+      "name": "MINUTES",
+      "address": "0x01",
+      "notes": ""
+    },
+    {
+      "name": "HOURS",
+      "address": "0x02",
+      "notes": ""
+    },
+    {
+      "name": "DOW",
+      "address": "0x03",
+      "notes": "day of week"
+    },
+    {
+      "name": "DOM",
+      "address": "0x04",
+      "notes": "date"
+    },
+    {
+      "name": "MONTH",
+      "address": "0x05",
+      "notes": "month/century"
+    },
+    {
+      "name": "YEAR",
+      "address": "0x06",
+      "notes": ""
+    },
+    {
+      "name": "ALARM1_SECONDS",
+      "address": "0x07",
+      "length": 4,
+      "notes": "alarm 1 block base; crate writes 0x07..0x0A as a burst"
+    },
+    {
+      "name": "ALARM2_MINUTES",
+      "address": "0x0B",
+      "length": 3,
+      "notes": "alarm 2 block base; crate writes 0x0B..0x0D as a burst"
+    },
+    {
+      "name": "CONTROL",
+      "address": "0x0E",
+      "reset_value": "0x1C",
+      "notes": "CONTROL_POR_VALUE"
+    },
+    {
+      "name": "STATUS",
+      "address": "0x0F",
+      "reset_value": "0x88",
+      "notes": "DS3231 STATUS_POR_VALUE = OSC_STOP | EN32KHZ"
+    },
+    {
+      "name": "AGING_OFFSET",
+      "address": "0x10",
+      "notes": ""
+    },
+    {
+      "name": "TEMP_MSB",
+      "address": "0x11",
+      "length": 2,
+      "notes": "temperature MSB/LSB (0x11..0x12)"
+    },
+    {
+      "name": "TEMP_CONV",
+      "address": "0x13",
+      "notes": "NOT A DS3231 REGISTER: DS3232/DS3234-only (TEMP_CONV_BAT); shared crate constant"
+    }
+  ],
+  "bit_masks": [
+    {
+      "register": "0x02",
+      "name": "H24_H12",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x02",
+      "name": "AM_PM",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x05",
+      "name": "CENTURY",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x0E",
+      "name": "EOSC",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x0E",
+      "name": "BBSQW",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x0E",
+      "name": "TEMP_CONV",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x0E",
+      "name": "RS2",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x0E",
+      "name": "RS1",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x0E",
+      "name": "INTCN",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x0E",
+      "name": "ALARM2_INT_EN",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x0E",
+      "name": "ALARM1_INT_EN",
+      "mask": "0x01"
+    },
+    {
+      "register": "0x0F",
+      "name": "OSC_STOP",
+      "mask": "0x80"
+    },
+    {
+      "register": "0x0F",
+      "name": "BB32KHZ",
+      "mask": "0x40"
+    },
+    {
+      "register": "0x0F",
+      "name": "CRATE1",
+      "mask": "0x20"
+    },
+    {
+      "register": "0x0F",
+      "name": "CRATE0",
+      "mask": "0x10"
+    },
+    {
+      "register": "0x0F",
+      "name": "EN32KHZ",
+      "mask": "0x08"
+    },
+    {
+      "register": "0x0F",
+      "name": "BUSY",
+      "mask": "0x04"
+    },
+    {
+      "register": "0x0F",
+      "name": "ALARM2F",
+      "mask": "0x02"
+    },
+    {
+      "register": "0x0F",
+      "name": "ALARM1F",
+      "mask": "0x01"
+    }
+  ],
+  "notes": "No chip-id register. DEVICE_ADDRESS = 0b110_1000 (0x68). BB32KHZ/CRATE1/CRATE0 are DS3232/DS3234-only status bits (DS3231 bits 6:4 are 0). ALARM_MATCH (0x80, A1Mx/A2Mx) and WEEKDAY (0x40, DY/DT) apply to every alarm byte 0x07..0x0D. Alarm registers 0x08-0x0A, 0x0C-0x0D are only addressed via burst from the block base."
+}

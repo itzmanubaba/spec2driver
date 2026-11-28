@@ -1,0 +1,126 @@
+{
+  "chip_id": "ads1115",
+  "crate": "ads1x1x",
+  "version": "0.3.0",
+  "source_files": [
+    "src/lib.rs",
+    "src/types.rs"
+  ],
+  "i2c_addresses": [
+    "0x48",
+    "0x49",
+    "0x4A",
+    "0x4B"
+  ],
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "CONVERSION",
+      "address": "0x00",
+      "width_bits": 16,
+      "notes": ""
+    },
+    {
+      "name": "CONFIG",
+      "address": "0x01",
+      "width_bits": 16,
+      "reset_value": "0x8583",
+      "notes": "Config::default() bits = 0x8583"
+    },
+    {
+      "name": "LOW_TH",
+      "address": "0x02",
+      "width_bits": 16,
+      "notes": "Lo_thresh"
+    },
+    {
+      "name": "HIGH_TH",
+      "address": "0x03",
+      "width_bits": 16,
+      "notes": "Hi_thresh"
+    }
+  ],
+  "bit_masks": [
+    {
+      "register": "0x01",
+      "name": "OS",
+      "mask": "0x8000"
+    },
+    {
+      "register": "0x01",
+      "name": "MUX2",
+      "mask": "0x4000"
+    },
+    {
+      "register": "0x01",
+      "name": "MUX1",
+      "mask": "0x2000"
+    },
+    {
+      "register": "0x01",
+      "name": "MUX0",
+      "mask": "0x1000"
+    },
+    {
+      "register": "0x01",
+      "name": "PGA2",
+      "mask": "0x0800"
+    },
+    {
+      "register": "0x01",
+      "name": "PGA1",
+      "mask": "0x0400"
+    },
+    {
+      "register": "0x01",
+      "name": "PGA0",
+      "mask": "0x0200"
+    },
+    {
+      "register": "0x01",
+      "name": "OP_MODE",
+      "mask": "0x0100"
+    },
+    {
+      "register": "0x01",
+      "name": "DR2",
+      "mask": "0x0080"
+    },
+    {
+      "register": "0x01",
+      "name": "DR1",
+      "mask": "0x0040"
+    },
+    {
+      "register": "0x01",
+      "name": "DR0",
+      "mask": "0x0020"
+    },
+    {
+      "register": "0x01",
+      "name": "COMP_MODE",
+      "mask": "0x0010"
+    },
+    {
+      "register": "0x01",
+      "name": "COMP_POL",
+      "mask": "0x0008"
+    },
+    {
+      "register": "0x01",
+      "name": "COMP_LAT",
+      "mask": "0x0004"
+    },
+    {
+      "register": "0x01",
+      "name": "COMP_QUE1",
+      "mask": "0x0002"
+    },
+    {
+      "register": "0x01",
+      "name": "COMP_QUE0",
+      "mask": "0x0001"
+    }
+  ],
+  "notes": "Crate covers ADS1013/14/15/1113/14/15 with one register set; TargetAddr GND=0x48 (default), VDD=0x49, SDA=0x4A, SCL=0x4B. No chip-id register."
+}
