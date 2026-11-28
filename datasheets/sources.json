@@ -1,0 +1,233 @@
+{
+  "bme280": {
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf",
+    "fallback_urls": [
+      "https://cdn-shop.adafruit.com/product-files/2652/2652.pdf",
+      "https://cdn.sparkfun.com/assets/e/7/3/b/1/BME280_Datasheet.pdf"
+    ],
+    "notes": "Bosch BST-BME280-DS002 (document revision 1.24, Feb 2024)."
+  },
+  "bmp280": {
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf",
+    "fallback_urls": [
+      "https://cdn-shop.adafruit.com/datasheets/BST-BMP280-DS001-11.pdf"
+    ],
+    "notes": "Bosch BST-BMP280-DS001 (document revision 1.26, Oct 2021)."
+  },
+  "ina219": {
+    "url": "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+    "fallback_urls": [
+      "https://cdn-shop.adafruit.com/datasheets/ina219.pdf"
+    ],
+    "notes": "TI SBOS448."
+  },
+  "ads1115": {
+    "url": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+    "fallback_urls": [
+      "https://cdn-shop.adafruit.com/datasheets/ads1115.pdf"
+    ],
+    "notes": "TI SBAS444E (ADS111x family datasheet, revised Dec 2024)."
+  },
+  "mpu6050": {
+    "url": "https://cdn.sparkfun.com/datasheets/Sensors/Accelerometers/RM-MPU-6000A.pdf",
+    "fallback_urls": [
+      "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf"
+    ],
+    "notes": "MPU-6000/MPU-6050 Register Map and Descriptions RM-MPU-6000A-00 Rev 4.0 (03/09/2012), SparkFun CDN mirror. The product specification (PS-MPU-6000A) has no register map, so the register-map document is the corpus PDF. The invensense.tdk.com URL now returns an HTML page instead of the PDF."
+  },
+  "mcp23017": {
+    "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf",
+    "fallback_urls": [
+      "https://ww1.microchip.com/downloads/en/devicedoc/20001952c.pdf",
+      "https://cdn-shop.adafruit.com/datasheets/mcp23017.pdf"
+    ],
+    "notes": "Microchip DS20001952D (MCP23017/MCP23S17)."
+  },
+  "lsm6ds3": {
+    "url": "https://cdn.sparkfun.com/assets/learn_tutorials/4/1/6/DM00133076.pdf",
+    "fallback_urls": [
+      "https://www.st.com/resource/en/datasheet/lsm6ds3.pdf"
+    ],
+    "notes": "ST LSM6DS3 datasheet DocID026899 Rev 4 (DM00133076), SparkFun CDN mirror. Official host (st.com) blocks/stalls automated clients (Akamai bot wall: HTTP/2 INTERNAL_ERROR or read timeout, also from alternate download hosts); official URL kept as last fallback."
+  },
+  "adxl345": {
+    "url": "https://people.ece.ubc.ca/edc/7660.jan2018/ADXL345.pdf",
+    "fallback_urls": [
+      "https://www.sparkfun.com/datasheets/Sensors/Accelerometer/ADXL345.pdf",
+      "https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL345.pdf"
+    ],
+    "notes": "ADI ADXL345 datasheet Rev. E, university course mirror (unmodified ADI PDF); SparkFun copy is an older revision. Official host (analog.com) blocks/stalls automated clients (Akamai bot wall: HTTP/2 INTERNAL_ERROR or read timeout, also from alternate download hosts); official URL kept as last fallback."
+  },
+  "lis3dh": {
+    "url": "https://cdn-learn.adafruit.com/assets/assets/000/085/846/original/lis3dh.pdf",
+    "fallback_urls": [
+      "https://cdn-shop.adafruit.com/datasheets/LIS3DH.pdf",
+      "https://www.st.com/resource/en/datasheet/lis3dh.pdf"
+    ],
+    "notes": "ST LIS3DH datasheet DocID17530 Rev 2 (Dec 2016), Adafruit CDN mirror (first fallback is the older Rev 1). Official host (st.com) stalls automated clients (read timeout, also from alternate download hosts); official URL kept as last fallback."
+  },
+  "ds3231": {
+    "url": "https://cdn-shop.adafruit.com/product-files/3013/DS3231.pdf",
+    "fallback_urls": [
+      "https://datasheets.maximintegrated.com/en/ds/DS3231.pdf",
+      "https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf"
+    ],
+    "notes": "Maxim DS3231 datasheet 19-5170 Rev 10, Adafruit CDN mirror. Official host (analog.com) blocks/stalls automated clients (Akamai bot wall: HTTP/2 INTERNAL_ERROR or read timeout, also from alternate download hosts); official URL kept as last fallback."
+  },
+  "ina226": {
+    "url": "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+    "fallback_urls": [],
+    "notes": "TI SBOS547."
+  },
+  "ina260": {
+    "url": "https://www.ti.com/lit/ds/symlink/ina260.pdf",
+    "fallback_urls": [
+      "https://cdn-shop.adafruit.com/product-files/4226/4226_INA260.pdf"
+    ],
+    "notes": "TI SBOSA69."
+  },
+  "tmp102": {
+    "url": "https://www.ti.com/lit/ds/symlink/tmp102.pdf",
+    "fallback_urls": [],
+    "notes": "TI SBOS397."
+  },
+  "tmp117": {
+    "url": "https://www.ti.com/lit/ds/symlink/tmp117.pdf",
+    "fallback_urls": [],
+    "notes": "TI SNOSD82."
+  },
+  "pct2075": {
+    "url": "https://www.farnell.com/datasheets/1867244.pdf",
+    "fallback_urls": [
+      "https://www.nxp.com/docs/en/data-sheet/PCT2075.pdf"
+    ],
+    "notes": "NXP PCT2075 datasheet (Farnell distributor mirror). nxp.com/docs path returns 404 to automated clients."
+  },
+  "pca9685": {
+    "url": "https://cdn-shop.adafruit.com/datasheets/PCA9685.pdf",
+    "fallback_urls": [
+      "https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf"
+    ],
+    "notes": "NXP PCA9685 datasheet Rev. 4, Adafruit CDN mirror. nxp.com/docs path returns 404 to automated clients."
+  },
+  "pcf8523": {
+    "url": "https://www.farnell.com/datasheets/1805213.pdf",
+    "fallback_urls": [
+      "https://www.nxp.com/docs/en/data-sheet/PCF8523.pdf"
+    ],
+    "notes": "NXP PCF8523 datasheet (Farnell distributor mirror). nxp.com/docs path returns 404 to automated clients."
+  },
+  "tca9548a": {
+    "url": "https://www.ti.com/lit/ds/symlink/tca9548a.pdf",
+    "fallback_urls": [],
+    "notes": "TI SCPS207."
+  },
+  "tca9534": {
+    "url": "https://www.ti.com/lit/ds/symlink/tca9534.pdf",
+    "fallback_urls": [],
+    "notes": "TI SCPS197."
+  },
+  "max30102": {
+    "url": "https://datasheet.chipsmall.com/MAX30102EFD/174927.pdf",
+    "fallback_urls": [
+      "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX30102.pdf"
+    ],
+    "notes": "Maxim MAX30102 datasheet 19-7740 via distributor mirror; the mirror prepends one distributor cover page, so PDF page N = printed page N-1. Official host (analog.com) blocks/stalls automated clients (Akamai bot wall: HTTP/2 INTERNAL_ERROR or read timeout, also from alternate download hosts); official URL kept as last fallback."
+  },
+  "max17048": {
+    "url": "https://cdn.sparkfun.com/assets/b/b/2/c/b/MAX17048.pdf",
+    "fallback_urls": [
+      "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17048-MAX17049.pdf"
+    ],
+    "notes": "Maxim MAX17048/MAX17049 datasheet 19-6171 Rev 7, SparkFun CDN mirror. Official host (analog.com) blocks/stalls automated clients (Akamai bot wall: HTTP/2 INTERNAL_ERROR or read timeout, also from alternate download hosts); official URL kept as last fallback."
+  },
+  "ads1015": {
+    "url": "https://www.ti.com/lit/ds/symlink/ads1015.pdf",
+    "fallback_urls": [],
+    "notes": "TI SBAS473 (ADS101x family datasheet)."
+  },
+  "bno055": {
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bno055-ds000.pdf",
+    "fallback_urls": [
+      "https://cdn-shop.adafruit.com/datasheets/BST_BNO055_DS000_12.pdf"
+    ],
+    "notes": "Bosch BST-BNO055-DS000."
+  },
+  "bmi160": {
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi160-ds000.pdf",
+    "fallback_urls": [],
+    "notes": "Bosch BST-BMI160-DS000."
+  },
+  "bmm150": {
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmm150-ds001.pdf",
+    "fallback_urls": [],
+    "notes": "Bosch BST-BMM150-DS001."
+  },
+  "bmp388": {
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp388-ds001.pdf",
+    "fallback_urls": [
+      "https://cdn-shop.adafruit.com/product-files/3966/BST-BMP388-DS001-01.pdf"
+    ],
+    "notes": "Bosch BST-BMP388-DS001."
+  },
+  "qmc5883l": {
+    "url": "https://raw.githubusercontent.com/e-Gizmo/QMC5883L-GY-271-Compass-module/master/QMC5883L%20Datasheet%201.0%20.pdf",
+    "fallback_urls": [
+      "https://cdn.shopify.com/s/files/1/1509/1638/files/GY-_271_Triple_Axis_Compass_Datenblatt.pdf"
+    ],
+    "notes": "QST QMC5883L datasheet v1.0. QST does not publish a direct public PDF URL; open-hardware repository mirror."
+  },
+  "hmc5883l": {
+    "url": "https://cdn-shop.adafruit.com/datasheets/HMC5883L_3-Axis_Digital_Compass_IC.pdf",
+    "fallback_urls": [],
+    "notes": "Honeywell HMC5883L (discontinued; Adafruit mirror)."
+  },
+  "tsl2591": {
+    "url": "https://cdn-shop.adafruit.com/datasheets/TSL25911_Datasheet_EN_v1.pdf",
+    "fallback_urls": [
+      "https://ams-osram.com/documents/20143/36005/TSL2591_DS000338_6-00.pdf"
+    ],
+    "notes": "ams TSL2591 datasheet (Apr. 2013), Adafruit CDN mirror. ams-osram.com document URL returns 404 HTML to automated clients."
+  },
+  "veml7700": {
+    "url": "https://www.vishay.com/docs/84286/veml7700.pdf",
+    "fallback_urls": [],
+    "notes": "Vishay document 84286."
+  },
+  "apds9960": {
+    "url": "https://docs.broadcom.com/doc/AV02-4191EN",
+    "fallback_urls": [
+      "https://cdn.sparkfun.com/assets/learn_tutorials/3/2/1/Avago-APDS-9960-datasheet.pdf"
+    ],
+    "notes": "Broadcom AV02-4191EN."
+  },
+  "opt3001": {
+    "url": "https://www.ti.com/lit/ds/symlink/opt3001.pdf",
+    "fallback_urls": [],
+    "notes": "TI SBOS681."
+  },
+  "bq25895": {
+    "url": "https://www.ti.com/lit/ds/symlink/bq25895.pdf",
+    "fallback_urls": [],
+    "notes": "TI SLUSC88."
+  },
+  "bq24195": {
+    "url": "https://www.ti.com/lit/ds/symlink/bq24195.pdf",
+    "fallback_urls": [],
+    "notes": "TI SLUSB97 (bq24195/bq24195L)."
+  },
+  "lps22hb": {
+    "url": "https://cdn.sparkfun.com/assets/a/7/b/5/e/LPS22HB.pdf",
+    "fallback_urls": [
+      "https://www.st.com/resource/en/datasheet/lps22hb.pdf"
+    ],
+    "notes": "ST LPS22HB datasheet DocID027083, SparkFun CDN mirror. Official host (st.com) blocks/stalls automated clients (Akamai bot wall: HTTP/2 INTERNAL_ERROR or read timeout, also from alternate download hosts); official URL kept as last fallback."
+  },
+  "hts221": {
+    "url": "https://datasheet.chipsmall.com/HTS221TR/272261.pdf",
+    "fallback_urls": [
+      "https://www.st.com/resource/en/datasheet/hts221.pdf"
+    ],
+    "notes": "ST HTS221 datasheet (DocID026333) via distributor mirror; the mirror prepends one distributor cover page, so PDF page N = printed page N-1. Part is obsolete/NRND at ST. Official host (st.com) stalls automated clients (read timeout, also from alternate download hosts). An earlier Farnell candidate (3926765.pdf) turned out to be TN1426, not the datasheet."
+  }
+}
