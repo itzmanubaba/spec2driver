@@ -251,7 +251,7 @@ async def test_make_heal_dep_wires_healer(fakes: Fakes, sample_ir_dict: dict[str
     deps = fakes.deps()
     deps.heal = make_heal_dep(
         Client(), Ledger(), render_png=lambda p, n, dpi, grayscale: b"x",
-        build_repair_prefix=lambda: "P", build_repair_user_message=lambda f, s, p, m: {"role": "user", "content": m},
+        build_repair_prefix=lambda: "P", build_repair_user_message=lambda **kw: {"role": "user", "content": kw["media_blocks"]},
     )
     out = await run_pipeline([_job("m")], deps=deps)
     assert out[0].passed and out[0].healed_on_attempt == 1 and Client.calls == 1
