@@ -45,3 +45,20 @@ verifier.averify_chip(...) async wrapper (subprocess via asyncio)
 InitStep, TriagePage, TriageWindowResult, TriageResult, RepairPatch, TraceRecord, BenchmarkReport,
 VerificationFailure, VerifyReport, load_schema(title), load_schema_text(title)
 config: src/spec2driver/config.py — load_settings(), Settings, MAX_OUTPUT_TOKENS, PREFLIGHT_MAX_INPUT_TOKENS, ALLOWED_EFFORTS
+
+## Wave 3 (pdf_tools / prompts / triage / extract / checkpoint)
+pdf_tools.get_pdf_info(pdf_path) -> PdfInfo(page_count, file_size_bytes, sha256, has_extractable_text)
+pdf_tools.render_page_png_bytes(pdf_path, page_1idx, dpi=150, grayscale=True) -> bytes
+pdf_tools.build_page_media_blocks(pdf_path, pages_1idx, mode, dpi) -> list[dict]
+prompts.build_triage_prefix() / build_extraction_prefix() / build_repair_prefix()   # static developer message
+prompts.build_repair_user_message(failures, ir_slice_json, pages, media_blocks)
+triage.triage_chip(client, *, chip_id, part_number, vendor, pdf_path, work_dir, mode, force=False, window_size=12, semaphore=None) -> TriageResult
+extract.extract_chip(client, *, chip_id, part_number, vendor, expected_protocol, pdf_path, triage, work_dir, mode, force=False, chunk_size=8, semaphore=None) -> RegisterMapIR
+checkpoint.atomic_write_json(path, data) / checkpoint.load_model(path, ModelCls) -> Model | None
+
+## Wave 4 (healer / pipeline)
+healer_patch.localize_pages(ir, failures, page_count) / ir_slice(ir, failures) / apply_patch(ir, patch)   # exists
+healer.heal_chip(client, *, ir, report, pdf_path, crate_dir, page_count, verify, ledger, max_retries=2) -> tuple[RegisterMapIR, VerifyReport]
+   verify: async callable (chip_id, ir, crate_dir) -> VerifyReport  (injected; production = verifier.averify_chip)
+pipeline.run_pipeline(chips: list[ChipJob], *, deps: PipelineDeps, concurrency=6, cargo_concurrency=2, force=False, on_event=None) -> list[ChipOutcome]
+   PipelineDeps bundles injected async callables (triage, extract, verify, heal) so the orchestrator is unit-testable with fakes.
