@@ -67,9 +67,9 @@
 
 ## Wave 4 — Stage 4 `xhigh` Self-Healer & Async Pipeline Orchestrator (~$0.20)
 **Specs to read:** `specs/05-verify-and-self-heal.md`, `specs/00-system-architecture.md`
-- [ ] Implement `src/spec2driver/healer.py` (extracts failing register/page -> 200-DPI crop of `page ± 1` -> `reasoning.effort="xhigh"` -> applies `RepairPatch` -> re-runs codegen + verifier; max 2 retries/chip).
-- [ ] Implement `src/spec2driver/pipeline.py` (asyncio semaphore concurrency, checkpoint resume, per-chip status events for Rich TUI).
-- [ ] Implement `tests/test_healer.py` (offline mocked repair test + live self-heal test using a deliberately corrupted fixture register).
+- [x] Implement `src/spec2driver/healer.py` (extracts failing register/page -> 200-DPI crop of `page ± 1` -> `reasoning.effort="xhigh"` -> applies `RepairPatch` -> re-runs codegen + verifier; max 2 retries/chip).
+- [x] Implement `src/spec2driver/pipeline.py` (asyncio semaphore concurrency, checkpoint resume, per-chip status events for Rich TUI).
+- [x] Implement `tests/test_healer.py` (offline mocked repair test + live self-heal test using a deliberately corrupted fixture register).
 - **Wave 4 Gate:**
   ```bash
   pytest -q tests/test_healer.py
