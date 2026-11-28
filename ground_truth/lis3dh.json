@@ -606,7 +606,7 @@
       "access": "RO",
       "reset_value": null,
       "source_page": 40,
-      "description": "X-axis acceleration, low byte (two's complement, left-justified).",
+      "description": "X-axis acceleration, low byte (two's complement, left-justified). SPI multi-byte reads set the MS (auto-increment) bit 0x40 together with the read bit 0x80.",
       "fields": []
     },
     {
@@ -626,7 +626,7 @@
       "access": "RO",
       "reset_value": null,
       "source_page": 40,
-      "description": "Y-axis acceleration, low byte (two's complement, left-justified).",
+      "description": "Y-axis acceleration, low byte (two's complement, left-justified). SPI multi-byte reads set the MS (auto-increment) bit 0x40 together with the read bit 0x80.",
       "fields": []
     },
     {
@@ -646,7 +646,7 @@
       "access": "RO",
       "reset_value": null,
       "source_page": 40,
-      "description": "Z-axis acceleration, low byte (two's complement, left-justified).",
+      "description": "Z-axis acceleration, low byte (two's complement, left-justified). SPI multi-byte reads set the MS (auto-increment) bit 0x40 together with the read bit 0x80.",
       "fields": []
     },
     {

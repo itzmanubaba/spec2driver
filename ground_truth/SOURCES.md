@@ -2,7 +2,8 @@
 
 Each `ground_truth/<chip>.json` is a complete `RegisterMapIR` (validated by `tests/test_ground_truth_files.py`). Every one
 was transcribed from the exact datasheet PDF listed below (the file `scripts/fetch_datasheets.py` downloads and hashes into
-`datasheets/manifest.json`). It was then cross-checked against an open-source driver's register table. `source_page` values are
+`datasheets/manifest.json`). Register addresses were then cross-checked against the open-source driver or vendor header listed
+for each chip (results below). `source_page` values are
 **1-indexed page numbers in that downloaded PDF**, not printed page numbers.
 
 This file covers the 8 chips in this batch. `bme280.json` and `ina219.json` are maintained separately.
@@ -15,8 +16,8 @@ This file covers the 8 chips in this batch. `bme280.json` and `ina219.json` are 
 | ads1115 | https://www.ti.com/lit/ds/symlink/ads1115.pdf | `eefff4d412ce2dcd7e659f47238edc9b2fa02e5971f2625af730502033701834` | SBAS444E (Dec 2024) | `ads1x1x` (eldruin) | 4 |
 | mpu6050 | https://cdn.sparkfun.com/datasheets/Sensors/Accelerometers/RM-MPU-6000A.pdf | `ccaa6312b9d86a9da79e26e511101e1150dc85a48255600010a854369cf7c05d` | RM-MPU-6000A-00 Rev 4.0 (03/09/2012) | `mpu6050` (juliangaal) | 84 |
 | mcp23017 | https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf | `63cb5f2bec44434cdeeada1790d0316c9dc06b33febb489ad87bb0e2d540496a` | DS20001952D | `mcp23017` (lucazulian) | 22 |
-| lsm6ds3 | https://cdn.sparkfun.com/assets/learn_tutorials/4/1/6/DM00133076.pdf | `ec33c24904ddeeb246f04cdf714af5d0ebaacb637c9936f45bb9b3963f88af51` | DocID026899 Rev 4 (Apr 2015) | ST `lsm6ds3-pid` `lsm6ds3_reg.h` (bitfields); `lsm6ds3`/`lsm6dsox` crates | 86 |
-| adxl345 | https://people.ece.ubc.ca/edc/7660.jan2018/ADXL345.pdf | `889e63f7503a0115054f9cbc5bdcdf175e549dabb629fa688167cb4dcbf80c74` | Rev. E | `adxl343` register map (NeoBirth, ADXL343/345 share the map); `adxl345` crates | 30 |
+| lsm6ds3 | https://cdn.sparkfun.com/assets/learn_tutorials/4/1/6/DM00133076.pdf | `ec33c24904ddeeb246f04cdf714af5d0ebaacb637c9936f45bb9b3963f88af51` | DocID026899 Rev 4 (Apr 2015) | ST `lsm6ds3-pid` `lsm6ds3_reg.h` (addresses and bitfields; the C header the Rust `lsm6ds3` crates mirror; no Rust crate fetched) | 86 |
+| adxl345 | https://people.ece.ubc.ca/edc/7660.jan2018/ADXL345.pdf | `889e63f7503a0115054f9cbc5bdcdf175e549dabb629fa688167cb4dcbf80c74` | Rev. E | `adxl343` crate register map (NeoBirth/ADXL343.rs; ADXL343 and ADXL345 share the map; no `adxl345` crate fetched) | 30 |
 | lis3dh | https://cdn-learn.adafruit.com/assets/assets/000/085/846/original/lis3dh.pdf | `852bfcf1a993f04cc147f26a26612a22fdc307c234f3e53d2c24c850ad421533` | DocID17530 Rev 2 (Dec 2016) | `lis3dh` (BenBergman/lis3dh-rs); ST `lis3dh-pid` `lis3dh_reg.h` (bitfields) | 42 |
 | ds3231 | https://cdn-shop.adafruit.com/product-files/3013/DS3231.pdf | `5ead8440e491059cf9fa20d0c1bd00793dcefef014d7cbdd55577417012d4c82` | 19-5170 Rev 10 | `ds323x` (eldruin) | 19 |
 
@@ -31,6 +32,10 @@ Driver constants were fetched as plain text and regex-parsed; no driver code was
 - **lis3dh:** all 42 driver register addresses match the GT exactly; only names differ (`CTRL1` vs `CTRL_REG1`). Bitfield spans
   match ST's `lis3dh_reg.h` for 27 of 28 registers. The one difference is CTRL_REG2 bits 2:0, which ST groups as `hp[2:0]`.
   The datasheet names them HPCLICK / HP_IA2 / HP_IA1, so the GT keeps three 1-bit fields.
+- **bmp280:** the `bmp280-ehal` (copterust/bmp280) `Register` enum agrees with the GT: id 0xD0, reset 0xE0, status 0xF3,
+  ctrl_meas 0xF4, config 0xF5, press 0xF7 (burst start of 0xF7–0xFC) and calib00 0x88 (burst start of the calibration
+  block). It also checks chip id 0x58 and writes the 0xB6 soft-reset value. The crate does not list each calibration byte
+  or 0xF8–0xFC separately; those come from the datasheet only.
 - **ads1115:** all 4 addresses match `ads1x1x`.
 - **adxl345:** all 30 addresses match the ADXL343 register table.
 - **mcp23017:** all 22 BANK=0 addresses match the crate.
@@ -100,7 +105,8 @@ Driver constants were fetched as plain text and regex-parsed; no driver code was
   - WHO_AM_I 0x0F = 0x69. The I2C address is 0x6A/0x6B and multi-byte data is little-endian.
 - **adxl345:**
   - Modelled for the SPI interface, as the manifest specifies: `spi_read_mask` 0x80, `address_bits` 8.
-  - SPI multi-byte transfers also set bit 0x40 (MB bit); the IR schema has no field for it.
+  - SPI multi-byte transfers also set bit 0x40 (MB bit). The IR schema has no field for it, so it is noted in the DATAx
+    register descriptions.
   - DEVID 0x00 = 0xE5; BW_RATE resets to 0x0A and INT_SOURCE to 0x02.
 - **lis3dh:**
   - SPI, `spi_read_mask` 0x80. The MS (auto-increment) bit is 0x40.

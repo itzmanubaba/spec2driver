@@ -644,7 +644,7 @@
       "access": "RO",
       "reset_value": "0x00",
       "source_page": 27,
-      "description": "X-axis data byte 0 (LSB), two's complement.",
+      "description": "X-axis data byte 0 (LSB), two's complement. SPI multi-byte (burst) reads set the MB bit 0x40 together with the read bit 0x80 (first byte 0xF2 reads DATAX0..DATAZ1, 0x32-0x37).",
       "fields": []
     },
     {
@@ -654,7 +654,7 @@
       "access": "RO",
       "reset_value": "0x00",
       "source_page": 27,
-      "description": "X-axis data byte 1 (MSB), two's complement.",
+      "description": "X-axis data byte 1 (MSB), two's complement. SPI multi-byte (burst) reads set the MB bit 0x40 together with the read bit 0x80 (first byte 0xF2 reads DATAX0..DATAZ1, 0x32-0x37).",
       "fields": []
     },
     {
@@ -664,7 +664,7 @@
       "access": "RO",
       "reset_value": "0x00",
       "source_page": 27,
-      "description": "Y-axis data byte 0 (LSB), two's complement.",
+      "description": "Y-axis data byte 0 (LSB), two's complement. SPI multi-byte (burst) reads set the MB bit 0x40 together with the read bit 0x80 (first byte 0xF2 reads DATAX0..DATAZ1, 0x32-0x37).",
       "fields": []
     },
     {
@@ -674,7 +674,7 @@
       "access": "RO",
       "reset_value": "0x00",
       "source_page": 27,
-      "description": "Y-axis data byte 1 (MSB), two's complement.",
+      "description": "Y-axis data byte 1 (MSB), two's complement. SPI multi-byte (burst) reads set the MB bit 0x40 together with the read bit 0x80 (first byte 0xF2 reads DATAX0..DATAZ1, 0x32-0x37).",
       "fields": []
     },
     {
@@ -684,7 +684,7 @@
       "access": "RO",
       "reset_value": "0x00",
       "source_page": 27,
-      "description": "Z-axis data byte 0 (LSB), two's complement.",
+      "description": "Z-axis data byte 0 (LSB), two's complement. SPI multi-byte (burst) reads set the MB bit 0x40 together with the read bit 0x80 (first byte 0xF2 reads DATAX0..DATAZ1, 0x32-0x37).",
       "fields": []
     },
     {
@@ -694,7 +694,7 @@
       "access": "RO",
       "reset_value": "0x00",
       "source_page": 27,
-      "description": "Z-axis data byte 1 (MSB), two's complement.",
+      "description": "Z-axis data byte 1 (MSB), two's complement. SPI multi-byte (burst) reads set the MB bit 0x40 together with the read bit 0x80 (first byte 0xF2 reads DATAX0..DATAZ1, 0x32-0x37).",
       "fields": []
     },
     {
