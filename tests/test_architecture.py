@@ -596,8 +596,6 @@ def test_budget_ledger_accepts_default_cap(tmp_path: Path) -> None:
     assert BudgetLedger(tmp_path / "ledger.db", tmp_path / "trace.jsonl").hard_cap_usd == DEFAULT_HARD_CAP_USD
 
 
-@pytest.mark.xfail(strict=True, reason="REVIEW C2: NaN cap passes `> 8.50` and `<= 0` checks (ledger.py:166-169) "
-                   "and disables reserve_budget (all NaN comparisons are False)")
 def test_budget_ledger_refuses_nan_cap(tmp_path: Path) -> None:
     from spec2driver.ledger import BudgetLedger
 
@@ -615,7 +613,6 @@ def test_load_settings_refuses_env_cap_above_default(tmp_path: Path, monkeypatch
         config.load_settings(tmp_path)
 
 
-@pytest.mark.xfail(strict=True, reason="REVIEW C2: SPEC2DRIVER_HARD_CAP_USD=nan is accepted by config.py:123-125")
 def test_load_settings_refuses_nan_env_cap(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     from spec2driver import config
 

@@ -16,6 +16,7 @@ trace over-count (never silently drop a billed call).
 from __future__ import annotations
 
 import json
+import math
 import os
 import sqlite3
 import threading
@@ -163,10 +164,8 @@ class BudgetLedger:
     """
 
     def __init__(self, db_path: Path, trace_path: Path, hard_cap_usd: float = DEFAULT_HARD_CAP_USD):
-        if hard_cap_usd > DEFAULT_HARD_CAP_USD:
-            raise ValueError(f"hard_cap_usd={hard_cap_usd} exceeds the ${DEFAULT_HARD_CAP_USD:.2f} safety cap")
-        if hard_cap_usd <= 0:
-            raise ValueError("hard_cap_usd must be positive")
+        if not math.isfinite(hard_cap_usd) or not 0 < hard_cap_usd <= DEFAULT_HARD_CAP_USD:
+            raise ValueError(f"hard_cap_usd={hard_cap_usd} must be finite and in (0, {DEFAULT_HARD_CAP_USD:.2f}]")
         self.db_path = Path(db_path)
         self.trace_path = Path(trace_path)
         self.hard_cap_usd = float(hard_cap_usd)
@@ -191,6 +190,7 @@ class BudgetLedger:
                     "DELETE FROM reservations WHERE created_unix < ?",
                     (datetime.now(UTC).timestamp() - STALE_RESERVATION_S,),
                 )
+                self.backfilled_calls = self._backfill_from_trace(conn)
                 conn.execute("COMMIT")
                 return
             except sqlite3.OperationalError as exc:
@@ -201,6 +201,34 @@ class BudgetLedger:
             finally:
                 conn.close()
             time.sleep(0.05)
+
+    def _backfill_from_trace(self, conn: sqlite3.Connection) -> int:
+        """The append-only trace.jsonl is the durable source of truth: any call recorded there but missing
+        from SQLite (deleted/fresh DB, crash between trace append and DB commit) is re-inserted so the hard
+        cap can never silently reset to $0."""
+        if not self.trace_path.is_file():
+            return 0
+        known = {row[0] for row in conn.execute("SELECT call_id FROM calls")}
+        added = 0
+        for line in self.trace_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                rec = TraceRecord.model_validate_json(line)
+            except ValueError:
+                continue
+            if rec.call_id in known:
+                continue
+            conn.execute(
+                "INSERT INTO calls VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (rec.call_id, rec.timestamp_utc, rec.chip_id, rec.stage, rec.model, rec.reasoning_effort,
+                 rec.ingest_mode, rec.preflight_input_tokens, rec.input_tokens, rec.cached_tokens,
+                 rec.output_tokens, rec.reasoning_tokens, rec.pricing_tier, rec.cost_usd, rec.latency_ms,
+                 rec.status),
+            )
+            known.add(rec.call_id)
+            added += 1
+        return added
 
     # ------------------------------------------------------------------ internals
 

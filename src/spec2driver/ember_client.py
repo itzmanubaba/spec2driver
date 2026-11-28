@@ -236,6 +236,15 @@ def extract_usage(response: Any) -> EmberUsage | None:
     )
 
 
+def possibly_billed(exc: BaseException) -> bool:
+    """True when the request may have reached the server and been billed despite the client-side failure."""
+    if isinstance(exc, asyncio.CancelledError | KeyboardInterrupt | TimeoutError):
+        return True
+    if isinstance(exc, openai.APITimeoutError | openai.APIConnectionError | httpx.TimeoutException):
+        return True
+    return isinstance(exc, httpx.TransportError) and not isinstance(exc, httpx.ConnectError)
+
+
 def prefix_cache_key(input: list[dict[str, Any]]) -> str | None:
     """Routing hint for Meta's automatic prefix cache (documented, routing-only: requests sharing a key land on
     the same backend; the hit itself still requires a byte-identical prefix). Derived ONLY from the static
@@ -464,11 +473,16 @@ class EmberClient:
             response = await self._with_retries(lambda: client.responses.create(**kwargs))
         except BaseException as exc:
             latency_ms = int((time.monotonic() - t0) * 1000)
+            # A timeout / dropped connection / cancellation may still have been billed server-side, so charge
+            # the conservative reservation estimate (never under-count). Definite rejections record $0.
+            maybe_billed = possibly_billed(exc)
+            charged_in, charged_out = (preflight, max_out) if maybe_billed else (0, 0)
+            note = " [charged conservative estimate: request may have been billed]" if maybe_billed else ""
             try:
                 self.ledger.commit_call(
-                    reservation_id, **common, input_tokens=0, cached_tokens=0, output_tokens=0,
+                    reservation_id, **common, input_tokens=charged_in, cached_tokens=0, output_tokens=charged_out,
                     reasoning_tokens=0, latency_ms=latency_ms, status="error",
-                    response_preview=_truncate(_scrub(f"{type(exc).__name__}: {exc}")),
+                    response_preview=_truncate(_scrub(f"{type(exc).__name__}: {exc}{note}")),
                 )
             except Exception:
                 self.ledger.release_reservation(reservation_id)

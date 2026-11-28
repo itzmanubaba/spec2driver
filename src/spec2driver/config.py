@@ -6,6 +6,7 @@ parent-directory search for `.env` files.
 
 from __future__ import annotations
 
+import math
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -121,7 +122,7 @@ def load_settings(repo_root: Path | None = None) -> Settings:
         key = _lookup("MUSE_API_KEY", env_file, "").strip()
     api_key = None if key.lower() in PLACEHOLDER_KEYS else key
     hard_cap = float(_lookup("SPEC2DRIVER_HARD_CAP_USD", env_file, str(DEFAULT_HARD_CAP_USD)))
-    if hard_cap > DEFAULT_HARD_CAP_USD:
+    if not math.isfinite(hard_cap) or not 0 < hard_cap <= DEFAULT_HARD_CAP_USD:
         raise ValueError(f"SPEC2DRIVER_HARD_CAP_USD={hard_cap} exceeds the ${DEFAULT_HARD_CAP_USD:.2f} safety cap")
     ingest_mode = _lookup("SPEC2DRIVER_INGEST_MODE", env_file, "png").strip().lower()
     if ingest_mode not in {"pdf", "png"}:

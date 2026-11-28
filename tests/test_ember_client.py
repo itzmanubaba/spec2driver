@@ -408,3 +408,18 @@ def test_prefix_cache_key_static_and_prefix_only() -> None:
     assert a == b and a != c and a is not None and a.startswith("s2d-")
     assert "bme280" not in a
     assert prefix_cache_key([user("no prefix")]) is None
+
+
+def test_possibly_billed_classification() -> None:
+    import asyncio as _asyncio
+
+    import httpx as _httpx
+
+    from spec2driver.ember_client import possibly_billed
+
+    req = _httpx.Request("POST", "https://api.meta.ai/v1/responses")
+    assert possibly_billed(_asyncio.CancelledError())
+    assert possibly_billed(_httpx.ReadTimeout("t", request=req))
+    assert possibly_billed(openai.APITimeoutError(request=req))
+    assert not possibly_billed(_httpx.ConnectError("refused", request=req))
+    assert not possibly_billed(ValueError("bad"))

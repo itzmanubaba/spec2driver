@@ -288,3 +288,31 @@ def test_check_budget_totals_and_failures(tmp_path, capsys):
     with trace.open("a") as fh:
         fh.write('{"not": "a trace record"}\n')
     assert cb.main([str(trace)]) == 1
+
+
+def test_ledger_backfills_from_trace_when_db_deleted(tmp_path) -> None:
+    from spec2driver.ledger import BudgetLedger
+
+    db, trace = tmp_path / "ledger.db", tmp_path / "trace.jsonl"
+    led = BudgetLedger(db, trace, 1.0)
+    rid = led.reserve_budget(chip_id="c", stage="extract", estimated_cost_usd=0.01)
+    led.commit_call(rid, chip_id="c", stage="extract", model="muse-ember-1.0", reasoning_effort="low",
+                    ingest_mode="png", pages=[1], preflight_input_tokens=100, input_tokens=1_000_000,
+                    cached_tokens=0, output_tokens=0, reasoning_tokens=0, latency_ms=1, status="ok",
+                    prompt_preview="", response_preview="")
+    spent = led.total_spent_usd()
+    assert spent > 0
+    for suffix in ("", "-wal", "-shm"):
+        (tmp_path / f"ledger.db{suffix}").unlink(missing_ok=True)
+    fresh = BudgetLedger(db, trace, 1.0)
+    assert fresh.backfilled_calls == 1
+    assert fresh.total_spent_usd() == pytest.approx(spent)
+    assert BudgetLedger(db, trace, 1.0).backfilled_calls == 0
+
+
+@pytest.mark.parametrize("cap", [float("nan"), float("inf"), 0.0, -1.0, 8.51])
+def test_ledger_rejects_bad_caps(tmp_path, cap) -> None:
+    from spec2driver.ledger import BudgetLedger
+
+    with pytest.raises(ValueError):
+        BudgetLedger(tmp_path / "l.db", tmp_path / "t.jsonl", cap)
