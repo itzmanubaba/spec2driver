@@ -134,7 +134,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "spec2driver-ads1015"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
 name = "spec2driver-ads1115"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-adxl345"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-apds9960"
 version = "0.1.0"
 dependencies = [
  "embedded-hal 1.0.0",
@@ -150,7 +174,247 @@ dependencies = [
 ]
 
 [[package]]
+name = "spec2driver-bmi160"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-bmm150"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-bmp280"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-bmp388"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-bno055"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-bq24195"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-bq25895"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-ds3231"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-hmc5883l"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-hts221"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
 name = "spec2driver-ina219"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-ina226"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-ina260"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-lis3dh"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-lps22hb"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-lsm6ds3"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-max17048"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-max30102"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-mcp23017"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-mpu6050"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-opt3001"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-pca9685"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-pcf8523"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-pct2075"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-qmc5883l"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-tca9534"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-tca9548a"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-tmp102"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-tmp117"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-tsl2591"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-mock",
+]
+
+[[package]]
+name = "spec2driver-veml7700"
 version = "0.1.0"
 dependencies = [
  "embedded-hal 1.0.0",

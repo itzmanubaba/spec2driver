@@ -1,0 +1,213 @@
+{
+  "chip_id": "hmc5883l",
+  "part_number": "HMC5883L",
+  "vendor": "Honeywell",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x1E"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "CONFIGURATION_A",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 12,
+      "description": "Configuration register A for data output rate and measurement configuration.",
+      "fields": [
+        {
+          "name": "ma",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Select number of samples averaged per measurement output."
+        },
+        {
+          "name": "do_",
+          "msb": 4,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Data output rate bits."
+        },
+        {
+          "name": "ms",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Measurement configuration bits."
+        }
+      ]
+    },
+    {
+      "name": "CONFIGURATION_B",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x20",
+      "source_page": 13,
+      "description": "Configuration register B for device gain.",
+      "fields": [
+        {
+          "name": "gn",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Gain configuration bits common for all channels."
+        }
+      ]
+    },
+    {
+      "name": "MODE",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x01",
+      "source_page": 14,
+      "description": "Mode register for selecting operating mode.",
+      "fields": [
+        {
+          "name": "hs",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Enable high speed I2C."
+        },
+        {
+          "name": "md",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Mode select bits."
+        }
+      ]
+    },
+    {
+      "name": "DATA_OUTPUT_X_MSB",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 15,
+      "description": "Data output X MSB register.",
+      "fields": []
+    },
+    {
+      "name": "DATA_OUTPUT_X_LSB",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 15,
+      "description": "Data output X LSB register.",
+      "fields": []
+    },
+    {
+      "name": "DATA_OUTPUT_Z_MSB",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 15,
+      "description": "Data output Z MSB register.",
+      "fields": []
+    },
+    {
+      "name": "DATA_OUTPUT_Z_LSB",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 15,
+      "description": "Data output Z LSB register.",
+      "fields": []
+    },
+    {
+      "name": "DATA_OUTPUT_Y_MSB",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 15,
+      "description": "Data output Y MSB register.",
+      "fields": []
+    },
+    {
+      "name": "DATA_OUTPUT_Y_LSB",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 15,
+      "description": "Data output Y LSB register.",
+      "fields": []
+    },
+    {
+      "name": "STATUS",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Status register.",
+      "fields": []
+    },
+    {
+      "name": "IDENTIFICATION_A",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Identification register A.",
+      "fields": []
+    },
+    {
+      "name": "IDENTIFICATION_B",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Identification register B.",
+      "fields": []
+    },
+    {
+      "name": "IDENTIFICATION_C",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Identification register C.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x00",
+      "value": "0x70",
+      "source_page": 12
+    },
+    {
+      "op": "write",
+      "register_address": "0x02",
+      "value": "0x00",
+      "source_page": 14
+    },
+    {
+      "op": "write",
+      "register_address": "0x01",
+      "value": "0xA0",
+      "source_page": 18
+    }
+  ]
+}

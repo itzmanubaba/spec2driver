@@ -1,0 +1,231 @@
+{
+  "chip_id": "qmc5883l",
+  "part_number": "QMC5883L",
+  "vendor": "QST",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x0D"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "little"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "XOUT_LSB",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Data Output X LSB Register XOUT[7:0].",
+      "fields": []
+    },
+    {
+      "name": "XOUT_MSB",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Data Output X MSB Register XOUT[15:8].",
+      "fields": []
+    },
+    {
+      "name": "YOUT_LSB",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Data Output Y LSB Register YOUT[7:0].",
+      "fields": []
+    },
+    {
+      "name": "YOUT_MSB",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Data Output Y MSB Register YOUT[15:8].",
+      "fields": []
+    },
+    {
+      "name": "ZOUT_LSB",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Data Output Z LSB Register ZOUT[7:0].",
+      "fields": []
+    },
+    {
+      "name": "ZOUT_MSB",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Data Output Z MSB Register ZOUT[15:8].",
+      "fields": []
+    },
+    {
+      "name": "STATUS",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 17,
+      "description": "Status register with data ready, overflow and data skip flags.",
+      "fields": [
+        {
+          "name": "dor",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Data skip flag, set if all output data channels were skipped in reading."
+        },
+        {
+          "name": "ovl",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Overflow flag, set if any axis data is out of range."
+        },
+        {
+          "name": "drdy",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Data ready flag, set when all three axis data is ready."
+        }
+      ]
+    },
+    {
+      "name": "TOUT_LSB",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 17,
+      "description": "Temperature sensor output LSB TOUT[7:0].",
+      "fields": []
+    },
+    {
+      "name": "TOUT_MSB",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 17,
+      "description": "Temperature sensor output MSB TOUT[15:8].",
+      "fields": []
+    },
+    {
+      "name": "CONTROL_1",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Control register 1 sets mode, output data rate, field range and oversampling rate.",
+      "fields": [
+        {
+          "name": "osr",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Over sampling rate."
+        },
+        {
+          "name": "rng",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Magnetic field measurement range or sensitivity."
+        },
+        {
+          "name": "odr",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Output data update rate."
+        },
+        {
+          "name": "mode",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Operational mode, standby or continuous measurement."
+        }
+      ]
+    },
+    {
+      "name": "CONTROL_2",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Control register 2 controls soft reset, pointer roll-over and interrupt pin enable.",
+      "fields": [
+        {
+          "name": "soft_rst",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Soft reset."
+        },
+        {
+          "name": "rol_pnt",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Pointer roll-over function enable."
+        },
+        {
+          "name": "int_enb",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Interrupt pin enable."
+        }
+      ]
+    },
+    {
+      "name": "SET_RESET_PERIOD_REG",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 18,
+      "description": "SET/RESET Period Register controlling the SET/RESET period.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x0B",
+      "value": "0x01",
+      "source_page": 13
+    },
+    {
+      "op": "write",
+      "register_address": "0x09",
+      "value": "0x1D",
+      "source_page": 13
+    },
+    {
+      "op": "write",
+      "register_address": "0x09",
+      "value": "0x01",
+      "source_page": 18
+    }
+  ]
+}

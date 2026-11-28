@@ -1,0 +1,596 @@
+{
+  "chip_id": "pcf8523",
+  "part_number": "PCF8523",
+  "vendor": "NXP",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x68"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "CONTROL_1",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 9,
+      "description": "Control and status register 1 for capacitor selection, stop and interrupts.",
+      "fields": [
+        {
+          "name": "cap_sel",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Internal oscillator capacitor selection for quartz crystals."
+        },
+        {
+          "name": "stop",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "RTC time circuits running when 0 and frozen when 1."
+        },
+        {
+          "name": "sr",
+          "msb": 4,
+          "lsb": 4,
+          "access": "WO",
+          "description": "Software reset control bit, always returns 0 when read."
+        },
+        {
+          "name": "h12_24",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "24 hour mode when 0 and 12 hour mode when 1."
+        },
+        {
+          "name": "sie",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Second interrupt enable."
+        },
+        {
+          "name": "aie",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Alarm interrupt enable."
+        },
+        {
+          "name": "cie",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Correction interrupt enable."
+        }
+      ]
+    },
+    {
+      "name": "CONTROL_2",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 10,
+      "description": "Control and status register 2 for timer, second and alarm flags.",
+      "fields": [
+        {
+          "name": "wtaf",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Watchdog timer A interrupt flag, cleared by reading Control_2."
+        },
+        {
+          "name": "ctaf",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Countdown timer A interrupt flag."
+        },
+        {
+          "name": "ctbf",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Countdown timer B interrupt flag."
+        },
+        {
+          "name": "sf",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Second interrupt flag."
+        },
+        {
+          "name": "af",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Alarm interrupt flag."
+        },
+        {
+          "name": "wtaie",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Watchdog timer A interrupt enable."
+        },
+        {
+          "name": "ctaie",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Countdown timer A interrupt enable."
+        },
+        {
+          "name": "ctbie",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Countdown timer B interrupt enable."
+        }
+      ]
+    },
+    {
+      "name": "CONTROL_3",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Control and status register 3 for battery switch-over and low detection.",
+      "fields": [
+        {
+          "name": "pm",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Battery switch-over and battery low detection control."
+        },
+        {
+          "name": "bsf",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Battery switch-over flag."
+        },
+        {
+          "name": "blf",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Battery low status flag, 1 means battery status low."
+        },
+        {
+          "name": "bsie",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Battery switch-over interrupt enable."
+        },
+        {
+          "name": "blie",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Battery low interrupt enable."
+        }
+      ]
+    },
+    {
+      "name": "SECONDS",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 7,
+      "description": "Seconds counter in BCD format with oscillator status bit.",
+      "fields": [
+        {
+          "name": "os",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Oscillator status flag."
+        },
+        {
+          "name": "seconds",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Seconds counter from 0 to 59 in BCD format."
+        }
+      ]
+    },
+    {
+      "name": "MINUTES",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 7,
+      "description": "Minutes counter in BCD format.",
+      "fields": [
+        {
+          "name": "minutes",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Minutes counter from 0 to 59 in BCD format."
+        }
+      ]
+    },
+    {
+      "name": "HOURS",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 7,
+      "description": "Hours counter in BCD format with AM/PM indicator.",
+      "fields": [
+        {
+          "name": "ampm",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "AM/PM indicator in 12 hour mode."
+        },
+        {
+          "name": "hours",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Hours counter in BCD format."
+        }
+      ]
+    },
+    {
+      "name": "DAYS",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 7,
+      "description": "Days counter in BCD format.",
+      "fields": [
+        {
+          "name": "days",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Days counter from 1 to 31 in BCD format."
+        }
+      ]
+    },
+    {
+      "name": "WEEKDAYS",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 7,
+      "description": "Weekdays counter in BCD format.",
+      "fields": [
+        {
+          "name": "weekdays",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Weekdays counter from 0 to 6 in BCD format."
+        }
+      ]
+    },
+    {
+      "name": "MONTHS",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 7,
+      "description": "Months counter in BCD format.",
+      "fields": [
+        {
+          "name": "months",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Months counter from 1 to 12 in BCD format."
+        }
+      ]
+    },
+    {
+      "name": "YEARS",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 7,
+      "description": "Years counter in BCD format.",
+      "fields": [
+        {
+          "name": "years",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Years counter from 0 to 99 in BCD format."
+        }
+      ]
+    },
+    {
+      "name": "MINUTE_ALARM",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 7,
+      "description": "Minute alarm register with alarm enable bit.",
+      "fields": [
+        {
+          "name": "aen_m",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Minute alarm enable."
+        },
+        {
+          "name": "minute_alarm",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Minute alarm value from 0 to 59 in BCD format."
+        }
+      ]
+    },
+    {
+      "name": "HOUR_ALARM",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 7,
+      "description": "Hour alarm register with alarm enable and AM/PM bits.",
+      "fields": [
+        {
+          "name": "aen_h",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Hour alarm enable."
+        },
+        {
+          "name": "ampm",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "AM/PM indicator for hour alarm in 12 hour mode."
+        },
+        {
+          "name": "hour_alarm",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Hour alarm value in BCD format."
+        }
+      ]
+    },
+    {
+      "name": "DAY_ALARM",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 7,
+      "description": "Day alarm register with alarm enable bit.",
+      "fields": [
+        {
+          "name": "aen_d",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Day alarm enable."
+        },
+        {
+          "name": "day_alarm",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Day alarm value from 1 to 31 in BCD format."
+        }
+      ]
+    },
+    {
+      "name": "WEEKDAY_ALARM",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 7,
+      "description": "Weekday alarm register with alarm enable bit.",
+      "fields": [
+        {
+          "name": "aen_w",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Weekday alarm enable."
+        },
+        {
+          "name": "weekday_alarm",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Weekday alarm value from 0 to 6 in BCD format."
+        }
+      ]
+    },
+    {
+      "name": "OFFSET",
+      "address": "0x0E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 28,
+      "description": "Offset register for aging and accuracy tuning correction.",
+      "fields": [
+        {
+          "name": "mode",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Offset is made once every two hours when 0 and once every minute when 1."
+        },
+        {
+          "name": "offset",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Offset value in two's complement."
+        }
+      ]
+    },
+    {
+      "name": "TMR_CLKOUT_CTRL",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 8,
+      "description": "Timer and CLKOUT control register.",
+      "fields": [
+        {
+          "name": "tam",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Timer A mode control."
+        },
+        {
+          "name": "tbm",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Timer B mode control."
+        },
+        {
+          "name": "cof",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RW",
+          "description": "CLKOUT frequency selection."
+        },
+        {
+          "name": "tac",
+          "msb": 2,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Timer A control mode selection."
+        },
+        {
+          "name": "tbc",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Timer B control mode selection."
+        }
+      ]
+    },
+    {
+      "name": "TMR_A_FREQ_CTRL",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 8,
+      "description": "Timer A frequency control register.",
+      "fields": [
+        {
+          "name": "taq",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Timer A frequency selection."
+        }
+      ]
+    },
+    {
+      "name": "TMR_A_REG",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 8,
+      "description": "Timer A value register.",
+      "fields": [
+        {
+          "name": "t_a",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Timer A value."
+        }
+      ]
+    },
+    {
+      "name": "TMR_B_FREQ_CTRL",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x07",
+      "source_page": 34,
+      "description": "Timer B frequency control register.",
+      "fields": [
+        {
+          "name": "tbw",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Low pulse width for pulsed timer B interrupt."
+        },
+        {
+          "name": "tbq",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Source clock for timer B."
+        }
+      ]
+    },
+    {
+      "name": "TMR_B_REG",
+      "address": "0x13",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 8,
+      "description": "Timer B value register.",
+      "fields": [
+        {
+          "name": "t_b",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Timer B value."
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x00",
+      "value": "0x00",
+      "source_page": 9
+    }
+  ]
+}

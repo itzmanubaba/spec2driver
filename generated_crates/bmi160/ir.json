@@ -1,0 +1,2223 @@
+{
+  "chip_id": "bmi160",
+  "part_number": "BMI160",
+  "vendor": "Bosch Sensortec",
+  "bus": {
+    "protocol": "spi",
+    "i2c_addresses": [],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0x00",
+    "expected_value": "0xD1",
+    "source_page": 50
+  },
+  "registers": [
+    {
+      "name": "CHIPID",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0xD1",
+      "source_page": 50,
+      "description": "The register contains the chip identification code.",
+      "fields": []
+    },
+    {
+      "name": "ERR_REG",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 50,
+      "description": "Reports sensor error flags. Flags are reset when read.",
+      "fields": [
+        {
+          "name": "drop_cmd_err",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Dropped command to Register."
+        },
+        {
+          "name": "error_code",
+          "msb": 4,
+          "lsb": 1,
+          "access": "RW",
+          "description": "First reported error code."
+        },
+        {
+          "name": "fatal_err",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Chip not operable."
+        }
+      ]
+    },
+    {
+      "name": "PMU_STATUS",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 51,
+      "description": "Shows the current power mode of the sensor.",
+      "fields": [
+        {
+          "name": "acc_pmu_status",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Accelerometer power mode status."
+        },
+        {
+          "name": "gyr_pmu_status",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Gyroscope power mode status."
+        },
+        {
+          "name": "mag_pmu_status",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Magnetometer power mode status."
+        }
+      ]
+    },
+    {
+      "name": "MAG_X_LSB",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Magnetometer x-axis data LSB.",
+      "fields": []
+    },
+    {
+      "name": "MAG_X_MSB",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Magnetometer x-axis data MSB.",
+      "fields": []
+    },
+    {
+      "name": "MAG_Y_LSB",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Magnetometer y-axis data LSB.",
+      "fields": []
+    },
+    {
+      "name": "MAG_Y_MSB",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Magnetometer y-axis data MSB.",
+      "fields": []
+    },
+    {
+      "name": "MAG_Z_LSB",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Magnetometer z-axis data LSB.",
+      "fields": []
+    },
+    {
+      "name": "MAG_Z_MSB",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Magnetometer z-axis data MSB.",
+      "fields": []
+    },
+    {
+      "name": "RHALL_LSB",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Hall sensor data LSB.",
+      "fields": []
+    },
+    {
+      "name": "RHALL_MSB",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Hall sensor data MSB.",
+      "fields": []
+    },
+    {
+      "name": "GYR_X_LSB",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Gyroscope x-axis data LSB.",
+      "fields": []
+    },
+    {
+      "name": "GYR_X_MSB",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Gyroscope x-axis data MSB.",
+      "fields": []
+    },
+    {
+      "name": "GYR_Y_LSB",
+      "address": "0x0E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Gyroscope y-axis data LSB.",
+      "fields": []
+    },
+    {
+      "name": "GYR_Y_MSB",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Gyroscope y-axis data MSB.",
+      "fields": []
+    },
+    {
+      "name": "GYR_Z_LSB",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Gyroscope z-axis data LSB.",
+      "fields": []
+    },
+    {
+      "name": "GYR_Z_MSB",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Gyroscope z-axis data MSB.",
+      "fields": []
+    },
+    {
+      "name": "ACC_X_LSB",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Accelerometer x-axis data LSB.",
+      "fields": []
+    },
+    {
+      "name": "ACC_X_MSB",
+      "address": "0x13",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Accelerometer x-axis data MSB.",
+      "fields": []
+    },
+    {
+      "name": "ACC_Y_LSB",
+      "address": "0x14",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Accelerometer y-axis data LSB.",
+      "fields": []
+    },
+    {
+      "name": "ACC_Y_MSB",
+      "address": "0x15",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 53,
+      "description": "Accelerometer y-axis data MSB.",
+      "fields": []
+    },
+    {
+      "name": "ACC_Z_LSB",
+      "address": "0x16",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 53,
+      "description": "Accelerometer z-axis data LSB.",
+      "fields": []
+    },
+    {
+      "name": "ACC_Z_MSB",
+      "address": "0x17",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 53,
+      "description": "Accelerometer z-axis data MSB.",
+      "fields": []
+    },
+    {
+      "name": "SENSORTIME_0",
+      "address": "0x18",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 53,
+      "description": "Sensortime counter byte 0, bits 7:0.",
+      "fields": []
+    },
+    {
+      "name": "SENSORTIME_1",
+      "address": "0x19",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 53,
+      "description": "Sensortime counter byte 1, bits 15:8.",
+      "fields": []
+    },
+    {
+      "name": "SENSORTIME_2",
+      "address": "0x1A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 53,
+      "description": "Sensortime counter byte 2, bits 23:16.",
+      "fields": []
+    },
+    {
+      "name": "STATUS",
+      "address": "0x1B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 54,
+      "description": "Reports sensor status flags.",
+      "fields": [
+        {
+          "name": "drdy_acc",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Data ready for accelerometer in register."
+        },
+        {
+          "name": "drdy_gyr",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Data ready for gyroscope in register."
+        },
+        {
+          "name": "drdy_mag",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Data ready for magnetometer in register."
+        },
+        {
+          "name": "nvm_rdy",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "NVM controller status."
+        },
+        {
+          "name": "foc_rdy",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "FOC completed."
+        },
+        {
+          "name": "mag_man_op",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Manual magnetometer interface operation."
+        },
+        {
+          "name": "gyr_self_test_ok",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Gyroscope self-test completed successfully."
+        }
+      ]
+    },
+    {
+      "name": "INT_STATUS_0",
+      "address": "0x1C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 55,
+      "description": "Interrupt status flags byte 0.",
+      "fields": [
+        {
+          "name": "flat_int",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Flat interrupt."
+        },
+        {
+          "name": "orient_int",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Orientation interrupt."
+        },
+        {
+          "name": "s_tap_int",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Single tap interrupt."
+        },
+        {
+          "name": "d_tap_int",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Double tap interrupt."
+        },
+        {
+          "name": "pmu_trigger_int",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "PMU trigger interrupt."
+        },
+        {
+          "name": "anym_int",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Anymotion interrupt."
+        },
+        {
+          "name": "sigmot_int",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Significant motion interrupt."
+        },
+        {
+          "name": "step_int",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Step detector interrupt."
+        }
+      ]
+    },
+    {
+      "name": "INT_STATUS_1",
+      "address": "0x1D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 55,
+      "description": "Interrupt status flags byte 1.",
+      "fields": [
+        {
+          "name": "nomo_int",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Nomotion interrupt."
+        },
+        {
+          "name": "fwm_int",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Fifo watermark interrupt."
+        },
+        {
+          "name": "ffull_int",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Fifo full interrupt."
+        },
+        {
+          "name": "drdy_int",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Data ready interrupt."
+        },
+        {
+          "name": "lowg_int",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Low g interrupt."
+        },
+        {
+          "name": "highg_z_int",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "High g interrupt."
+        }
+      ]
+    },
+    {
+      "name": "INT_STATUS_2",
+      "address": "0x1E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 55,
+      "description": "Interrupt status details byte 2.",
+      "fields": [
+        {
+          "name": "tap_sign",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Sign of single or double tap triggering signal."
+        },
+        {
+          "name": "tap_first_z",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Single or double tap triggered by z-axis."
+        },
+        {
+          "name": "tap_first_y",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Single or double tap triggered by y-axis."
+        },
+        {
+          "name": "tap_first_x",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Single or double tap triggered by x-axis."
+        },
+        {
+          "name": "anym_sign",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Slope sign of slope tap triggering signal."
+        },
+        {
+          "name": "anym_first_z",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Anymotion triggered by z-axis."
+        },
+        {
+          "name": "anym_first_y",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Anymotion triggered by y-axis."
+        },
+        {
+          "name": "anym_first_x",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Anymotion triggered by x-axis."
+        }
+      ]
+    },
+    {
+      "name": "INT_STATUS_3",
+      "address": "0x1F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 56,
+      "description": "Interrupt status details byte 3.",
+      "fields": [
+        {
+          "name": "flat",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Device is in flat position."
+        },
+        {
+          "name": "orient_z",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Orientation value of z-axis, upward or downward looking."
+        },
+        {
+          "name": "orient",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Orientation value of xx-y-plane."
+        },
+        {
+          "name": "high_sign",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Sign of acceleration signal that triggered high-g interrupt."
+        },
+        {
+          "name": "high_first_z",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "High-g interrupt triggered by z-axis."
+        },
+        {
+          "name": "high_first_y",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "High-g interrupt triggered by y-axis."
+        },
+        {
+          "name": "high_first_x",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "High-g interrupt triggered by x-axis."
+        }
+      ]
+    },
+    {
+      "name": "TEMPERATURE_0",
+      "address": "0x20",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 56,
+      "description": "Temperature data byte 0.",
+      "fields": []
+    },
+    {
+      "name": "TEMPERATURE_1",
+      "address": "0x21",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 56,
+      "description": "Temperature data byte 1.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_LENGTH_0",
+      "address": "0x22",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 57,
+      "description": "FIFO length byte 0, current fill level low byte.",
+      "fields": [
+        {
+          "name": "fifo_byte_counter",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Current fill level of FIFO buffer."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_LENGTH_1",
+      "address": "0x23",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 57,
+      "description": "FIFO length byte 1, current fill level high bits.",
+      "fields": [
+        {
+          "name": "fifo_byte_counter",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Current fill level of FIFO buffer high bits."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_DATA",
+      "address": "0x24",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 23,
+      "description": "FIFO data register read by burst read, stored in frames.",
+      "fields": []
+    },
+    {
+      "name": "ACC_CONF",
+      "address": "0x40",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x28",
+      "source_page": 58,
+      "description": "Sets output data rate, bandwidth, and read mode of acceleration sensor.",
+      "fields": [
+        {
+          "name": "acc_us",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Undersampling parameter."
+        },
+        {
+          "name": "acc_bwp",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Bandwidth parameter."
+        },
+        {
+          "name": "acc_odr",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Output data rate."
+        }
+      ]
+    },
+    {
+      "name": "ACC_RANGE",
+      "address": "0x41",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x03",
+      "source_page": 59,
+      "description": "Selection of the accelerometer g-range.",
+      "fields": [
+        {
+          "name": "acc_range",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Selection of accelerometer g-range."
+        }
+      ]
+    },
+    {
+      "name": "GYR_CONF",
+      "address": "0x42",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x28",
+      "source_page": 60,
+      "description": "Sets output data rate, bandwidth, and read mode of gyroscope.",
+      "fields": [
+        {
+          "name": "gyr_bwp",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Gyroscope bandwidth parameter."
+        },
+        {
+          "name": "gyr_odr",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Output data rate of the gyro."
+        }
+      ]
+    },
+    {
+      "name": "GYR_RANGE",
+      "address": "0x43",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 61,
+      "description": "Defines the BMI160 angular rate measurement range.",
+      "fields": [
+        {
+          "name": "gyr_range",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Angular rate range and resolution."
+        }
+      ]
+    },
+    {
+      "name": "MAG_CONF",
+      "address": "0x44",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 62,
+      "description": "Sets the output data rate of the magnetometer interface.",
+      "fields": [
+        {
+          "name": "mag_odr",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Poll rate for the magnetometer interface."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_DOWNS",
+      "address": "0x45",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x88",
+      "source_page": 62,
+      "description": "Configures downsampling ratios of accel and gyro data for FIFO.",
+      "fields": [
+        {
+          "name": "acc_fifo_filt_data",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Accel FIFO filtered data selection."
+        },
+        {
+          "name": "acc_fifo_downs",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Accel FIFO downsampling ratio."
+        },
+        {
+          "name": "gyr_fifo_filt_data",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Gyro FIFO filtered data selection."
+        },
+        {
+          "name": "gyr_fifo_downs",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Gyro FIFO downsampling ratio."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CONFIG",
+      "address": "0x46",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x80",
+      "source_page": 63,
+      "description": "FIFO watermark level.",
+      "fields": [
+        {
+          "name": "fifo_water_mark",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FIFO watermark level."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CONFIG_1",
+      "address": "0x47",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 63,
+      "description": "FIFO data source, header, tag and time configuration.",
+      "fields": [
+        {
+          "name": "fifo_gyr_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Gyro data stored in FIFO."
+        },
+        {
+          "name": "fifo_acc_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Accel data stored in FIFO."
+        },
+        {
+          "name": "fifo_mag_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Magnetometer data stored in FIFO."
+        },
+        {
+          "name": "fifo_header_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "FIFO frame header enable."
+        },
+        {
+          "name": "fifo_tag_int1_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "FIFO tag on INT1 enable."
+        },
+        {
+          "name": "fifo_tag_int2_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "FIFO tag on INT2 enable."
+        },
+        {
+          "name": "fifo_time_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Sensortime frame after last valid frame enable."
+        }
+      ]
+    },
+    {
+      "name": "MAG_IF_0",
+      "address": "0x4B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x20",
+      "source_page": 64,
+      "description": "Magnetometer interface byte 0 with I2C device address for indirect addressing.",
+      "fields": [
+        {
+          "name": "i2c_device_address",
+          "msb": 7,
+          "lsb": 1,
+          "access": "RW",
+          "description": "I2C device address."
+        }
+      ]
+    },
+    {
+      "name": "MAG_IF_1",
+      "address": "0x4C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x80",
+      "source_page": 64,
+      "description": "Magnetometer interface byte 1 with manual enable, trigger offset and read burst length.",
+      "fields": [
+        {
+          "name": "mag_manual_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Enable magnetometer register access."
+        },
+        {
+          "name": "mag_offset",
+          "msb": 5,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Trigger-readout offset in units of 2.5 ms."
+        },
+        {
+          "name": "mag_rd_burst",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Data length of read burst operation."
+        }
+      ]
+    },
+    {
+      "name": "MAG_IF_2",
+      "address": "0x4D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x42",
+      "source_page": 64,
+      "description": "Magnetometer interface byte 2, address to read.",
+      "fields": []
+    },
+    {
+      "name": "MAG_IF_3",
+      "address": "0x4E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x4C",
+      "source_page": 64,
+      "description": "Magnetometer interface byte 3, address to write.",
+      "fields": []
+    },
+    {
+      "name": "MAG_IF_4",
+      "address": "0x4F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 64,
+      "description": "Magnetometer interface byte 4, data to write.",
+      "fields": []
+    },
+    {
+      "name": "INT_EN",
+      "address": "0x50",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 65,
+      "description": "Controls which interrupt engines are enabled.",
+      "fields": [
+        {
+          "name": "int_flat_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Flat interrupt enable."
+        },
+        {
+          "name": "int_orient_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Orientation interrupt enable."
+        },
+        {
+          "name": "int_s_tap_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Single tap interrupt enable."
+        },
+        {
+          "name": "int_d_tap_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Double tap interrupt enable."
+        },
+        {
+          "name": "int_anymo_z_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Anymotion z interrupt enable."
+        },
+        {
+          "name": "int_anymo_y_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Anymotion y interrupt enable."
+        },
+        {
+          "name": "int_anymo_x_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Anymotion x interrupt enable."
+        }
+      ]
+    },
+    {
+      "name": "INT_EN_1",
+      "address": "0x51",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 65,
+      "description": "Controls which interrupt engines are enabled.",
+      "fields": [
+        {
+          "name": "int_fwm_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "FIFO watermark interrupt enable."
+        },
+        {
+          "name": "int_ffull_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "FIFO full interrupt enable."
+        },
+        {
+          "name": "int_drdy_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Data ready interrupt enable."
+        },
+        {
+          "name": "int_low_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Low g interrupt enable."
+        },
+        {
+          "name": "int_highz_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "High g z interrupt enable."
+        },
+        {
+          "name": "int_highy_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "High g y interrupt enable."
+        },
+        {
+          "name": "int_highx_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "High g x interrupt enable."
+        }
+      ]
+    },
+    {
+      "name": "INT_EN_2",
+      "address": "0x52",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 65,
+      "description": "Controls which interrupt engines are enabled.",
+      "fields": [
+        {
+          "name": "int_step_det_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Step detector interrupt enable."
+        },
+        {
+          "name": "int_nomoz_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "No/slow motion z interrupt enable."
+        },
+        {
+          "name": "int_nomoy_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "No/slow motion y interrupt enable."
+        },
+        {
+          "name": "int_nomox_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "No/slow motion x interrupt enable."
+        }
+      ]
+    },
+    {
+      "name": "INT_OUT_CTRL",
+      "address": "0x53",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 66,
+      "description": "Behavioral configuration of the interrupt pins.",
+      "fields": [
+        {
+          "name": "int2_output_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Output enable for INT2 pin."
+        },
+        {
+          "name": "int2_od",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Open drain behavior for INT2 pin."
+        },
+        {
+          "name": "int2_lvl",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Active level for INT2 pin."
+        },
+        {
+          "name": "int2_edge_crtl",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Edge triggered configuration for INT2 pin."
+        },
+        {
+          "name": "int1_output_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Output enable for INT1 pin."
+        },
+        {
+          "name": "int1_od",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Open drain behavior for INT1 pin."
+        },
+        {
+          "name": "int1_lvl",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Active level for INT1 pin."
+        },
+        {
+          "name": "int1_edge_crtl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Edge triggered configuration for INT1 pin."
+        }
+      ]
+    },
+    {
+      "name": "INT_LATCH",
+      "address": "0x54",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 67,
+      "description": "Contains the interrupt reset bit and the interrupt mode selection.",
+      "fields": [
+        {
+          "name": "int2_input_enable",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Input enable for INT2 pin."
+        },
+        {
+          "name": "int1_input_enable",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Input enable for INT1 pin."
+        },
+        {
+          "name": "interrupt_mode",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Latched/non-latched/temporary interrupt modes."
+        }
+      ]
+    },
+    {
+      "name": "INT_MAP_0",
+      "address": "0x55",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 68,
+      "description": "Controls which interrupt signals are mapped to the INT1 pin.",
+      "fields": [
+        {
+          "name": "flat",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Flat interrupt mapped to INT1."
+        },
+        {
+          "name": "orientation",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Orientation interrupt mapped to INT1."
+        },
+        {
+          "name": "single_tap",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Single tap interrupt mapped to INT1."
+        },
+        {
+          "name": "double_tap",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Double tap interrupt mapped to INT1."
+        },
+        {
+          "name": "no_motion",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "No motion interrupt mapped to INT1."
+        },
+        {
+          "name": "anymotion",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Anymotion/significant motion interrupt mapped to INT1."
+        },
+        {
+          "name": "high_g",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "High-g interrupt mapped to INT1."
+        },
+        {
+          "name": "low_g",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Low-g/step detection interrupt mapped to INT1."
+        }
+      ]
+    },
+    {
+      "name": "INT_MAP_1",
+      "address": "0x56",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 68,
+      "description": "Controls which data interrupt signals are mapped to INT1 and INT2.",
+      "fields": [
+        {
+          "name": "data_ready_int1",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Data ready interrupt mapped to INT1."
+        },
+        {
+          "name": "fifo_watermark_int1",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "FIFO watermark interrupt mapped to INT1."
+        },
+        {
+          "name": "fifo_full_int1",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "FIFO full interrupt mapped to INT1."
+        },
+        {
+          "name": "pmu_trigger_int1",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "PMU trigger interrupt mapped to INT1."
+        },
+        {
+          "name": "data_ready_int2",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Data ready interrupt mapped to INT2."
+        },
+        {
+          "name": "fifo_watermark_int2",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "FIFO watermark interrupt mapped to INT2."
+        },
+        {
+          "name": "fifo_full_int2",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "FIFO full interrupt mapped to INT2."
+        },
+        {
+          "name": "pmu_trigger_int2",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "PMU trigger interrupt mapped to INT2."
+        }
+      ]
+    },
+    {
+      "name": "INT_MAP_2",
+      "address": "0x57",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 68,
+      "description": "Controls which interrupt signals are mapped to the INT2 pin.",
+      "fields": [
+        {
+          "name": "flat",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Flat interrupt mapped to INT2."
+        },
+        {
+          "name": "orientation",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Orientation interrupt mapped to INT2."
+        },
+        {
+          "name": "single_tap",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Single tap interrupt mapped to INT2."
+        },
+        {
+          "name": "double_tap",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Double tap interrupt mapped to INT2."
+        },
+        {
+          "name": "no_motion",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "No motion interrupt mapped to INT2."
+        },
+        {
+          "name": "anymotion",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Anymotion/significant motion interrupt mapped to INT2."
+        },
+        {
+          "name": "high_g",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "High-g interrupt mapped to INT2."
+        },
+        {
+          "name": "low_g",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Low-g/step detection interrupt mapped to INT2."
+        }
+      ]
+    },
+    {
+      "name": "INT_DATA_0",
+      "address": "0x58",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 69,
+      "description": "Contains the data source definition for the first interrupt group.",
+      "fields": [
+        {
+          "name": "int_lowhigh_src",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Selects filtered data for low and high g interrupts."
+        },
+        {
+          "name": "int_tap_src",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Selects filtered data for single and double tap interrupts."
+        }
+      ]
+    },
+    {
+      "name": "INT_DATA_1",
+      "address": "0x59",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 69,
+      "description": "Contains the data source definition for the second interrupt group.",
+      "fields": [
+        {
+          "name": "int_motion_src",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Selects filtered data for nomotion and anymotion interrupts."
+        }
+      ]
+    },
+    {
+      "name": "INT_LOWIGH_0",
+      "address": "0x5A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x07",
+      "source_page": 70,
+      "description": "Contains the delay time definition for the low-g interrupt.",
+      "fields": [
+        {
+          "name": "int_low_dur",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Low-g interrupt trigger delay."
+        }
+      ]
+    },
+    {
+      "name": "INT_LOWIGH_1",
+      "address": "0x5B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x30",
+      "source_page": 70,
+      "description": "Contains the threshold definition for the low-g interrupt.",
+      "fields": [
+        {
+          "name": "int_low_th",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Low-g interrupt trigger threshold."
+        }
+      ]
+    },
+    {
+      "name": "INT_LOWIGH_2",
+      "address": "0x5C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x81",
+      "source_page": 71,
+      "description": "Contains low-g mode and low-g/high-g hysteresis settings.",
+      "fields": [
+        {
+          "name": "int_high_hy",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Hysteresis of high-g interrupt."
+        },
+        {
+          "name": "int_low_hy",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Hysteresis of low-g interrupt."
+        }
+      ]
+    },
+    {
+      "name": "INT_LOWIGH_3",
+      "address": "0x5D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x0B",
+      "source_page": 71,
+      "description": "Contains the delay time definition for the high-g interrupt.",
+      "fields": [
+        {
+          "name": "int_high_dur",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "High-g interrupt trigger delay."
+        }
+      ]
+    },
+    {
+      "name": "INT_LOWIGH_4",
+      "address": "0x5E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0xC0",
+      "source_page": 71,
+      "description": "Contains the threshold definition for the high-g interrupt.",
+      "fields": [
+        {
+          "name": "high_th",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Threshold of high-g interrupt."
+        }
+      ]
+    },
+    {
+      "name": "INT_MOTION_0",
+      "address": "0x5F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 72,
+      "description": "Contains anymotion sample count and slow/no-motion trigger delay.",
+      "fields": [
+        {
+          "name": "int_slo_no_mot_dur",
+          "msb": 5,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Slow/no-motion interrupt trigger delay."
+        },
+        {
+          "name": "int_anym_dur",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Anymotion interrupt duration in samples."
+        }
+      ]
+    },
+    {
+      "name": "INT_MOTION_1",
+      "address": "0x60",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x14",
+      "source_page": 73,
+      "description": "Contains the threshold definition for the any-motion interrupt.",
+      "fields": [
+        {
+          "name": "int_anym_th",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Threshold of any-motion interrupt."
+        }
+      ]
+    },
+    {
+      "name": "INT_MOTION_2",
+      "address": "0x61",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x14",
+      "source_page": 73,
+      "description": "Contains the threshold definition for the slow/no-motion interrupt.",
+      "fields": [
+        {
+          "name": "int_slo_no_mot_th",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Threshold of slow/no-motion interrupt."
+        }
+      ]
+    },
+    {
+      "name": "INT_MOTION_3",
+      "address": "0x62",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x14",
+      "source_page": 74,
+      "description": "Contains slow/no-motion configuration.",
+      "fields": [
+        {
+          "name": "int_sig_mot_proof",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Proof time of significant motion interrupt."
+        },
+        {
+          "name": "int_sig_mot_skip",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Skip time of significant motion interrupt."
+        },
+        {
+          "name": "int_sig_mot_sel",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Selects significant anymotion interrupt function."
+        },
+        {
+          "name": "int_no_mot_sel",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Selects no-motion slow-motion interrupt function."
+        }
+      ]
+    },
+    {
+      "name": "INT_TAP_0",
+      "address": "0x63",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 74,
+      "description": "Contains timing definitions for single tap and double tap interrupts.",
+      "fields": [
+        {
+          "name": "int_tap_quiet",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Tap quiet timing."
+        },
+        {
+          "name": "int_tap_shock",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Tap shock timing."
+        }
+      ]
+    },
+    {
+      "name": "INT_TAP_1",
+      "address": "0x64",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x0A",
+      "source_page": 75,
+      "description": "Threshold definition for single and double tap interrupts.",
+      "fields": [
+        {
+          "name": "int_tap_th",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Threshold of the single/double-tap interrupt."
+        }
+      ]
+    },
+    {
+      "name": "INT_ORIENT_0",
+      "address": "0x65",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x18",
+      "source_page": 76,
+      "description": "Hysteresis, blocking and mode for orientation interrupt.",
+      "fields": [
+        {
+          "name": "int_orient_hyst",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Hysteresis of the orientation interrupt."
+        },
+        {
+          "name": "int_orient_blocking",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Blocking mode for the orientation interrupt."
+        },
+        {
+          "name": "int_orient_mode",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Thresholds for switching between orientations."
+        }
+      ]
+    },
+    {
+      "name": "INT_ORIENT_1",
+      "address": "0x66",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 76,
+      "description": "Axis orientation, up/down masking and theta blocking angle.",
+      "fields": [
+        {
+          "name": "int_axes_ex",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Axes remapping of x, y and z axis."
+        },
+        {
+          "name": "int_orient_ud_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Up/down change generates an orientation interrupt."
+        },
+        {
+          "name": "int_orient_theta",
+          "msb": 5,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Blocking angle for the orientation interrupt."
+        }
+      ]
+    },
+    {
+      "name": "INT_FLAT_0",
+      "address": "0x67",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 77,
+      "description": "Flat threshold angle for the flat interrupt.",
+      "fields": [
+        {
+          "name": "int_flat_theta",
+          "msb": 5,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Threshold for detection of flat position."
+        }
+      ]
+    },
+    {
+      "name": "INT_FLAT_1",
+      "address": "0x68",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x11",
+      "source_page": 77,
+      "description": "Flat interrupt hold time and hysteresis.",
+      "fields": [
+        {
+          "name": "int_flat_hold_time",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Delay for which flat value must remain stable."
+        },
+        {
+          "name": "int_flat_hy",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Flat interrupt hysteresis."
+        }
+      ]
+    },
+    {
+      "name": "FOC_CONF",
+      "address": "0x69",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 78,
+      "description": "Fast offset compensation settings for accelerometer and gyroscope.",
+      "fields": [
+        {
+          "name": "foc_gyr_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Enables fast offset compensation for all gyro axes."
+        },
+        {
+          "name": "foc_acc_x",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Offset compensation target value for x-axis."
+        },
+        {
+          "name": "foc_acc_y",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Offset compensation target value for y-axis."
+        },
+        {
+          "name": "foc_acc_z",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Offset compensation target value for z-axis."
+        }
+      ]
+    },
+    {
+      "name": "CONF",
+      "address": "0x6A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 78,
+      "description": "Configuration of the sensor.",
+      "fields": [
+        {
+          "name": "nvm_prog_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Enable NVM programming."
+        }
+      ]
+    },
+    {
+      "name": "IF_CONF",
+      "address": "0x6B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 79,
+      "description": "Settings for the digital interface.",
+      "fields": [
+        {
+          "name": "if_mode",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Primary and secondary interface mode selection."
+        },
+        {
+          "name": "spi3",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Select 3-wire SPI mode for primary interface."
+        }
+      ]
+    },
+    {
+      "name": "PMU_TRIGGER",
+      "address": "0x6C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 79,
+      "description": "Trigger conditions to change gyro power modes.",
+      "fields": [
+        {
+          "name": "wakeup_int",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Triggers an interrupt when gyro wakeup is triggered."
+        },
+        {
+          "name": "gyr_sleep_state",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Transitions to suspend fast start-up state."
+        },
+        {
+          "name": "gyr_wakeup_trigger",
+          "msb": 4,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Gyro wakeup trigger conditions."
+        },
+        {
+          "name": "gyr_sleep_trigger",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Gyro sleep trigger conditions."
+        }
+      ]
+    },
+    {
+      "name": "SELF_TEST",
+      "address": "0x6D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 80,
+      "description": "Settings for sensor self-test configuration and trigger.",
+      "fields": [
+        {
+          "name": "gyr_self_test_enable",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Starts self-test of the gyroscope."
+        },
+        {
+          "name": "acc_self_test_amp",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Select amplitude of accelerometer self-test deflection."
+        },
+        {
+          "name": "acc_self_test_sign",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Select sign of accelerometer self-test excitation."
+        },
+        {
+          "name": "acc_self_test_enable",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Starts self-test of the accelerometer."
+        }
+      ]
+    },
+    {
+      "name": "NV_CONF",
+      "address": "0x70",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 81,
+      "description": "Settings for the digital interface backed by NVM.",
+      "fields": [
+        {
+          "name": "i2c_wdt_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Enable I2C watchdog when I2C interface mode is selected."
+        },
+        {
+          "name": "i2c_wdt_sel",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Select I2C watchdog timer period."
+        },
+        {
+          "name": "spi_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Disable I2C and only enable SPI for primary interface."
+        }
+      ]
+    },
+    {
+      "name": "OFFSET_0",
+      "address": "0x71",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 82,
+      "description": "Accelerometer x-axis offset compensation value.",
+      "fields": []
+    },
+    {
+      "name": "OFFSET_1",
+      "address": "0x72",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 82,
+      "description": "Accelerometer y-axis offset compensation value.",
+      "fields": []
+    },
+    {
+      "name": "OFFSET_2",
+      "address": "0x73",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 82,
+      "description": "Accelerometer z-axis offset compensation value.",
+      "fields": []
+    },
+    {
+      "name": "OFFSET_3",
+      "address": "0x74",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 82,
+      "description": "Gyroscope x-axis offset compensation value low byte.",
+      "fields": []
+    },
+    {
+      "name": "OFFSET_4",
+      "address": "0x75",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 82,
+      "description": "Gyroscope y-axis offset compensation value low byte.",
+      "fields": []
+    },
+    {
+      "name": "OFFSET_5",
+      "address": "0x76",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 82,
+      "description": "Gyroscope z-axis offset compensation value low byte.",
+      "fields": []
+    },
+    {
+      "name": "OFFSET_6",
+      "address": "0x77",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 82,
+      "description": "Offset enable bits and gyroscope offset MSBs.",
+      "fields": [
+        {
+          "name": "gyr_off_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Enable gyro offset compensation."
+        },
+        {
+          "name": "acc_off_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Enable accelerometer offset compensation."
+        },
+        {
+          "name": "off_gyr_z",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Gyroscope z-axis offset MSBs."
+        },
+        {
+          "name": "off_gyr_y",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Gyroscope y-axis offset MSBs."
+        },
+        {
+          "name": "off_gyr_x",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Gyroscope x-axis offset MSBs."
+        }
+      ]
+    },
+    {
+      "name": "STEP_CNT",
+      "address": "0x78",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 83,
+      "description": "Number of steps counted since last POR or step counter reset.",
+      "fields": []
+    },
+    {
+      "name": "STEP_CNT_1",
+      "address": "0x79",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 82,
+      "description": "Number of steps high byte.",
+      "fields": []
+    },
+    {
+      "name": "STEP_CONF",
+      "address": "0x7A",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 83,
+      "description": "Contains configuration of the step detector.",
+      "fields": [
+        {
+          "name": "step_conf",
+          "msb": 10,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Step detector configuration."
+        },
+        {
+          "name": "step_cnt_en",
+          "msb": 11,
+          "lsb": 11,
+          "access": "RW",
+          "description": "Step counter enable."
+        }
+      ]
+    },
+    {
+      "name": "CMD",
+      "address": "0x7E",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": null,
+      "source_page": 85,
+      "description": "Command register triggers operations like soft reset and NVM programming.",
+      "fields": [
+        {
+          "name": "cmd",
+          "msb": 7,
+          "lsb": 0,
+          "access": "WO",
+          "description": "Command code."
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x00",
+      "value": "0xD1",
+      "source_page": 50
+    }
+  ]
+}

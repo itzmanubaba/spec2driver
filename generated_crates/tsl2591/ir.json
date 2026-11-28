@@ -1,0 +1,312 @@
+{
+  "chip_id": "tsl2591",
+  "part_number": "TSL2591",
+  "vendor": "ams OSRAM",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x29"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "little"
+  },
+  "chip_id_check": {
+    "register_address": "0x12",
+    "expected_value": "0x50",
+    "source_page": 16
+  },
+  "registers": [
+    {
+      "name": "ENABLE",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 12,
+      "description": "Enables states and interrupts.",
+      "fields": [
+        {
+          "name": "npien",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "No Persist Interrupt Enable."
+        },
+        {
+          "name": "sai",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Sleep after interrupt."
+        },
+        {
+          "name": "aien",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ALS Interrupt Enable."
+        },
+        {
+          "name": "aen",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "ALS Enable."
+        },
+        {
+          "name": "pon",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Power ON."
+        }
+      ]
+    },
+    {
+      "name": "CONFIG",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 13,
+      "description": "ALS gain and integration time configuration.",
+      "fields": [
+        {
+          "name": "sreset",
+          "msb": 7,
+          "lsb": 7,
+          "access": "WO",
+          "description": "System reset, self-clearing."
+        },
+        {
+          "name": "again",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ALS gain selection."
+        },
+        {
+          "name": "atime",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "ALS integration time selection."
+        }
+      ]
+    },
+    {
+      "name": "AILTL",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "ALS interrupt low threshold low byte.",
+      "fields": []
+    },
+    {
+      "name": "AILTH",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "ALS interrupt low threshold high byte.",
+      "fields": []
+    },
+    {
+      "name": "AIHTL",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "ALS interrupt high threshold low byte.",
+      "fields": []
+    },
+    {
+      "name": "AIHTH",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "ALS interrupt high threshold high byte.",
+      "fields": []
+    },
+    {
+      "name": "NPAILTL",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "No Persist ALS interrupt low threshold low byte.",
+      "fields": []
+    },
+    {
+      "name": "NPAILTH",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "No Persist ALS interrupt low threshold high byte.",
+      "fields": []
+    },
+    {
+      "name": "NPAIHTL",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "No Persist ALS interrupt high threshold low byte.",
+      "fields": []
+    },
+    {
+      "name": "NPAIHTH",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "No Persist ALS interrupt high threshold high byte.",
+      "fields": []
+    },
+    {
+      "name": "PERSIST",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 15,
+      "description": "Interrupt persistence filter.",
+      "fields": [
+        {
+          "name": "apers",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "ALS interrupt persistence filter."
+        }
+      ]
+    },
+    {
+      "name": "PID",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Package identification register.",
+      "fields": [
+        {
+          "name": "pid",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Package identification."
+        }
+      ]
+    },
+    {
+      "name": "ID",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Device identification register.",
+      "fields": []
+    },
+    {
+      "name": "STATUS",
+      "address": "0x13",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 16,
+      "description": "Internal status register.",
+      "fields": [
+        {
+          "name": "npintr",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "No-persist interrupt condition."
+        },
+        {
+          "name": "aint",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "ALS interrupt asserted."
+        },
+        {
+          "name": "avalid",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "ALS valid, ADC integration cycle completed."
+        }
+      ]
+    },
+    {
+      "name": "C0DATAL",
+      "address": "0x14",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 17,
+      "description": "CH0 ADC low data byte.",
+      "fields": []
+    },
+    {
+      "name": "C0DATAH",
+      "address": "0x15",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 17,
+      "description": "CH0 ADC high data byte.",
+      "fields": []
+    },
+    {
+      "name": "C1DATAL",
+      "address": "0x16",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 17,
+      "description": "CH1 ADC low data byte.",
+      "fields": []
+    },
+    {
+      "name": "C1DATAH",
+      "address": "0x17",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 17,
+      "description": "CH1 ADC high data byte.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x00",
+      "value": "0x03",
+      "source_page": 12
+    },
+    {
+      "op": "read_expect",
+      "register_address": "0x12",
+      "value": "0x50",
+      "source_page": 16
+    }
+  ]
+}

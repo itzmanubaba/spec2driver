@@ -1,0 +1,1934 @@
+{
+  "chip_id": "bno055",
+  "part_number": "BNO055",
+  "vendor": "Bosch Sensortec",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x28",
+      "0x29",
+      "0x40"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0x00",
+    "expected_value": "0xA0",
+    "source_page": 60
+  },
+  "registers": [
+    {
+      "name": "CHIP_ID",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0xA0",
+      "source_page": 60,
+      "description": "BNO055 chip identification code.",
+      "fields": []
+    },
+    {
+      "name": "ACC_ID",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0xFB",
+      "source_page": 60,
+      "description": "Accelerometer chip identification code.",
+      "fields": []
+    },
+    {
+      "name": "MAG_ID",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x32",
+      "source_page": 60,
+      "description": "Magnetometer chip identification code.",
+      "fields": []
+    },
+    {
+      "name": "GYR_ID",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x0F",
+      "source_page": 60,
+      "description": "Gyroscope chip identification code.",
+      "fields": []
+    },
+    {
+      "name": "SW_REV_ID_LSB",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x11",
+      "source_page": 61,
+      "description": "Lower byte of software revision identification.",
+      "fields": []
+    },
+    {
+      "name": "SW_REV_ID_MSB",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x03",
+      "source_page": 61,
+      "description": "Upper byte of software revision identification.",
+      "fields": []
+    },
+    {
+      "name": "BL_REV_ID",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x15",
+      "source_page": 61,
+      "description": "Bootloader version identification.",
+      "fields": []
+    },
+    {
+      "name": "PAGE_ID",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 87,
+      "description": "Selected register page identifier.",
+      "fields": []
+    },
+    {
+      "name": "ACC_CONFIG",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x0D",
+      "source_page": 87,
+      "description": "Accelerometer power mode, bandwidth and range configuration.",
+      "fields": [
+        {
+          "name": "acc_pwr_mode",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Read current selected power mode."
+        },
+        {
+          "name": "acc_bw",
+          "msb": 4,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Read current selected bandwidth."
+        },
+        {
+          "name": "acc_range",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Read current selected range."
+        }
+      ]
+    },
+    {
+      "name": "MAG_CONFIG",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x0B",
+      "source_page": 87,
+      "description": "Magnetometer power mode, operation mode and output rate configuration.",
+      "fields": [
+        {
+          "name": "mag_power_mode",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Read current selected power mode."
+        },
+        {
+          "name": "mag_opr_mode",
+          "msb": 4,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Read current selected operation mode."
+        },
+        {
+          "name": "mag_data_output_rate",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Read current selected data output rate."
+        }
+      ]
+    },
+    {
+      "name": "GYR_CONFIG_0",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x38",
+      "source_page": 88,
+      "description": "Gyroscope bandwidth and range configuration.",
+      "fields": [
+        {
+          "name": "gyr_bandwidth",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Current selected bandwidth."
+        },
+        {
+          "name": "gyr_range",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Current selected range."
+        }
+      ]
+    },
+    {
+      "name": "GYR_CONFIG_1",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 88,
+      "description": "Gyroscope power mode configuration.",
+      "fields": [
+        {
+          "name": "gyr_power_mode",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Current selected power mode."
+        }
+      ]
+    },
+    {
+      "name": "ACC_SLEEP_CONFIG",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 89,
+      "description": "Accelerometer sleep duration and sleep timer mode.",
+      "fields": [
+        {
+          "name": "slp_duration",
+          "msb": 4,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Sleep duration for accelerometer low power mode."
+        },
+        {
+          "name": "slp_mode",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Sleep timer mode for accelerometer low power mode."
+        }
+      ]
+    },
+    {
+      "name": "GYR_SLEEP_CONFIG",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 90,
+      "description": "Gyroscope auto sleep and sleep duration configuration.",
+      "fields": [
+        {
+          "name": "auto_slp_duration",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Auto sleep wake-up duration during duty cycling."
+        },
+        {
+          "name": "slp_duration",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Sleep duration during duty cycling between normal and fast power up."
+        }
+      ]
+    },
+    {
+      "name": "MAG_DATA_X_LSB",
+      "address": "0x0E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 63,
+      "description": "Lower byte of X axis magnetometer data.",
+      "fields": []
+    },
+    {
+      "name": "INT_MSK",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 91,
+      "description": "Interrupt masking for accelerometer, gyroscope and magnetometer interrupts.",
+      "fields": [
+        {
+          "name": "acc_nm",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Masking of accelerometer no motion or slow motion interrupt."
+        },
+        {
+          "name": "acc_am",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Masking of accelerometer any motion interrupt."
+        },
+        {
+          "name": "acc_high_g",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Masking of accelerometer high-g interrupt."
+        },
+        {
+          "name": "gyr_drdy",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Masking of gyroscope data ready interrupt."
+        },
+        {
+          "name": "gyr_high_rate",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Masking of gyroscope high rate interrupt."
+        },
+        {
+          "name": "gyro_am",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Masking of gyroscope any motion interrupt."
+        },
+        {
+          "name": "mag_drdy",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Masking of magnetometer data ready interrupt."
+        },
+        {
+          "name": "acc_bsx_drdy",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Masking of accelerometer or BSX data ready interrupt."
+        }
+      ]
+    },
+    {
+      "name": "INT_EN",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 92,
+      "description": "Interrupt enable for accelerometer, gyroscope and magnetometer interrupts.",
+      "fields": [
+        {
+          "name": "acc_nm",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Enable accelerometer no motion or slow motion interrupt."
+        },
+        {
+          "name": "acc_am",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Enable accelerometer any motion interrupt."
+        },
+        {
+          "name": "acc_high_g",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Enable accelerometer high-g interrupt."
+        },
+        {
+          "name": "gyr_drdy",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Enable gyroscope data ready interrupt."
+        },
+        {
+          "name": "gyr_high_rate",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Enable gyroscope high rate interrupt."
+        },
+        {
+          "name": "gyro_am",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Enable gyroscope any motion interrupt."
+        },
+        {
+          "name": "mag_drdy",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Enable magnetometer data ready interrupt."
+        },
+        {
+          "name": "acc_bsx_drdy",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Enable accelerometer or BSX data ready interrupt."
+        }
+      ]
+    },
+    {
+      "name": "MAG_DATA_Y_MSB",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 64,
+      "description": "Upper byte of Y axis magnetometer data, read only.",
+      "fields": []
+    },
+    {
+      "name": "ACC_INT_SETTINGS",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x03",
+      "source_page": 93,
+      "description": "Accelerometer interrupt axis selection and any motion duration.",
+      "fields": [
+        {
+          "name": "hg_z_axis",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Select Z axis to trigger high-G interrupt."
+        },
+        {
+          "name": "hg_y_axis",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Select Y axis to trigger high-G interrupt."
+        },
+        {
+          "name": "hg_x_axis",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Select X axis to trigger high-G interrupt."
+        },
+        {
+          "name": "am_nm_z_axis",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Select Z axis to trigger any motion or no motion interrupt."
+        },
+        {
+          "name": "am_nm_y_axis",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Select Y axis to trigger any motion or no motion interrupt."
+        },
+        {
+          "name": "am_nm_x_axis",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Select X axis to trigger any motion or no motion interrupt."
+        },
+        {
+          "name": "am_dur",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Any motion interrupt duration count."
+        }
+      ]
+    },
+    {
+      "name": "ACC_HG_DURATION",
+      "address": "0x13",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x0F",
+      "source_page": 93,
+      "description": "Accelerometer high G interrupt trigger delay duration.",
+      "fields": []
+    },
+    {
+      "name": "GYR_DATA_X_LSB",
+      "address": "0x14",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 65,
+      "description": "Lower byte of X axis gyroscope data, read only.",
+      "fields": []
+    },
+    {
+      "name": "ACC_NM_THRES",
+      "address": "0x15",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x14",
+      "source_page": 94,
+      "description": "Accelerometer no/slow motion interrupt threshold.",
+      "fields": []
+    },
+    {
+      "name": "ACC_NM_SET",
+      "address": "0x16",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x13",
+      "source_page": 94,
+      "description": "Accelerometer slow/no motion duration and mode selection.",
+      "fields": [
+        {
+          "name": "slo_no_mot_dur",
+          "msb": 5,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Slow/no motion duration setting."
+        },
+        {
+          "name": "smnm",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Select slow motion or no motion interrupt."
+        }
+      ]
+    },
+    {
+      "name": "GYR_INT_SETTING",
+      "address": "0x17",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 95,
+      "description": "Gyroscope interrupt filtering and axis selection.",
+      "fields": [
+        {
+          "name": "hr_filt",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Select unfiltered data for high rate interrupt."
+        },
+        {
+          "name": "am_filt",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Select unfiltered data for any motion interrupt."
+        },
+        {
+          "name": "hr_z_axis",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Enable high rate interrupt for Z axis."
+        },
+        {
+          "name": "hr_y_axis",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Enable high rate interrupt for Y axis."
+        },
+        {
+          "name": "hr_x_axis",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Enable high rate interrupt for X axis."
+        },
+        {
+          "name": "am_z_axis",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Enable any motion interrupt for Z axis."
+        },
+        {
+          "name": "am_y_axis",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Enable any motion interrupt for Y axis."
+        },
+        {
+          "name": "am_x_axis",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Enable any motion interrupt for X axis."
+        }
+      ]
+    },
+    {
+      "name": "GYR_HR_X_SET",
+      "address": "0x18",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x01",
+      "source_page": 95,
+      "description": "Gyroscope X axis high rate threshold and hysteresis.",
+      "fields": [
+        {
+          "name": "hr_x_thres_hyst",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "High rate hysteresis for X axis."
+        },
+        {
+          "name": "hr_x_threshold",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "High rate threshold for gyroscope X axis."
+        }
+      ]
+    },
+    {
+      "name": "GYR_DUR_X",
+      "address": "0x19",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x19",
+      "source_page": 96,
+      "description": "Gyroscope X high-rate duration setting.",
+      "fields": [
+        {
+          "name": "hr_x_duration",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "High rate duration = (1 + HR_X_Duration)*2.5ms"
+        }
+      ]
+    },
+    {
+      "name": "GYR_HR_Y_SET",
+      "address": "0x1A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x01",
+      "source_page": 96,
+      "description": "Gyroscope Y high-rate hysteresis and threshold.",
+      "fields": [
+        {
+          "name": "hr_y_thres_hyst",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RO",
+          "description": "High rate hysteresis for Y axis."
+        },
+        {
+          "name": "hr_y_threshold",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RO",
+          "description": "High rate threshold for gyroscope Y axis."
+        }
+      ]
+    },
+    {
+      "name": "GYR_DUR_Y",
+      "address": "0x1B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x19",
+      "source_page": 96,
+      "description": "Gyroscope Y high-rate duration setting.",
+      "fields": [
+        {
+          "name": "hr_y_duration",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "High rate duration = (1 + HR_Y_Duration)*2.5ms"
+        }
+      ]
+    },
+    {
+      "name": "GYR_HR_Z_SET",
+      "address": "0x1C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x01",
+      "source_page": 97,
+      "description": "Gyroscope Z high-rate hysteresis and threshold.",
+      "fields": [
+        {
+          "name": "hr_z_thres_hyst",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RO",
+          "description": "High rate hysteresis for Z axis."
+        },
+        {
+          "name": "hr_z_threshold",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RO",
+          "description": "High rate threshold for gyroscope Z axis."
+        }
+      ]
+    },
+    {
+      "name": "GYR_DUR_Z",
+      "address": "0x1D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x19",
+      "source_page": 97,
+      "description": "Gyroscope Z high-rate duration setting.",
+      "fields": [
+        {
+          "name": "hr_z_duration",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "High rate duration = (1 + HR_Z_Duration)*2.5ms"
+        }
+      ]
+    },
+    {
+      "name": "GYR_AM_THRES",
+      "address": "0x1E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x04",
+      "source_page": 97,
+      "description": "Gyroscope any-motion interrupt threshold.",
+      "fields": [
+        {
+          "name": "gyro_any_motion_threshold",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Any motion threshold for gyroscope any motion interrupt."
+        }
+      ]
+    },
+    {
+      "name": "GYR_AM_SET",
+      "address": "0x1F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x14",
+      "source_page": 98,
+      "description": "Gyroscope any-motion awake duration and slope samples.",
+      "fields": [
+        {
+          "name": "awake_duration",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Awake duration in samples."
+        },
+        {
+          "name": "slope_samples",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Any motion interrupt slope samples count."
+        }
+      ]
+    },
+    {
+      "name": "QUA_DATA_W_LSB",
+      "address": "0x20",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 68,
+      "description": "Lower byte of W axis quaternion data, read only.",
+      "fields": []
+    },
+    {
+      "name": "QUA_DATA_W_MSB",
+      "address": "0x21",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 68,
+      "description": "Upper byte of W axis quaternion data, read only.",
+      "fields": []
+    },
+    {
+      "name": "QUA_DATA_X_LSB",
+      "address": "0x22",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 68,
+      "description": "Lower byte of X axis quaternion data, read only.",
+      "fields": []
+    },
+    {
+      "name": "QUA_DATA_X_MSB",
+      "address": "0x23",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 68,
+      "description": "Upper byte of X axis quaternion data, read only.",
+      "fields": []
+    },
+    {
+      "name": "QUA_DATA_Y_LSB",
+      "address": "0x24",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 69,
+      "description": "Lower byte of Y axis quaternion data, read only.",
+      "fields": []
+    },
+    {
+      "name": "QUA_DATA_Y_MSB",
+      "address": "0x25",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 69,
+      "description": "Upper byte of Y axis quaternion data, read only.",
+      "fields": []
+    },
+    {
+      "name": "QUA_DATA_Z_LSB",
+      "address": "0x26",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 69,
+      "description": "Lower byte of Z axis quaternion data, read only.",
+      "fields": []
+    },
+    {
+      "name": "QUA_DATA_Z_MSB",
+      "address": "0x27",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 69,
+      "description": "Upper byte of Z axis quaternion data, read only.",
+      "fields": []
+    },
+    {
+      "name": "LIA_DATA_X_LSB",
+      "address": "0x28",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 70,
+      "description": "Lower byte of X axis linear acceleration data, read only.",
+      "fields": []
+    },
+    {
+      "name": "LIA_DATA_X_MSB",
+      "address": "0x29",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 70,
+      "description": "Upper byte of X axis linear acceleration data, read only.",
+      "fields": []
+    },
+    {
+      "name": "LIA_DATA_Y_LSB",
+      "address": "0x2A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 70,
+      "description": "Lower byte of Y axis linear acceleration data, read only.",
+      "fields": []
+    },
+    {
+      "name": "LIA_DATA_Y_MSB",
+      "address": "0x2B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 70,
+      "description": "Upper byte of Y axis linear acceleration data, read only.",
+      "fields": []
+    },
+    {
+      "name": "LIA_DATA_Z_LSB",
+      "address": "0x2C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 71,
+      "description": "Lower byte of Z axis linear acceleration data, read only.",
+      "fields": []
+    },
+    {
+      "name": "LIA_DATA_Z_MSB",
+      "address": "0x2D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 71,
+      "description": "Upper byte of Z axis linear acceleration data, read only.",
+      "fields": []
+    },
+    {
+      "name": "GRV_DATA_X_LSB",
+      "address": "0x2E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 71,
+      "description": "Lower byte of X axis gravity vector data, read only.",
+      "fields": []
+    },
+    {
+      "name": "GRV_DATA_X_MSB",
+      "address": "0x2F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 71,
+      "description": "Upper byte of X axis gravity vector data, read only.",
+      "fields": []
+    },
+    {
+      "name": "GRV_DATA_Y_LSB",
+      "address": "0x30",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 72,
+      "description": "Lower byte of Y axis Gravity Vector data, read only.",
+      "fields": []
+    },
+    {
+      "name": "GRV_DATA_Y_MSB",
+      "address": "0x31",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 72,
+      "description": "Upper byte of Y axis Gravity Vector data, read only.",
+      "fields": []
+    },
+    {
+      "name": "GRV_DATA_Z_LSB",
+      "address": "0x32",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 72,
+      "description": "Lower byte of Z axis Gravity Vector data, read only.",
+      "fields": []
+    },
+    {
+      "name": "GRV_DATA_Z_MSB",
+      "address": "0x33",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 72,
+      "description": "Upper byte of Z axis Gravity Vector data, read only.",
+      "fields": []
+    },
+    {
+      "name": "TEMP",
+      "address": "0x34",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 73,
+      "description": "Temperature data, read only.",
+      "fields": []
+    },
+    {
+      "name": "CALIB_STAT",
+      "address": "0x35",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 73,
+      "description": "Calibration status for system, gyroscope, accelerometer and magnetometer.",
+      "fields": [
+        {
+          "name": "sys_calib_status",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Current system calibration status."
+        },
+        {
+          "name": "gyr_calib_status",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Current offset calibration status of gyroscope."
+        },
+        {
+          "name": "acc_calib_status",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Current offset calibration status of accelerometer."
+        },
+        {
+          "name": "mag_calib_status",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Current offset calibration status of magnetometer."
+        }
+      ]
+    },
+    {
+      "name": "ST_RESULT",
+      "address": "0x36",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x0F",
+      "source_page": 56,
+      "description": "Accelerometer, magnetometer, gyroscope and MCU self test results.",
+      "fields": [
+        {
+          "name": "st_mcu",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "MCU self test result."
+        },
+        {
+          "name": "st_gyr",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Gyroscope self test result."
+        },
+        {
+          "name": "st_mag",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Magnetometer self test result."
+        },
+        {
+          "name": "st_acc",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Accelerometer self test result."
+        }
+      ]
+    },
+    {
+      "name": "INT_STA",
+      "address": "0x37",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Interrupt status flags for motion and data ready events.",
+      "fields": [
+        {
+          "name": "acc_nm",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Accelerometer no motion interrupt."
+        },
+        {
+          "name": "acc_am",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Accelerometer any motion interrupt."
+        },
+        {
+          "name": "acc_high_g",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Accelerometer high G interrupt."
+        },
+        {
+          "name": "gyr_drdy",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Gyroscope data ready interrupt."
+        },
+        {
+          "name": "gyr_high_rate",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Gyroscope high rate interrupt."
+        },
+        {
+          "name": "gyr_am",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Gyroscope any motion interrupt."
+        },
+        {
+          "name": "mag_drdy",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Magnetometer data ready interrupt."
+        },
+        {
+          "name": "acc_bsx_drdy",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Accelerometer data ready interrupt."
+        }
+      ]
+    },
+    {
+      "name": "SYS_CLK_STATUS",
+      "address": "0x38",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 74,
+      "description": "System clock configuration status.",
+      "fields": [
+        {
+          "name": "st_main_clk",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Indicates free to configure or in configuration state."
+        }
+      ]
+    },
+    {
+      "name": "ACC_CONFIG_2",
+      "address": "0x39",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x0D",
+      "source_page": 29,
+      "description": "Accelerometer range, bandwidth and operation mode configuration.",
+      "fields": [
+        {
+          "name": "op_mode",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Accelerometer operation mode."
+        },
+        {
+          "name": "bandwidth",
+          "msb": 4,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Accelerometer bandwidth."
+        },
+        {
+          "name": "g_range",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Accelerometer G range."
+        }
+      ]
+    },
+    {
+      "name": "MAG_CONFIG_2",
+      "address": "0x3A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 31,
+      "description": "Magnetometer output rate, operation mode and power mode configuration.",
+      "fields": [
+        {
+          "name": "power_mode",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Magnetometer power mode."
+        },
+        {
+          "name": "op_mode",
+          "msb": 4,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Magnetometer operation mode."
+        },
+        {
+          "name": "data_output_rate",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Magnetometer data output rate."
+        }
+      ]
+    },
+    {
+      "name": "UNIT_SEL",
+      "address": "0x3B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x80",
+      "source_page": 56,
+      "description": "Orientation, temperature and data unit selection.",
+      "fields": [
+        {
+          "name": "ori_android_windows",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Android orientation windows selection."
+        },
+        {
+          "name": "temp_unit",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Temperature unit selection."
+        },
+        {
+          "name": "eul_unit",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Euler angle unit selection."
+        },
+        {
+          "name": "gyr_unit",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Gyroscope data unit selection."
+        },
+        {
+          "name": "acc_unit",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Accelerometer data unit selection."
+        }
+      ]
+    },
+    {
+      "name": "GYR_CONFIG_1_2",
+      "address": "0x3C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 30,
+      "description": "Gyroscope operation mode configuration.",
+      "fields": [
+        {
+          "name": "op_mode",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Gyroscope operation mode."
+        }
+      ]
+    },
+    {
+      "name": "UNIT_SEL_2",
+      "address": "0x3D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Measurement unit and fusion data output format selection.",
+      "fields": [
+        {
+          "name": "fusion_format",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Fusion data output format."
+        },
+        {
+          "name": "temperature_unit",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Temperature unit selection."
+        },
+        {
+          "name": "euler_unit",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Euler angle unit selection."
+        },
+        {
+          "name": "angular_rate_unit",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Angular rate unit selection."
+        },
+        {
+          "name": "acceleration_unit",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Acceleration unit selection."
+        }
+      ]
+    },
+    {
+      "name": "PWR_MODE",
+      "address": "0x3E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 20,
+      "description": "Power mode selection register.",
+      "fields": [
+        {
+          "name": "pwr_mode",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Power mode: 00 normal, 01 low power, 10 suspend."
+        }
+      ]
+    },
+    {
+      "name": "SYS_TRIGGER",
+      "address": "0x3F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "System trigger, clock selection, reset and self test controls.",
+      "fields": [
+        {
+          "name": "clk_sel",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Clock selection."
+        },
+        {
+          "name": "rst_int",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Interrupt reset trigger."
+        },
+        {
+          "name": "rst_sys",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "System reset trigger."
+        },
+        {
+          "name": "self_test",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Self test trigger."
+        }
+      ]
+    },
+    {
+      "name": "TEMP_SOURCE",
+      "address": "0x40",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 76,
+      "description": "Temperature data source selection.",
+      "fields": [
+        {
+          "name": "temp_source",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Temperature source selection."
+        }
+      ]
+    },
+    {
+      "name": "AXIS_MAP_CONFIG",
+      "address": "0x41",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x24",
+      "source_page": 26,
+      "description": "Axis remap configuration register.",
+      "fields": [
+        {
+          "name": "remapped_z_axis",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Remapped Z axis value."
+        },
+        {
+          "name": "remapped_y_axis",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Remapped Y axis value."
+        },
+        {
+          "name": "remapped_x_axis",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Remapped X axis value."
+        }
+      ]
+    },
+    {
+      "name": "AXIS_MAP_SIGN",
+      "address": "0x42",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 26,
+      "description": "Axis remap sign configuration register.",
+      "fields": [
+        {
+          "name": "remapped_x_axis_sign",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Remapped X axis sign."
+        },
+        {
+          "name": "remapped_y_axis_sign",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Remapped Y axis sign."
+        },
+        {
+          "name": "remapped_z_axis_sign",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Remapped Z axis sign."
+        }
+      ]
+    },
+    {
+      "name": "SIC_MATRIX_LSB0",
+      "address": "0x43",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 0 lower byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_MSB0",
+      "address": "0x44",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x40",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 0 upper byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_LSB1",
+      "address": "0x45",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 1 lower byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_MSB1",
+      "address": "0x46",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 1 upper byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_LSB2",
+      "address": "0x47",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 2 lower byte.",
+      "fields": []
+    },
+    {
+      "name": "ACC_NM_SET_2",
+      "address": "0x48",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 43,
+      "description": "Slow/no-motion detection type and duration configuration.",
+      "fields": [
+        {
+          "name": "slo_no_mot_dur",
+          "msb": 6,
+          "lsb": 1,
+          "access": "RW",
+          "description": "No-motion duration."
+        },
+        {
+          "name": "sm_nm",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Slow/no-motion detection type."
+        }
+      ]
+    },
+    {
+      "name": "SIC_MATRIX_LSB3",
+      "address": "0x49",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 3 lower byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_MSB3",
+      "address": "0x4A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 3 upper byte.",
+      "fields": []
+    },
+    {
+      "name": "ACC_INT_SETTINGS_2",
+      "address": "0x4B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 45,
+      "description": "Accelerometer interrupt axis selection, high-g selection and any-motion duration.",
+      "fields": [
+        {
+          "name": "hg_z_axis",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "High-g Z-axis selection."
+        },
+        {
+          "name": "hg_y_axis",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "High-g Y-axis selection."
+        },
+        {
+          "name": "hg_x_axis",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "High-g X-axis selection."
+        },
+        {
+          "name": "am_nm_z_axis",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Any/no-motion Z-axis selection."
+        },
+        {
+          "name": "am_nm_y_axis",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Any/no-motion Y-axis selection."
+        },
+        {
+          "name": "am_nm_x_axis",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Any/no-motion X-axis selection."
+        },
+        {
+          "name": "am_dur",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Any-motion duration."
+        }
+      ]
+    },
+    {
+      "name": "SIC_MATRIX_MSB4",
+      "address": "0x4C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x40",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 4 upper byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_LSB5",
+      "address": "0x4D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 5 lower byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_MSB5",
+      "address": "0x4E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 5 upper byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_LSB6",
+      "address": "0x4F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 6 lower byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_MSB6",
+      "address": "0x50",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 6 upper byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_LSB7",
+      "address": "0x51",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 7 lower byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_MSB7",
+      "address": "0x52",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 7 upper byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_LSB8",
+      "address": "0x53",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 8 lower byte.",
+      "fields": []
+    },
+    {
+      "name": "SIC_MATRIX_MSB8",
+      "address": "0x54",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x40",
+      "source_page": 56,
+      "description": "Soft iron compensation matrix element 8 upper byte.",
+      "fields": []
+    },
+    {
+      "name": "ACC_OFFSET_X_LSB",
+      "address": "0x55",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Accelerometer X offset least significant byte.",
+      "fields": []
+    },
+    {
+      "name": "ACC_OFFSET_X_MSB",
+      "address": "0x56",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Accelerometer X offset most significant byte.",
+      "fields": []
+    },
+    {
+      "name": "ACC_OFFSET_Y_LSB",
+      "address": "0x57",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Accelerometer Y offset least significant byte.",
+      "fields": []
+    },
+    {
+      "name": "ACC_OFFSET_Y_MSB",
+      "address": "0x58",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Accelerometer Y offset most significant byte.",
+      "fields": []
+    },
+    {
+      "name": "ACC_OFFSET_Z_LSB",
+      "address": "0x59",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Accelerometer Z offset least significant byte.",
+      "fields": []
+    },
+    {
+      "name": "ACC_OFFSET_Z_MSB",
+      "address": "0x5A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Accelerometer Z offset most significant byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_OFFSET_X_LSB",
+      "address": "0x5B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Magnetometer X offset least significant byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_OFFSET_X_MSB",
+      "address": "0x5C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Magnetometer X offset most significant byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_OFFSET_Y_LSB",
+      "address": "0x5D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Magnetometer Y offset least significant byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_OFFSET_Y_MSB",
+      "address": "0x5E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Magnetometer Y offset most significant byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_OFFSET_Z_LSB",
+      "address": "0x5F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Magnetometer Z offset least significant byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_OFFSET_Z_MSB",
+      "address": "0x60",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Magnetometer Z offset most significant byte.",
+      "fields": []
+    },
+    {
+      "name": "GYR_OFFSET_X_LSB",
+      "address": "0x61",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Gyroscope X offset least significant byte.",
+      "fields": []
+    },
+    {
+      "name": "GYR_OFFSET_X_MSB",
+      "address": "0x62",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Gyroscope X offset most significant byte.",
+      "fields": []
+    },
+    {
+      "name": "GYR_OFFSET_Y_LSB",
+      "address": "0x63",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Gyroscope Y offset least significant byte.",
+      "fields": []
+    },
+    {
+      "name": "GYR_OFFSET_Y_MSB",
+      "address": "0x64",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Gyroscope Y offset most significant byte.",
+      "fields": []
+    },
+    {
+      "name": "GYR_OFFSET_Z_LSB",
+      "address": "0x65",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Gyroscope Z offset least significant byte.",
+      "fields": []
+    },
+    {
+      "name": "GYR_OFFSET_Z_MSB",
+      "address": "0x66",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Gyroscope Z offset most significant byte.",
+      "fields": []
+    },
+    {
+      "name": "ACC_RADIUS_LSB",
+      "address": "0x67",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 35,
+      "description": "Accelerometer radius least significant byte.",
+      "fields": []
+    },
+    {
+      "name": "ACC_RADIUS_MSB",
+      "address": "0x68",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 35,
+      "description": "Accelerometer radius most significant byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_RADIUS_LSB",
+      "address": "0x69",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 35,
+      "description": "Magnetometer radius least significant byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_RADIUS_MSB",
+      "address": "0x6A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 35,
+      "description": "Magnetometer radius most significant byte.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x00",
+      "value": "0xA0",
+      "source_page": 60
+    },
+    {
+      "op": "write",
+      "register_address": "0x07",
+      "value": "0x00",
+      "source_page": 61
+    }
+  ]
+}

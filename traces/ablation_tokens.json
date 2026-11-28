@@ -1,0 +1,38 @@
+{
+  "tokens": {
+    "baseline": {
+      "calls": 32,
+      "input_tokens": 840598,
+      "cached_tokens": 134904,
+      "output_tokens": 122386,
+      "reasoning_tokens": 90668,
+      "cost_usd": 0.132302
+    },
+    "cascade": {
+      "calls": 37,
+      "input_tokens": 707677,
+      "cached_tokens": 66808,
+      "output_tokens": 46979,
+      "reasoning_tokens": 17772,
+      "cost_usd": 0.087844
+    }
+  },
+  "baseline_total_wall_s": 90.127,
+  "ir_paths": {
+    "baseline": {
+      "bme280": "/Users/manubaba/Documents/spec2driver-sdd-kit/work/ablation_baseline/bme280/ir_raw.json",
+      "ina219": "/Users/manubaba/Documents/spec2driver-sdd-kit/work/ablation_baseline/ina219/ir_raw.json",
+      "ads1115": "/Users/manubaba/Documents/spec2driver-sdd-kit/work/ablation_baseline/ads1115/ir_raw.json",
+      "mpu6050": "/Users/manubaba/Documents/spec2driver-sdd-kit/work/ablation_baseline/mpu6050/ir_raw.json",
+      "mcp23017": "/Users/manubaba/Documents/spec2driver-sdd-kit/work/ablation_baseline/mcp23017/ir_raw.json"
+    },
+    "cascade": {
+      "bme280": "/Users/manubaba/Documents/spec2driver-sdd-kit/generated_crates/bme280/ir.json",
+      "ina219": "/Users/manubaba/Documents/spec2driver-sdd-kit/generated_crates/ina219/ir.json",
+      "ads1115": "/Users/manubaba/Documents/spec2driver-sdd-kit/generated_crates/ads1115/ir.json",
+      "mpu6050": "/Users/manubaba/Documents/spec2driver-sdd-kit/generated_crates/mpu6050/ir.json",
+      "mcp23017": "/Users/manubaba/Documents/spec2driver-sdd-kit/generated_crates/mcp23017/ir.json"
+    }
+  },
+  "notes": []
+}

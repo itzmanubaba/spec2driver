@@ -1,0 +1,187 @@
+{
+  "chip_id": "veml7700",
+  "part_number": "VEML7700",
+  "vendor": "Vishay",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x10"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 16,
+    "byte_order": "little"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "ALS_CONF_0",
+      "address": "0x00",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 7,
+      "description": "ALS gain, integration time, interrupt, and shutdown configuration.",
+      "fields": [
+        {
+          "name": "als_gain",
+          "msb": 12,
+          "lsb": 11,
+          "access": "RW",
+          "description": "Gain selection."
+        },
+        {
+          "name": "als_it",
+          "msb": 9,
+          "lsb": 6,
+          "access": "RW",
+          "description": "ALS integration time setting."
+        },
+        {
+          "name": "als_pers",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ALS persistence protect number setting."
+        },
+        {
+          "name": "als_int_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "ALS interrupt enable setting."
+        },
+        {
+          "name": "als_sd",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "ALS shut down setting."
+        }
+      ]
+    },
+    {
+      "name": "ALS_WH",
+      "address": "0x01",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 8,
+      "description": "ALS high threshold window setting.",
+      "fields": []
+    },
+    {
+      "name": "ALS_WL",
+      "address": "0x02",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 8,
+      "description": "ALS low threshold window setting.",
+      "fields": []
+    },
+    {
+      "name": "POWER_SAVING",
+      "address": "0x03",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 8,
+      "description": "Power saving mode configuration.",
+      "fields": [
+        {
+          "name": "psm",
+          "msb": 2,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Power saving mode."
+        },
+        {
+          "name": "psm_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Power saving mode enable setting."
+        }
+      ]
+    },
+    {
+      "name": "ALS",
+      "address": "0x04",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 8,
+      "description": "ALS high resolution output data.",
+      "fields": []
+    },
+    {
+      "name": "WHITE",
+      "address": "0x05",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 8,
+      "description": "White channel output data.",
+      "fields": []
+    },
+    {
+      "name": "ALS_INT",
+      "address": "0x06",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 9,
+      "description": "ALS interrupt trigger event status.",
+      "fields": [
+        {
+          "name": "int_th_low",
+          "msb": 15,
+          "lsb": 15,
+          "access": "RO",
+          "description": "Indicated a low threshold exceed."
+        },
+        {
+          "name": "int_th_high",
+          "msb": 14,
+          "lsb": 14,
+          "access": "RO",
+          "description": "Indicated a high threshold exceed."
+        }
+      ]
+    },
+    {
+      "name": "ID",
+      "address": "0x07",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 9,
+      "description": "Device identification register.",
+      "fields": [
+        {
+          "name": "slave_address_option_code",
+          "msb": 15,
+          "lsb": 8,
+          "access": "RO",
+          "description": "Slave address option code."
+        },
+        {
+          "name": "device_id_code",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Device ID code."
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x00",
+      "value": "0x0000",
+      "source_page": 7
+    }
+  ]
+}
