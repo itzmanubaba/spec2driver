@@ -13,6 +13,7 @@ The single vocabulary for what spec2driver does, where it lives, and what proves
 | `spec2driver verify` | `cargo test --workspace` over the generated crates, per-crate table | no | `cli`, `verifier` | none |
 | `spec2driver bench` | Gate 3: score `ir.json` against `ground_truth/*.json` | no | `benchmark` | `traces/benchmark_report.json` |
 | `spec2driver budget` | Cumulative spend, by-stage cost, 200K-token audit | no | `cli`, `ledger` | none |
+| `spec2driver ui [--port 8421] [--no-open]` | Compiler & Verification Workbench: datasheet page viewer beside the generated crate, register → `source_page` jumps, streamed `cargo test`, confirmed live demo compiles, Gate 3 / ablation / trace proof | only on a confirmed `Live Compile Demo`; cargo and read views make no model call | `webui`, `runner`, `pdf_tools`, `benchmark`, `web/` | `demo_output/`, `traces/demo_runs.json` on a live compile |
 | `spec2driver demo-reset` | Delete `demo_output/` only | no | `scripts/demo_reset.py` | none |
 
 Every billed call goes through `EmberClient.create_response`: free pre-flight count (≤ 195,000 tokens), conservative
@@ -53,7 +54,9 @@ Imports point strictly downward; `tests/test_code_hygiene.py` fails on any upwar
 | 5 | `extract`, `healer` |
 | 6 | `pipeline` |
 | 7 | `ablation` |
-| 8 | `cli` |
+| 8 | `runner` (pipeline orchestration shared by the presentation tier) |
+| 9 | `webui` (presentation: workbench server) |
+| 10 | `cli` (presentation: command entry point) |
 
 `codegen`, `verifier`, `invariants`, `healer_patch`, `healer`, `pipeline` and `benchmark` may never import
 `ember_client`, `ledger`, `openai` or `httpx2`: the model is injected through `PipelineDeps`.
@@ -69,5 +72,8 @@ Imports point strictly downward; `tests/test_code_hygiene.py` fails on any upwar
 | Zero mypy errors | `tests/test_code_hygiene.py::test_mypy_is_clean` |
 | Ledger never lets spend + holds reach the cap; trace cumulative is monotonic | `tests/test_properties.py` (Hypothesis) |
 | Codegen byte-identical regardless of register order; `apply_patch` idempotent; scoring bounded | `tests/test_properties.py` (Hypothesis) |
+| Every workbench surface is pure white (`background` only `#ffffff`/`#fff`/`white`/`transparent`), light color scheme, no external assets | `tests/test_webui.py` |
+| No comments in the workbench HTML/CSS/JS | `tests/test_code_hygiene.py::test_no_comments_in_web_assets` |
+| Paid compiles need `confirm: true` + a single-use server nonce + API key; one job at a time; localhost Host/Origin only | `tests/test_webui.py` (fake runner, sockets blocked) |
 | Generated drivers compile warning-free and pass bus simulation | `cargo test --workspace` (Gates 1b/2) |
 | Extracted register maps match datasheet ground truth | `spec2driver bench` (Gate 3) |

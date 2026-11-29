@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>spec2driver Workbench</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">spec2driver</span><span class="sub">Workbench</span></div>
+  <div class="spend" aria-live="polite">
+    <span class="metric"><span class="k">spend</span><span class="v" id="spend-usd">$0.0000</span><span class="cap" id="spend-cap">/ $8.50</span></span>
+    <span class="metric"><span class="k">cache hit</span><span class="v" id="spend-cache">0.0%</span></span>
+    <span class="metric"><span class="k">calls &gt;200K</span><span class="v" id="spend-200k">0</span></span>
+    <span class="metric"><span class="k">calls</span><span class="v" id="spend-calls">0</span></span>
+  </div>
+  <nav class="actions">
+    <button id="btn-cargo-one" type="button">Run Cargo Test (Selected) <span class="price">$0.00</span></button>
+    <button id="btn-cargo-all" type="button">Run Cargo Test (All 36 Crates) <span class="price">$0.00</span></button>
+    <button id="btn-demo" class="paid" type="button">Live Compile Demo (3 Chips)</button>
+    <button id="btn-demo-heal" class="paid" type="button">Live Demo + Fault Self-Heal</button>
+    <button id="btn-proof" type="button">Benchmarks &amp; Proof</button>
+  </nav>
+</header>
+
+<main class="workbench">
+  <aside class="rail">
+    <input id="chip-search" type="search" placeholder="Search chips" autocomplete="off" spellcheck="false">
+    <div class="rail-count" id="chip-count"></div>
+    <ul id="chip-list" class="chip-list"></ul>
+  </aside>
+
+  <section class="pane pane-pdf">
+    <div class="pane-head">
+      <div class="pane-title">Datasheet <span class="muted" id="pdf-chip"></span></div>
+      <div class="pager">
+        <button id="pg-prev" type="button" aria-label="Previous page">&#8249;</button>
+        <input id="pg-num" type="number" min="1" value="1" aria-label="Page number">
+        <span class="muted" id="pg-total">/ &#8211;</span>
+        <button id="pg-next" type="button" aria-label="Next page">&#8250;</button>
+      </div>
+    </div>
+    <div class="jumps" id="pg-jumps"></div>
+    <div class="pdf-frame" id="pdf-frame">
+      <img id="pdf-img" alt="">
+      <div class="empty" id="pdf-empty" hidden></div>
+    </div>
+  </section>
+
+  <section class="pane pane-code">
+    <div class="pane-head">
+      <div class="tabs" id="tabs" role="tablist">
+        <button type="button" role="tab" data-file="src/regs.rs">regs.rs</button>
+        <button type="button" role="tab" data-file="src/lib.rs">lib.rs</button>
+        <button type="button" role="tab" data-file="tests/bus_sim.rs">bus_sim.rs</button>
+        <button type="button" role="tab" data-file="ir.json">ir.json</button>
+      </div>
+      <div class="pane-title muted" id="code-meta"></div>
+    </div>
+    <div class="reglist" id="reglist"></div>
+    <div class="code" id="code"></div>
+  </section>
+</main>
+
+<section class="drawer collapsed" id="drawer">
+  <div class="drawer-head">
+    <button id="drawer-toggle" type="button">Output</button>
+    <span class="pill" id="drawer-status">idle</span>
+    <span class="drawer-summary" id="drawer-summary"></span>
+  </div>
+  <div class="drawer-body" id="drawer-body">
+    <table class="stages" id="stages" hidden>
+      <thead><tr><th>Chip</th><th>Stage</th><th>Effort</th><th>Pages</th><th>Gate 1a</th><th>Gate 1b</th><th>Gate 2</th><th>Retries</th><th>Cost</th></tr></thead>
+      <tbody id="stages-body"></tbody>
+    </table>
+    <div class="log" id="log"></div>
+  </div>
+</section>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Run a paid live compile?</h2>
+  <p id="confirm-what"></p>
+  <table class="kv">
+    <tbody>
+      <tr><th>Model</th><td id="confirm-model"></td></tr>
+      <tr><th>Demo chips</th><td id="confirm-chips"></td></tr>
+      <tr><th>Spent so far</th><td id="confirm-spent"></td></tr>
+      <tr><th>Remaining under hard cap</th><td id="confirm-remaining"></td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Every call goes through EmberClient and BudgetLedger: a free pre-flight token count, a reservation that refuses any call that could cross the cap, then the exact usage appended to traces/trace.jsonl.</p>
+  <p class="fail" id="confirm-error" hidden></p>
+  <div class="dialog-actions">
+    <button id="confirm-cancel" type="button">Cancel</button>
+    <button id="confirm-go" class="paid" type="button">Confirm and run</button>
+  </div>
+</dialog>
+
+<dialog id="proof" aria-labelledby="proof-title">
+  <div class="dialog-head">
+    <h2 id="proof-title">Benchmarks &amp; Proof</h2>
+    <button id="proof-close" type="button">Close</button>
+  </div>
+  <h3>Gate 3: ground-truth register maps</h3>
+  <table class="grid" id="proof-gate3"></table>
+  <h3>Ablation: cascade vs all-xhigh, no triage</h3>
+  <table class="grid" id="proof-ablation"></table>
+  <h3>Recent traces/trace.jsonl rows</h3>
+  <table class="grid" id="proof-trace"></table>
+</dialog>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

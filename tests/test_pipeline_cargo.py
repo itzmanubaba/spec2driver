@@ -15,7 +15,7 @@ from spec2driver.pipeline import ChipJob, PipelineDeps, run_pipeline
 from spec2driver.verifier import averify_chip
 
 pytestmark = pytest.mark.cargo
-CARGO_TARGET = REPO_ROOT / "work" / "cargo_target"
+CARGO_TARGET = REPO_ROOT / "work" / "cargo_target_tests"
 GT = REPO_ROOT / "ground_truth"
 
 

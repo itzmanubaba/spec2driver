@@ -14,12 +14,10 @@ the API directly.
 from __future__ import annotations
 
 import asyncio
-import contextlib
 import importlib.util
 import json
 import os
 import re
-import sqlite3
 import subprocess
 import sys
 import tomllib
@@ -37,6 +35,19 @@ from rich.table import Table
 from spec2driver import config
 from spec2driver.config import DISQUALIFICATION_LIMIT_USD, LONG_CONTEXT_THRESHOLD, MAX_OUTPUT_TOKENS
 from spec2driver.models import TraceRecord, TriageResult, VerifyReport
+from spec2driver.runner import (
+    DEFAULT_MANIFEST,
+    DEMO_DIR,
+    ManifestError,
+    RunPaths,
+    RunResult,
+    cargo_target_for,
+    load_manifest,
+    resolve_manifest,
+    run_jobs,
+    run_paths,
+    select_chips,
+)
 
 app = typer.Typer(
     name="spec2driver",
@@ -47,8 +58,6 @@ app = typer.Typer(
 console = Console()
 err_console = Console(stderr=True)
 
-DEMO_DIR = "demo_output"
-DEFAULT_MANIFEST = Path("datasheets/manifest.json")
 DEFAULT_WORKSPACE = Path("generated_crates")
 BUDGET_STAGES = ("smoke", "triage", "extract", "repair", "ablation_baseline")
 
@@ -143,234 +152,43 @@ def load_trace_records(path: Path) -> tuple[list[dict[str, Any]], list[str]]:
     return records, errors
 
 
-def _chip_cost_fn(db_path: Path, since_utc: str | None = None) -> Callable[[str], float]:
-    """Per-chip finalized spend for THIS run (calls at/after `since_utc`), read-only query on the ledger DB."""
-    from spec2driver.ledger import utc_now_iso
-
-    since = since_utc or utc_now_iso()
-
-    def chip_cost(chip_id: str) -> float:
-        if not db_path.is_file():
-            return 0.0
-        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=5.0)
-        try:
-            row = conn.execute(
-                "SELECT COALESCE(SUM(cost_usd), 0) FROM calls WHERE chip_id = ? AND timestamp_utc >= ?",
-                (chip_id, since),
-            ).fetchone()
-        except sqlite3.Error:
-            return 0.0
-        finally:
-            conn.close()
-        return float(row[0] if row else 0.0)
-
-    return chip_cost
-
-
-@dataclass
-class ManifestSelection:
-    jobs: list[Any] = field(default_factory=list)
-    skipped: list[tuple[str, str]] = field(default_factory=list)
-    entries: dict[str, dict[str, Any]] = field(default_factory=dict)
-
-
-def _resolve_manifest(root: Path, manifest: Path) -> Path:
-    return manifest if manifest.is_absolute() else root / manifest
-
-
-def _load_manifest(path: Path) -> list[dict[str, Any]]:
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except FileNotFoundError as exc:
-        raise _fail(f"manifest not found: {path}") from exc
-    except json.JSONDecodeError as exc:
-        raise _fail(f"manifest {path} is not valid JSON: {exc}") from exc
-    chips = data.get("chips") if isinstance(data, dict) else data
-    if not isinstance(chips, list):
-        raise _fail(f"manifest {path} has no 'chips' list")
-    return [c for c in chips if isinstance(c, dict) and c.get("chip_id")]
-
-
-def _entry_pdf_path(root: Path, entry: dict[str, Any]) -> Path:
-    for key in ("pdf_path", "pdf", "local_path", "path"):
-        value = entry.get(key)
-        if isinstance(value, str) and value:
-            p = Path(value)
-            if p.is_absolute():
-                return p
-            for base in (root, root / "datasheets"):
-                if (base / p).is_file():
-                    return base / p
-            return root / p
-    return root / "datasheets" / "pdfs" / f"{entry['chip_id']}.pdf"
-
-
-def select_chips(
-    root: Path, entries: list[dict[str, Any]], *, chips: list[str] | None = None, demo: bool = False
-) -> ManifestSelection:
-    from spec2driver.pipeline import ChipJob
-
-    sel = ManifestSelection()
-    wanted = set(chips) if chips else None
-    known = {str(e["chip_id"]) for e in entries}
-    if wanted:
-        for missing in sorted(wanted - known):
-            sel.skipped.append((missing, "not in manifest"))
-    for entry in entries:
-        chip_id = str(entry["chip_id"])
-        if wanted is not None and chip_id not in wanted:
-            continue
-        if demo and entry.get("demo") is not True:
-            continue
-        sel.entries[chip_id] = entry
-        status = entry.get("status")
-        if status != "ok":
-            sel.skipped.append((chip_id, f"manifest status={status!r} (need 'ok')"))
-            continue
-        pdf = _entry_pdf_path(root, entry)
-        if not pdf.is_file():
-            sel.skipped.append((chip_id, f"pdf missing: {pdf}"))
-            continue
-        sel.jobs.append(ChipJob(
-            chip_id=chip_id,
-            part_number=str(entry.get("part_number") or chip_id.upper()),
-            vendor=str(entry.get("vendor") or "unknown"),
-            protocol=str(entry.get("protocol") or "i2c"),
-            pdf_path=pdf,
-        ))
-    return sel
-
-
-def _gate1b_members(crates_dir: Path, work_dir: Path) -> set[str]:
-    """Chips already in `crates_dir` whose checkpointed verify report passed (Gate 1b at minimum)."""
-    members: set[str] = set()
-    if not crates_dir.is_dir():
-        return members
-    for d in crates_dir.iterdir():
-        if not (d.is_dir() and (d / "Cargo.toml").is_file() and (d / "ir.json").is_file()):
-            continue
-        try:
-            rep = VerifyReport.model_validate_json((work_dir / d.name / "verify_report.json").read_text("utf-8"))
-        except (OSError, ValueError):
-            continue
-        if rep.all_passed and rep.gate1b_pass:
-            members.add(d.name)
-    return members
-
-
-def cargo_target_for(settings: Any, crates_dir: Path) -> Path:
-    """Separate Cargo target dir per crate tree. Demo and production crates share package names
-    (`spec2driver-<chip>`); sharing one target dir lets cargo reuse a stale same-named binary."""
-    if Path(crates_dir).resolve() == Path(settings.generated_crates_dir).resolve():
-        return Path(settings.cargo_target_dir)
-    return Path(crates_dir).parent / "cargo_target"
-
-
-def build_deps(
-    settings: Any,
-    client: Any,
-    ledger: Any,
-    *,
-    work_dir: Path,
-    crates_dir: Path,
-    failed_dir: Path,
-    force: bool,
-    fault_chips: frozenset[str] = frozenset(),
-) -> Any:
-    """Wire the real Wave 2-4 modules into `PipelineDeps` (imports are lazy)."""
-    from spec2driver import codegen, extract, pdf_tools, triage, verifier
-    from spec2driver.pipeline import ChipJob, PipelineDeps, make_heal_dep
-
-    mode = settings.ingest_mode
-    target_dir = cargo_target_for(settings, crates_dir)
-
-    async def triage_dep(job: ChipJob) -> TriageResult:
-        return await triage.triage_chip(
-            client, chip_id=job.chip_id, part_number=job.part_number, vendor=job.vendor,
-            pdf_path=job.pdf_path, work_dir=work_dir, mode=mode, force=force,
-        )
-
-    async def extract_dep(job: ChipJob, tri: TriageResult) -> Any:
-        return await extract.extract_chip(
-            client, chip_id=job.chip_id, part_number=job.part_number, vendor=job.vendor,
-            expected_protocol=job.protocol, pdf_path=job.pdf_path, triage=tri, work_dir=work_dir,
-            mode=mode, force=force,
-        )
-
-    async def verify_dep(chip_id: str, ir: Any, crate_dir: Path) -> VerifyReport:
-        return await verifier.averify_chip(chip_id, ir, crate_dir, cargo_target_dir=target_dir)
-
-    async def page_count_dep(job: ChipJob) -> int:
-        info = await asyncio.to_thread(pdf_tools.get_pdf_info, job.pdf_path)
-        return int(info.page_count)
-
-    heal_plain = make_heal_dep(client, ledger)
-    heal_fault = make_heal_dep(client, ledger, inject_demo_fault=True) if fault_chips else heal_plain
-
-    async def heal_dep(job: ChipJob, *args: Any) -> Any:
-        fn = heal_fault if job.chip_id in fault_chips else heal_plain
-        return await fn(job, *args)
-
-    def write_workspace(ws_dir: Path, members: list[str]) -> None:
-        merged = sorted(set(members) | _gate1b_members(ws_dir, work_dir))
-        codegen.write_workspace(ws_dir, merged)
-
-    return PipelineDeps(
-        triage=triage_dep,
-        extract=extract_dep,
-        verify=verify_dep,
-        heal=heal_dep,
-        page_count=page_count_dep,
-        work_dir=work_dir,
-        crates_dir=crates_dir,
-        failed_dir=failed_dir,
-        write_workspace=write_workspace,
-        chip_cost=_chip_cost_fn(settings.ledger_db),
-    )
-
-
 async def _run_jobs_live(
     settings: Any,
     jobs: list[Any],
     *,
-    work_dir: Path,
-    crates_dir: Path,
-    failed_dir: Path,
+    paths: RunPaths,
     concurrency: int,
     force: bool,
     fault_chips: frozenset[str],
     title: str,
     probe: Callable[[Any], Any] | None = None,
-) -> tuple[list[Any], Any, dict[str, Any]]:
+) -> RunResult:
     from rich.live import Live
 
     from spec2driver.dashboard import Dashboard
-    from spec2driver.ember_client import EmberClient
-    from spec2driver.ledger import BudgetLedger
-    from spec2driver.pipeline import PipelineEvent, run_pipeline
 
-    ledger = BudgetLedger(settings.ledger_db, settings.trace_jsonl, settings.hard_cap_usd)
     dash = Dashboard(title=title, model=settings.model, hard_cap_usd=settings.hard_cap_usd)
-    dash.set_spend(ledger.summary())
-    async with EmberClient(settings, ledger) as client:
-        if probe is not None:
-            await probe(client)
-        deps = build_deps(settings, client, ledger, work_dir=work_dir, crates_dir=crates_dir,
-                          failed_dir=failed_dir, force=force, fault_chips=fault_chips)
-        with Live(dash, console=console, refresh_per_second=8, transient=False) as live:
+    with Live(dash, console=console, refresh_per_second=8, transient=False) as live:
 
-            def on_event(ev: PipelineEvent) -> None:
-                dash.update(ev)
-                with contextlib.suppress(sqlite3.Error):
-                    dash.set_spend(ledger.summary())
-                live.refresh()
-
-            outcomes = await run_pipeline(jobs, deps=deps, concurrency=concurrency, force=force,
-                                          on_event=on_event, demo_fault_chips=fault_chips)
-            dash.set_spend(ledger.summary())
-            dash.finish()
+        def on_event(event: Any, summary: dict[str, Any]) -> None:
+            dash.update(event)
+            if summary:
+                dash.set_spend(summary)
             live.refresh()
-    return outcomes, dash, ledger.summary()
+
+        result = await run_jobs(settings, jobs, paths=paths, concurrency=concurrency, force=force,
+                                fault_chips=fault_chips, on_event=on_event, before_pipeline=probe)
+        dash.set_spend(result.summary)
+        dash.finish()
+        live.refresh()
+    return result
+
+
+def _manifest_entries(root: Path, manifest: Path) -> list[dict[str, Any]]:
+    try:
+        return load_manifest(resolve_manifest(root, manifest))
+    except ManifestError as exc:
+        raise _fail(str(exc)) from exc
 
 
 def _print_outcomes(outcomes: list[Any]) -> int:
@@ -481,7 +299,7 @@ def smoke(
     root = _root(ctx)
     settings = _load_settings_or_exit(root)
     _require_api_key(settings)
-    sel = select_chips(root, _load_manifest(_resolve_manifest(root, manifest)), chips=[chip])
+    sel = select_chips(root, _manifest_entries(root, manifest), chips=[chip])
     for chip_id, why in sel.skipped:
         err_console.print(f"[yellow]skipping {chip_id}[/yellow]: {why}")
     if not sel.jobs:
@@ -489,15 +307,14 @@ def smoke(
     job = sel.jobs[0]
     probe_results: list[dict[str, Any]] = []
     probe = _make_probe(job.chip_id, job.pdf_path, probe_results) if probe_modalities else None
-    outcomes, _dash, summary = asyncio.run(_run_jobs_live(
-        settings, sel.jobs, work_dir=settings.work_dir, crates_dir=settings.generated_crates_dir,
-        failed_dir=settings.failed_crates_dir, concurrency=1, force=force, fault_chips=frozenset(),
-        title=f"spec2driver smoke · {job.chip_id}", probe=probe,
+    result = asyncio.run(_run_jobs_live(
+        settings, sel.jobs, paths=run_paths(settings, root, demo=False), concurrency=1, force=force,
+        fault_chips=frozenset(), title=f"spec2driver smoke · {job.chip_id}", probe=probe,
     ))
     if probe_results:
         _print_probe(probe_results)
-    _print_spend(summary)
-    raise typer.Exit(_print_outcomes(outcomes))
+    _print_spend(result.summary)
+    raise typer.Exit(_print_outcomes(result.outcomes))
 
 
 @app.command()
@@ -519,34 +336,28 @@ def run(
     if concurrency is None:
         concurrency = 12 if demo else 6
     chip_list = [c.strip() for c in chips.split(",") if c.strip()] if chips else None
-    sel = select_chips(root, _load_manifest(_resolve_manifest(root, manifest)), chips=chip_list, demo=demo)
+    sel = select_chips(root, _manifest_entries(root, manifest), chips=chip_list, demo=demo)
     for chip_id, why in sel.skipped:
         err_console.print(f"[yellow]skipping {chip_id}[/yellow]: {why}")
     if not sel.jobs:
         raise _fail("no runnable chips selected")
-    if demo:
-        base = root / DEMO_DIR
-        work_dir, crates_dir, failed_dir = base / "work", base / "generated_crates", base / "generated_crates_failed"
-    else:
-        work_dir, crates_dir = settings.work_dir, settings.generated_crates_dir
-        failed_dir = settings.failed_crates_dir
+    paths = run_paths(settings, root, demo=demo)
     fault_chips = frozenset({sel.jobs[0].chip_id}) if inject_demo_fault else frozenset()
     from spec2driver.benchmark import record_demo_window
     from spec2driver.ledger import utc_now_iso
 
     started = utc_now_iso()
     try:
-        outcomes, _dash, summary = asyncio.run(_run_jobs_live(
-            settings, sel.jobs, work_dir=work_dir, crates_dir=crates_dir, failed_dir=failed_dir,
-            concurrency=concurrency, force=force, fault_chips=fault_chips,
+        result = asyncio.run(_run_jobs_live(
+            settings, sel.jobs, paths=paths, concurrency=concurrency, force=force, fault_chips=fault_chips,
             title="spec2driver run --demo" if demo else "spec2driver run",
         ))
     finally:
         if demo:
             record_demo_window(root, started, utc_now_iso(), "spec2driver run --demo"
                                + (" --inject-demo-fault" if inject_demo_fault else ""))
-    _print_spend(summary)
-    raise typer.Exit(_print_outcomes(outcomes))
+    _print_spend(result.summary)
+    raise typer.Exit(_print_outcomes(result.outcomes))
 
 
 @dataclass
@@ -840,7 +651,7 @@ def ablation(
     if not settings.has_api_key:
         raise _fail("MODEL_API_KEY is not set; ablation needs live calls", code=2)
     chip_list = [c.strip() for c in chips.split(",") if c.strip()]
-    sel = select_chips(root, _load_manifest(_resolve_manifest(root, manifest)), chips=chip_list)
+    sel = select_chips(root, _manifest_entries(root, manifest), chips=chip_list)
     for chip_id, why in sel.skipped:
         err_console.print(f"[yellow]skipping {chip_id}[/yellow]: {why}")
     if not sel.jobs:
@@ -963,6 +774,21 @@ def _load_demo_reset_module(root: Path) -> Any:
             spec.loader.exec_module(module)
             return module
     raise _fail("scripts/demo_reset.py not found")
+
+
+@app.command()
+def ui(
+    ctx: typer.Context,
+    port: int = typer.Option(8421, "--port", min=1024, max=65535, help="Local port (bound to 127.0.0.1 only)."),
+    no_open: bool = typer.Option(False, "--no-open", help="Do not open the browser."),
+) -> None:
+    """Compiler & Verification Workbench at http://127.0.0.1:8421 (paid compiles need explicit confirmation)."""
+    from spec2driver.webui import serve
+
+    root = _root(ctx)
+    settings = _load_settings_or_exit(root)
+    console.print(f"spec2driver workbench: http://127.0.0.1:{port}/  (Ctrl+C to stop)")
+    serve(root, settings, port=port, open_browser=not no_open)
 
 
 @app.command("demo-reset")

@@ -133,6 +133,21 @@ page at 200 DPI, and asks for a `RepairPatch` at `xhigh`. It then re-renders and
 most 2 retries. Chips that still fail are moved to `generated_crates_failed/` and listed below; they
 are never hidden.
 
+## Workbench
+
+```bash
+spec2driver ui            # http://127.0.0.1:8421, opens the browser (--port, --no-open)
+```
+
+A local Compiler & Verification Workbench (Starlette + SSE, zero-build vanilla HTML/CSS/JS, no external assets).
+Pick any of the 36 chips: the left pane renders the real datasheet page and the right pane shows the generated
+`regs.rs`, `lib.rs`, `tests/bus_sim.rs` and `ir.json`. Click a register, an `// @reg` line or a `source_page` and
+the datasheet jumps to the page the register was extracted from. `Run Cargo Test` streams real `cargo test` output
+($0.00). `Live Compile Demo` and `Live Demo + Fault Self-Heal` run the paid `muse-ember-1.0` pipeline into
+`demo_output/` and stream per-chip stage transitions and ledger spend. They need an explicit confirmation backed
+by a one-time server nonce, run one job at a time, and refuse any request not from the localhost origin.
+`Benchmarks & Proof` shows the Gate 3 scores, the ablation and the latest trace rows.
+
 ## Reproduce
 
 ```bash
@@ -145,6 +160,7 @@ python scripts/fetch_datasheets.py # download the 36 public PDFs into datasheets
 spec2driver smoke --chip bme280 --probe-modalities
 spec2driver run --manifest datasheets/manifest.json --concurrency 6
 spec2driver demo-reset && spec2driver run --demo   # 3-chip live demo into demo_output/ (concurrency 12)
+spec2driver ui                                     # local workbench at http://127.0.0.1:8421
 cargo test --manifest-path generated_crates/Cargo.toml --workspace
 spec2driver bench
 spec2driver ablation
@@ -158,7 +174,8 @@ spec2driver is a live system: every compile request (`smoke`, `run`, `ablation`)
 ## Repository layout
 
 ```text
-src/spec2driver/        pipeline: triage, extract, codegen, verifier, healer, benchmark, ledger, cli
+src/spec2driver/        pipeline: triage, extract, codegen, verifier, healer, benchmark, ledger, runner, cli
+src/spec2driver/web/    workbench UI served by `spec2driver ui` (webui.py)
 schemas/                frozen JSON Schemas (RegisterMapIR, RepairPatch, TraceRecord, BenchmarkReport, …)
 specs/                  design specs 00–07
 datasheets/             manifest.json (URLs + SHA-256); PDFs fetched locally, not committed

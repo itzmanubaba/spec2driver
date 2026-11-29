@@ -17,6 +17,8 @@ dependencies = [
     "rich>=13.7",
     "httpx2>=2.16",
     "jsonschema>=4.23",
+    "starlette>=0.40",
+    "uvicorn>=0.30",
 ]
 
 [project.optional-dependencies]

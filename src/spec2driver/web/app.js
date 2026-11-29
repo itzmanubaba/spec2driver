@@ -1,0 +1,458 @@
+const $ = (id) => document.getElementById(id);
+
+const state = {
+  chips: [],
+  chip: null,
+  files: {},
+  registers: [],
+  regByName: new Map(),
+  sourcePages: [],
+  page: 1,
+  pageCount: 0,
+  file: "src/regs.rs",
+  busy: false,
+  stageRows: new Map(),
+};
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+async function api(path, options) {
+  const response = await fetch(path, options);
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error || response.status + " " + response.statusText);
+  return body;
+}
+
+function usd(value, digits) {
+  return "$" + Number(value || 0).toFixed(digits === undefined ? 4 : digits);
+}
+
+function setSpend(spent, cap, cachePct, over200k, calls) {
+  $("spend-usd").textContent = usd(spent);
+  if (cap !== undefined) $("spend-cap").textContent = "/ " + usd(cap, 2);
+  if (cachePct !== undefined && cachePct !== null) $("spend-cache").textContent = Number(cachePct).toFixed(1) + "%";
+  if (over200k !== undefined) $("spend-200k").textContent = String(over200k);
+  if (calls !== undefined && calls !== null) $("spend-calls").textContent = String(calls);
+}
+
+async function refreshBudget() {
+  const b = await api("/api/budget");
+  setSpend(b.total_cost_usd, b.hard_cap_usd, b.cache_hit_pct, b.calls_over_200k, b.total_calls);
+  return b;
+}
+
+function gateBadge(label, value) {
+  const cls = value === true ? "badge pass" : value === false ? "badge fail" : "badge";
+  const mark = value === true ? "✓" : value === false ? "✗" : "·";
+  return el("span", cls, label + " " + mark);
+}
+
+function renderChips() {
+  const query = $("chip-search").value.trim().toLowerCase();
+  const list = $("chip-list");
+  list.replaceChildren();
+  const shown = state.chips.filter((c) =>
+    !query || (c.chip_id + " " + c.part_number + " " + c.vendor).toLowerCase().includes(query));
+  for (const chip of shown) {
+    const li = el("li");
+    if (state.chip && state.chip.chip_id === chip.chip_id) li.classList.add("active");
+    li.append(el("span", "chip-name", chip.chip_id));
+    li.append(el("span", "tier", chip.tier ? "Tier " + chip.tier : "Tier ?"));
+    li.append(el("span", "chip-meta", chip.part_number + " · " + chip.vendor + " · " +
+      chip.protocol.toUpperCase() + " · " + chip.registers + " regs"));
+    const badges = el("span", "badges");
+    badges.append(gateBadge("1a", chip.gate1a), gateBadge("1b", chip.gate1b), gateBadge("2", chip.gate2));
+    if (chip.healed_on_attempt) badges.append(el("span", "badge heal", "healed #" + chip.healed_on_attempt));
+    li.append(badges);
+    li.addEventListener("click", () => selectChip(chip.chip_id));
+    list.append(li);
+  }
+  $("chip-count").textContent = shown.length + " of " + state.chips.length + " generated crates";
+}
+
+async function loadChips() {
+  const data = await api("/api/chips");
+  state.chips = data.chips;
+  renderChips();
+  if (!state.chip && state.chips.length) {
+    const first = state.chips.find((c) => c.demo) || state.chips[0];
+    await selectChip(first.chip_id);
+  }
+}
+
+async function selectChip(chipId) {
+  const chip = state.chips.find((c) => c.chip_id === chipId);
+  if (!chip) return;
+  state.chip = chip;
+  renderChips();
+  const data = await api("/api/chips/" + encodeURIComponent(chipId) + "/files");
+  state.files = data.files;
+  state.registers = data.registers;
+  state.sourcePages = data.source_pages;
+  state.regByName = new Map(data.registers.map((r) => [r.name, r]));
+  state.pageCount = chip.page_count || 0;
+  $("pdf-chip").textContent = chip.part_number + " (" + chip.vendor + ")";
+  $("pg-total").textContent = "/ " + (state.pageCount || "–");
+  $("btn-cargo-one").textContent = "";
+  $("btn-cargo-one").append("Run Cargo Test (" + chip.chip_id + ") ", el("span", "price", "$0.00"));
+  renderRegisterList();
+  renderCode();
+  showPage(state.sourcePages.length ? state.sourcePages[0] : 1);
+}
+
+function renderRegisterList() {
+  const box = $("reglist");
+  box.replaceChildren();
+  for (const reg of state.registers) {
+    const b = el("button", "", reg.name + " " + reg.address + " p." + reg.source_page);
+    b.type = "button";
+    b.title = reg.access + ", " + reg.fields + " field(s)";
+    b.addEventListener("click", () => jumpToRegister(reg.name));
+    box.append(b);
+  }
+}
+
+function renderJumps() {
+  const box = $("pg-jumps");
+  box.replaceChildren();
+  for (const page of state.sourcePages) {
+    const b = el("button", page === state.page ? "current" : "", "p." + page);
+    b.type = "button";
+    b.addEventListener("click", () => showPage(page));
+    box.append(b);
+  }
+}
+
+function showPage(page) {
+  const chip = state.chip;
+  if (!chip) return;
+  const max = state.pageCount || page;
+  state.page = Math.min(Math.max(1, Number(page) || 1), max);
+  $("pg-num").value = String(state.page);
+  renderJumps();
+  const img = $("pdf-img");
+  const empty = $("pdf-empty");
+  if (!chip.pdf_available) {
+    img.hidden = true;
+    empty.hidden = false;
+    empty.replaceChildren(
+      el("p", "", "The datasheet PDF for " + chip.chip_id + " is not present locally."),
+      el("p", "", "Fetch it (SHA-256 verified) with:"),
+      el("code", "", "python scripts/fetch_datasheets.py --chips " + chip.chip_id),
+    );
+    return;
+  }
+  empty.hidden = true;
+  img.hidden = false;
+  img.alt = chip.chip_id + " datasheet page " + state.page;
+  img.src = "/api/chips/" + encodeURIComponent(chip.chip_id) + "/page/" + state.page;
+}
+
+function lineTarget(text) {
+  const trimmed = text.trim();
+  if (trimmed.startsWith("// @reg ")) {
+    const reg = state.regByName.get(trimmed.slice(8).split(" ")[0]);
+    return reg ? { page: reg.source_page, name: reg.name } : null;
+  }
+  if (trimmed.startsWith("\"source_page\":")) {
+    const page = parseInt(trimmed.slice(14).replace(",", "").trim(), 10);
+    return Number.isFinite(page) ? { page } : null;
+  }
+  if (trimmed.startsWith("\"name\":")) {
+    const name = trimmed.slice(7).replace(",", "").trim().split("\"").join("");
+    const reg = state.regByName.get(name);
+    return reg ? { page: reg.source_page, name: reg.name } : null;
+  }
+  return null;
+}
+
+function renderCode() {
+  for (const tab of $("tabs").querySelectorAll("button")) {
+    tab.setAttribute("aria-selected", String(tab.dataset.file === state.file));
+  }
+  const text = state.files[state.file] || "";
+  const lines = text.split("\n");
+  if (lines.length && lines[lines.length - 1] === "") lines.pop();
+  const frag = document.createDocumentFragment();
+  lines.forEach((line, i) => {
+    const row = el("div", "ln");
+    row.append(el("span", "no", i + 1), el("span", "", line));
+    const target = lineTarget(line);
+    if (target) {
+      row.classList.add("jump");
+      row.title = "Jump to datasheet page " + target.page;
+      if (target.name) row.dataset.reg = target.name;
+      row.addEventListener("click", () => showPage(target.page));
+    }
+    frag.append(row);
+  });
+  const code = $("code");
+  code.replaceChildren(frag);
+  code.scrollTop = 0;
+  $("code-meta").textContent = state.chip ? state.chip.chip_id + "/" + state.file + " · " + lines.length + " lines" : "";
+}
+
+function jumpToRegister(name) {
+  const reg = state.regByName.get(name);
+  if (!reg) return;
+  showPage(reg.source_page);
+  const row = $("code").querySelector("[data-reg=\"" + CSS.escape(name) + "\"]");
+  if (!row) return;
+  for (const old of $("code").querySelectorAll(".flash")) old.classList.remove("flash");
+  row.classList.add("flash");
+  row.scrollIntoView({ block: "center" });
+}
+
+function openDrawer() {
+  $("drawer").classList.remove("collapsed");
+}
+
+function logLine(text, cls) {
+  const log = $("log");
+  const line = el("div", "line" + (cls ? " " + cls : ""), text);
+  log.append(line);
+  const body = $("drawer-body");
+  body.scrollTop = body.scrollHeight;
+}
+
+function classify(line) {
+  if (line.startsWith("$ ")) return "meta";
+  if (line.includes("test result: ok")) return "pass";
+  if (line.includes("FAILED") || line.includes("panicked") || line.startsWith("error")) return "fail";
+  if (line.startsWith("warning")) return "heal";
+  return "";
+}
+
+function setStatus(text, cls) {
+  const pill = $("drawer-status");
+  pill.textContent = text;
+  pill.className = "pill" + (cls ? " " + cls : "");
+}
+
+function setBusy(busy) {
+  state.busy = busy;
+  for (const id of ["btn-cargo-one", "btn-cargo-all", "btn-demo", "btn-demo-heal"]) $(id).disabled = busy;
+}
+
+function mark(value) {
+  return value === true ? "✓" : value === false ? "✗" : "·";
+}
+
+function stageRow(ev) {
+  let row = state.stageRows.get(ev.chip_id);
+  if (!row) {
+    row = el("tr");
+    for (let i = 0; i < 9; i += 1) row.append(el("td"));
+    state.stageRows.set(ev.chip_id, row);
+    $("stages-body").append(row);
+  }
+  const pages = ev.pages_total ? ev.pages_kept + "/" + ev.pages_total : "–";
+  const values = [ev.chip_id, ev.stage, ev.effort || "–", pages, mark(ev.gate1a), mark(ev.gate1b),
+    mark(ev.gate2), ev.retries, usd(ev.cost_usd)];
+  values.forEach((v, i) => { row.children[i].textContent = String(v); });
+  const stageCell = row.children[1];
+  stageCell.className = ev.stage === "done" ? "pass" : ev.stage === "failed" ? "fail" : ev.stage === "repair" ? "heal" : "";
+  [4, 5, 6].forEach((i, k) => {
+    const g = [ev.gate1a, ev.gate1b, ev.gate2][k];
+    row.children[i].className = g === true ? "pass" : g === false ? "fail" : "";
+  });
+}
+
+function handleEvent(ev, kind, source) {
+  if (ev.type === "log") {
+    logLine(ev.line, classify(ev.line));
+  } else if (ev.type === "cargo_summary") {
+    const ok = ev.failed === 0 && ev.exit_code === 0;
+    $("drawer-summary").textContent = ev.passed + " passed · " + ev.failed + " failed · cargo exit " + ev.exit_code;
+    logLine("cargo test: " + ev.passed + " passed, " + ev.failed + " failed, exit " + ev.exit_code, ok ? "pass" : "fail");
+    setStatus(ok ? "pass" : "fail", ok ? "pass" : "fail");
+  } else if (ev.type === "stage") {
+    stageRow(ev);
+    const effort = ev.effort ? " (" + ev.effort + ")" : "";
+    const cls = ev.stage === "done" ? "pass" : ev.stage === "failed" ? "fail" : ev.stage === "repair" ? "heal" : "";
+    logLine("[" + ev.chip_id + "] " + ev.stage + effort + "  chip " + usd(ev.cost_usd) + "  total " + usd(ev.spend_usd), cls);
+    if (ev.spend_usd !== null && ev.spend_usd !== undefined) setSpend(ev.spend_usd, undefined, ev.cache_hit_pct, undefined, ev.calls);
+  } else if (ev.type === "compile_summary") {
+    const ok = ev.failed === 0;
+    $("drawer-summary").textContent = ev.passed + " passed (" + ev.healed + " healed) · " + ev.failed + " failed · total " + usd(ev.spend_usd);
+    setStatus(ok ? "pass" : "fail", ok ? "pass" : "fail");
+  } else if (ev.type === "error") {
+    logLine(ev.message, "fail");
+    setStatus("error", "fail");
+  } else if (ev.type === "end") {
+    source.close();
+    logLine("finished in " + ev.elapsed_s + " s", "meta");
+    setBusy(false);
+    refreshBudget().catch(() => {});
+    if (kind === "compile") loadChips().catch(() => {});
+  }
+}
+
+function streamJob(jobId, kind) {
+  const source = new EventSource("/api/jobs/" + encodeURIComponent(jobId) + "/events");
+  source.onmessage = (msg) => handleEvent(JSON.parse(msg.data), kind, source);
+  source.onerror = () => {
+    if (source.readyState === EventSource.CLOSED) setBusy(false);
+  };
+}
+
+function startOutput(kind, title) {
+  openDrawer();
+  $("log").replaceChildren();
+  $("drawer-summary").textContent = title;
+  $("stages").hidden = kind !== "compile";
+  $("stages-body").replaceChildren();
+  state.stageRows.clear();
+  setStatus("running", "run");
+}
+
+async function runCargo(scope) {
+  if (state.busy) return;
+  if (scope === "chip" && !state.chip) return;
+  const title = scope === "all" ? "cargo test --workspace (36 crates)" : "cargo test -p " + state.chip.chip_id;
+  setBusy(true);
+  startOutput("cargo", title);
+  try {
+    const job = await api("/api/jobs/cargo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ scope, chip_id: state.chip ? state.chip.chip_id : null }),
+    });
+    streamJob(job.job_id, "cargo");
+  } catch (err) {
+    logLine(String(err.message || err), "fail");
+    setStatus("error", "fail");
+    setBusy(false);
+  }
+}
+
+let pendingCompile = null;
+
+async function openConfirm(injectFault) {
+  if (state.busy) return;
+  const quote = await api("/api/compile/quote");
+  pendingCompile = { nonce: quote.nonce, injectFault };
+  $("confirm-what").textContent = injectFault
+    ? "Compiles the demo chips live and plants a labelled fault in the first one, so the xhigh repair loop has to heal it."
+    : "Compiles the demo chips live: minimal triage, cached low extract, codegen, Gates 1a/1b/2, xhigh repair on failure.";
+  $("confirm-model").textContent = quote.model;
+  $("confirm-chips").textContent = quote.demo_chips.join(", ");
+  $("confirm-spent").textContent = usd(quote.budget.total_cost_usd);
+  $("confirm-remaining").textContent = usd(quote.budget.remaining_usd) + " of " + usd(quote.budget.hard_cap_usd, 2);
+  const error = $("confirm-error");
+  error.hidden = quote.has_api_key;
+  error.textContent = quote.has_api_key ? "" : "MODEL_API_KEY (or MUSE_API_KEY) is not set in <repo>/.env, so a live compile cannot run.";
+  $("confirm-go").disabled = !quote.has_api_key;
+  $("confirm").showModal();
+}
+
+async function confirmCompile() {
+  const pending = pendingCompile;
+  pendingCompile = null;
+  $("confirm").close();
+  if (!pending || state.busy) return;
+  setBusy(true);
+  startOutput("compile", pending.injectFault ? "live demo + fault self-heal" : "live demo compile");
+  try {
+    const job = await api("/api/compile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ confirm: true, nonce: pending.nonce, inject_fault: pending.injectFault }),
+    });
+    streamJob(job.job_id, "compile");
+  } catch (err) {
+    logLine(String(err.message || err), "fail");
+    setStatus("error", "fail");
+    setBusy(false);
+  }
+}
+
+function fillTable(table, headers, rows, numeric) {
+  table.replaceChildren();
+  const head = el("thead");
+  const hr = el("tr");
+  headers.forEach((h, i) => hr.append(el("th", numeric.includes(i) ? "num" : "", h)));
+  head.append(hr);
+  const body = el("tbody");
+  for (const r of rows) {
+    const tr = el("tr");
+    r.forEach((v, i) => tr.append(el("td", numeric.includes(i) ? "num" : "", v)));
+    body.append(tr);
+  }
+  table.append(head, body);
+}
+
+function ratio(v) {
+  return Number(v).toFixed(3);
+}
+
+async function openProof() {
+  const data = await api("/api/benchmark");
+  const report = data.report;
+  if (report) {
+    const g = report.gate3_ground_truth;
+    const rows = g.per_chip.map((c) => [c.chip_id, c.gt_registers, c.pred_registers, ratio(c.register_precision),
+      ratio(c.register_recall), ratio(c.register_f1), ratio(c.reset_value_accuracy), ratio(c.access_mode_accuracy),
+      ratio(c.bitfield_span_f1)]);
+    const m = g.macro_avg;
+    rows.push(["macro (" + g.per_chip.length + " chips)", "", "", ratio(m.register_precision), ratio(m.register_recall),
+      ratio(m.register_f1), ratio(m.reset_value_accuracy), ratio(m.access_mode_accuracy), ratio(m.bitfield_span_f1)]);
+    fillTable($("proof-gate3"), ["Chip", "GT regs", "Pred regs", "Precision", "Recall", "F1", "Reset", "Access",
+      "Bitfield F1"], rows, [1, 2, 3, 4, 5, 6, 7, 8]);
+    const a = report.ablation;
+    fillTable($("proof-ablation"), ["Metric", "All-xhigh, no triage", "Cascade"], [
+      ["Cost (USD)", usd(a.baseline_cost_usd), usd(a.cascade_cost_usd)],
+      ["Register F1", ratio(a.baseline_register_f1), ratio(a.cascade_register_f1)],
+      ["Bitfield F1", ratio(a.baseline_bitfield_f1), ratio(a.cascade_bitfield_f1)],
+      ["Wall clock (s)", a.baseline_wall_s.toFixed(1), a.cascade_wall_s.toFixed(1)],
+      ["Cost reduction", "", a.cost_reduction_x.toFixed(2) + "x"],
+      ["Chips", a.chips.join(", "), ""],
+    ], [1, 2]);
+  }
+  fillTable($("proof-trace"), ["UTC", "Chip", "Stage", "Effort", "In", "Cached", "Out", "Cost", "ms", "Status"],
+    data.recent_trace.slice().reverse().map((r) => [r.timestamp_utc.replace("T", " ").slice(0, 19), r.chip_id, r.stage,
+      r.reasoning_effort, r.input_tokens.toLocaleString(), r.cached_tokens.toLocaleString(),
+      r.output_tokens.toLocaleString(), usd(r.cost_usd, 5), r.latency_ms.toLocaleString(), r.status]),
+    [4, 5, 6, 7, 8]);
+  $("proof").showModal();
+}
+
+function wire() {
+  $("chip-search").addEventListener("input", renderChips);
+  for (const tab of $("tabs").querySelectorAll("button")) {
+    tab.addEventListener("click", () => { state.file = tab.dataset.file; renderCode(); });
+  }
+  $("pg-prev").addEventListener("click", () => showPage(state.page - 1));
+  $("pg-next").addEventListener("click", () => showPage(state.page + 1));
+  $("pg-num").addEventListener("change", () => showPage(parseInt($("pg-num").value, 10)));
+  $("btn-cargo-one").addEventListener("click", () => runCargo("chip"));
+  $("btn-cargo-all").addEventListener("click", () => runCargo("all"));
+  $("btn-demo").addEventListener("click", () => openConfirm(false).catch((e) => logLine(String(e.message || e), "fail")));
+  $("btn-demo-heal").addEventListener("click", () => openConfirm(true).catch((e) => logLine(String(e.message || e), "fail")));
+  $("confirm-cancel").addEventListener("click", () => { pendingCompile = null; $("confirm").close(); });
+  $("confirm-go").addEventListener("click", confirmCompile);
+  $("btn-proof").addEventListener("click", () => openProof().catch((e) => logLine(String(e.message || e), "fail")));
+  $("proof-close").addEventListener("click", () => $("proof").close());
+  $("drawer-toggle").addEventListener("click", () => $("drawer").classList.toggle("collapsed"));
+  $("pdf-img").addEventListener("error", () => {
+    if (!state.chip) return;
+    $("pdf-img").hidden = true;
+    const empty = $("pdf-empty");
+    empty.hidden = false;
+    empty.replaceChildren(el("p", "", "Page " + state.page + " could not be rendered."));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target instanceof HTMLInputElement) return;
+    if (e.key === "ArrowLeft") showPage(state.page - 1);
+    if (e.key === "ArrowRight") showPage(state.page + 1);
+  });
+}
+
+wire();
+refreshBudget().catch((e) => logLine(String(e.message || e), "fail"));
+loadChips().catch((e) => logLine(String(e.message || e), "fail"));

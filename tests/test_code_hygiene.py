@@ -49,6 +49,65 @@ def test_no_comments_or_suppressions() -> None:
     )
 
 
+WEB_DIR = PACKAGE / "web"
+
+
+def js_comment_lines(text: str) -> list[int]:
+    hits: list[int] = []
+    quote: str | None = None
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if quote is not None:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in "'\"`":
+            quote = ch
+        elif ch == "/" and text[i + 1 : i + 2] in ("/", "*"):
+            hits.append(text.count("\n", 0, i) + 1)
+        i += 1
+    return hits
+
+
+def _web_comment_offenders() -> list[str]:
+    offenders = []
+    for path in sorted(WEB_DIR.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(REPO)
+        text = path.read_text(encoding="utf-8")
+        markers = {".html": ("<!--", "/*"), ".css": ("/*",)}.get(path.suffix, ())
+        for marker in markers:
+            offenders += [f"{rel}:{text.count(chr(10), 0, m) + 1}: {marker}" for m in _find_all(text, marker)]
+        if path.suffix == ".js":
+            offenders += [f"{rel}:{line}: JS comment" for line in js_comment_lines(text)]
+    return offenders
+
+
+def _find_all(text: str, needle: str) -> list[int]:
+    found, start = [], text.find(needle)
+    while start != -1:
+        found.append(start)
+        start = text.find(needle, start + 1)
+    return found
+
+
+def test_no_comments_in_web_assets() -> None:
+    offenders = _web_comment_offenders()
+    assert not offenders, (
+        "Comments are banned in the workbench assets too (`<!-- -->`, `/* */`, `//`). Name the element, class or "
+        "function so it explains itself instead.\n" + "\n".join(offenders)
+    )
+
+
+def test_js_comment_scanner_ignores_strings() -> None:
+    assert js_comment_lines('const a = "// @reg X"; const b = `http://x`;') == []
+    assert js_comment_lines("const a = 1; // note\nlet b = 2 / 3; /* c */") == [1, 2]
+
+
 LAYERS: dict[str, int] = {
     "config": 0,
     "models": 1,
@@ -69,7 +128,9 @@ LAYERS: dict[str, int] = {
     "healer": 5,
     "pipeline": 6,
     "ablation": 7,
-    "cli": 8,
+    "runner": 8,
+    "webui": 9,
+    "cli": 10,
 }
 OFFLINE_ONLY = {"codegen", "verifier", "invariants", "healer_patch", "benchmark", "pipeline", "healer"}
 NETWORK = {"ember_client", "ledger"}
@@ -132,6 +193,23 @@ def test_compile_and_verify_layers_never_reach_the_network() -> None:
         "codegen/verifier/invariants/healer/pipeline/benchmark must stay free of model and budget plumbing: they "
         "receive an EmberClient-backed callable through PipelineDeps. Inject the dependency from cli.py instead.\n"
         + "\n".join(violations)
+    )
+
+
+PRODUCTION_TARGET_USERS = {"test_webui.py", "test_code_hygiene.py"}
+
+
+def test_fixture_crates_never_share_the_production_cargo_target() -> None:
+    offenders = []
+    for path in sorted((REPO / "tests").glob("*.py")):
+        text = path.read_text(encoding="utf-8")
+        if path.name not in PRODUCTION_TARGET_USERS and '"work" / "cargo_target"' in text:
+            offenders.append(str(path.relative_to(REPO)))
+    assert not offenders, (
+        "Tests that build fixture crates must use work/cargo_target_tests. Cargo hashes path crates relative to "
+        "their workspace, so a fixture `bme280` built into work/cargo_target gets the same artifact id as "
+        "generated_crates/bme280 and cargo then runs the stale fixture binary (613 real tests reported as 620).\n"
+        + "\n".join(offenders)
     )
 
 

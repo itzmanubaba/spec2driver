@@ -261,7 +261,7 @@ def test_write_workspace(tmp_path: Path) -> None:
 
 @pytest.fixture(scope="session")
 def cargo_target() -> Path:
-    path = REPO_ROOT / "work" / "cargo_target"
+    path = REPO_ROOT / "work" / "cargo_target_tests"
     path.mkdir(parents=True, exist_ok=True)
     return path
 
