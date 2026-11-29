@@ -330,3 +330,35 @@ async def test_cargo_stream_runs_real_tests_for_one_crate() -> None:
     lines = [e["line"] for e in events if e["type"] == "log"]
     assert lines[0].startswith("$ cargo test") and "-p" in lines[0]
     assert any(line.startswith("test result: ok") for line in lines)
+
+
+async def test_real_demo_runner_wiring_without_a_key(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from spec2driver.runner import run_demo
+
+    pdfs = REPO / "datasheets" / "pdfs"
+    if not (pdfs / "bme280.pdf").is_file():
+        pytest.skip("datasheet PDFs not fetched")
+    (tmp_path / "datasheets").mkdir()
+    (tmp_path / "datasheets" / "pdfs").symlink_to(pdfs)
+    shutil.copy(REPO / "datasheets" / "manifest.json", tmp_path / "datasheets" / "manifest.json")
+    attempts: list[Any] = []
+
+    def record(*args: Any, **kwargs: Any) -> Any:
+        attempts.append(args)
+        raise OSError("network disabled in tests")
+
+    monkeypatch.setattr(socket, "create_connection", record)
+    monkeypatch.setattr(socket.socket, "connect", record)
+    settings = Settings(repo_root=tmp_path, model_api_key=None, hard_cap_usd=8.50, ingest_mode="png",
+                        cargo_target_dir=tmp_path / "work" / "cargo_target")
+    events: list[tuple[Any, dict[str, Any]]] = []
+    result = await run_demo(settings, tmp_path, inject_fault=True, on_event=lambda e, s: events.append((e, s)))
+    assert attempts == []
+    assert sorted(o.chip_id for o in result.outcomes) == ["ads1115", "bme280", "ina219"]
+    assert not any(o.passed for o in result.outcomes)
+    assert all("MODEL_API_KEY" in (o.error or "") for o in result.outcomes)
+    assert events and {e.chip_id for e, _ in events} == {"ads1115", "bme280", "ina219"}
+    trace = tmp_path / "traces" / "trace.jsonl"
+    assert not trace.exists() or trace.read_text(encoding="utf-8") == ""
+    windows = json.loads((tmp_path / "traces" / "demo_runs.json").read_text(encoding="utf-8"))["windows"]
+    assert len(windows) == 1 and windows[0]["note"] == "spec2driver run --demo --inject-demo-fault"
