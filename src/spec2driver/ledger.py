@@ -15,34 +15,26 @@ trace over-count (never silently drop a billed call).
 
 from __future__ import annotations
 
+import fcntl
 import json
 import math
 import os
 import sqlite3
 import threading
-import time
 import uuid
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
 from spec2driver.config import DEFAULT_HARD_CAP_USD, LONG_CONTEXT_THRESHOLD
-from spec2driver.models import TraceRecord
-
-try:  # pragma: no cover - platform dependent
-    import fcntl
-except ImportError:  # pragma: no cover - Windows
-    fcntl = None  # type: ignore[assignment]
+from spec2driver.errors import BudgetExceededError
+from spec2driver.models import Effort, IngestMode, Stage, TraceRecord, TraceStatus
 
 PricingTier = Literal["standard_le_200k", "long_gt_200k"]
 
-# Stale reservations (left behind by a crashed process) are swept after this many seconds.
 STALE_RESERVATION_S = 3600.0
-
-
-class BudgetExceededError(RuntimeError):
-    """Raised before any API call that could push cumulative spend to or past the hard cap."""
 
 
 def compute_cost_usd(input_tokens: int, cached_tokens: int, output_tokens: int) -> float:
@@ -102,7 +94,6 @@ def summarize_records(records: Iterable[Mapping[str, Any]], hard_cap_usd: float)
         "hard_cap_usd": hard_cap_usd,
         "remaining_usd": max(0.0, hard_cap_usd - total),
         "by_stage": dict(sorted(by_stage.items())),
-        # SpendSummary-compatible aliases
         "total_calls": ok_calls + error_calls,
         "total_input_tokens": inp,
         "total_cached_tokens": cached,
@@ -111,7 +102,6 @@ def summarize_records(records: Iterable[Mapping[str, Any]], hard_cap_usd: float)
     }
 
 
-# One lock per resolved trace path, shared by every BudgetLedger instance in this process.
 _LOCKS: dict[str, threading.Lock] = {}
 _LOCKS_GUARD = threading.Lock()
 
@@ -175,10 +165,20 @@ class BudgetLedger:
         with self._lock:
             self._init_db()
 
+    @contextmanager
+    def _process_lock(self) -> Iterator[None]:
+        """Cross-process exclusive lock serializing schema creation and the WAL switch, which SQLite's
+        busy timeout does not cover when several processes open a fresh database at once."""
+        fd = os.open(self.db_path.with_name(self.db_path.name + ".lock"), os.O_RDWR | os.O_CREAT, 0o644)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            yield
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            os.close(fd)
+
     def _init_db(self) -> None:
-        # Switching a fresh database to WAL can report "database is locked" without honoring the busy
-        # timeout when several processes create it simultaneously, so retry briefly.
-        for attempt in range(100):
+        with self._process_lock():
             conn = self._connect()
             try:
                 if conn.execute("PRAGMA journal_mode").fetchone()[0].lower() != "wal":
@@ -192,15 +192,12 @@ class BudgetLedger:
                 )
                 self.backfilled_calls = self._backfill_from_trace(conn)
                 conn.execute("COMMIT")
-                return
-            except sqlite3.OperationalError as exc:
+            except BaseException:
                 if conn.in_transaction:
                     conn.execute("ROLLBACK")
-                if "locked" not in str(exc).lower() or attempt == 99:
-                    raise
+                raise
             finally:
                 conn.close()
-            time.sleep(0.05)
 
     def _backfill_from_trace(self, conn: sqlite3.Connection) -> int:
         """The append-only trace.jsonl is the durable source of truth: any call recorded there but missing
@@ -230,8 +227,6 @@ class BudgetLedger:
             added += 1
         return added
 
-    # ------------------------------------------------------------------ internals
-
     def _connect(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self.db_path, timeout=30.0, isolation_level=None)
         conn.execute("PRAGMA busy_timeout=30000")
@@ -250,20 +245,16 @@ class BudgetLedger:
         data = (line + "\n").encode("utf-8")
         fd = os.open(self.trace_path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
         try:
-            if fcntl is not None:
-                fcntl.flock(fd, fcntl.LOCK_EX)
+            fcntl.flock(fd, fcntl.LOCK_EX)
             try:
-                written = os.write(fd, data)
-                if written != len(data):  # pragma: no cover - essentially impossible for small lines
-                    raise OSError(f"short write to {self.trace_path}: {written}/{len(data)} bytes")
+                view = memoryview(data)
+                while view:
+                    view = view[os.write(fd, view):]
                 os.fsync(fd)
             finally:
-                if fcntl is not None:
-                    fcntl.flock(fd, fcntl.LOCK_UN)
+                fcntl.flock(fd, fcntl.LOCK_UN)
         finally:
             os.close(fd)
-
-    # ------------------------------------------------------------------ public API
 
     def reserve_budget(self, *, chip_id: str, stage: str, estimated_cost_usd: float) -> str:
         """Atomically reserve ``estimated_cost_usd``; returns a reservation id (also the call id).
@@ -303,10 +294,10 @@ class BudgetLedger:
         reservation_id: str,
         *,
         chip_id: str,
-        stage: str,
+        stage: Stage,
         model: str,
-        reasoning_effort: str,
-        ingest_mode: str,
+        reasoning_effort: Effort,
+        ingest_mode: IngestMode,
         pages: Iterable[int],
         preflight_input_tokens: int,
         input_tokens: int,
@@ -314,7 +305,7 @@ class BudgetLedger:
         output_tokens: int,
         reasoning_tokens: int,
         latency_ms: int,
-        status: str,
+        status: TraceStatus,
         prompt_preview: str,
         response_preview: str,
     ) -> TraceRecord:
@@ -324,15 +315,14 @@ class BudgetLedger:
         output_tokens = max(0, int(output_tokens))
         reasoning_tokens = max(0, int(reasoning_tokens))
         cost = compute_cost_usd(input_tokens, cached_tokens, output_tokens)
-        # Validate everything BEFORE touching the database (cumulative filled in below).
         record = TraceRecord(
             timestamp_utc=utc_now_iso(),
             call_id=reservation_id,
             chip_id=chip_id,
-            stage=stage,  # type: ignore[arg-type]
+            stage=stage,
             model=model,
-            reasoning_effort=reasoning_effort,  # type: ignore[arg-type]
-            ingest_mode=ingest_mode,  # type: ignore[arg-type]
+            reasoning_effort=reasoning_effort,
+            ingest_mode=ingest_mode,
             pages=list(pages),
             preflight_input_tokens=max(0, int(preflight_input_tokens)),
             input_tokens=input_tokens,
@@ -343,7 +333,7 @@ class BudgetLedger:
             cost_usd=cost,
             cumulative_spend_usd=0.0,
             latency_ms=max(0, int(latency_ms)),
-            status=status,  # type: ignore[arg-type]
+            status=status,
             prompt_preview=prompt_preview,
             response_preview=response_preview,
         )
@@ -377,8 +367,6 @@ class BudgetLedger:
                     record = TraceRecord.model_validate(
                         {**record.model_dump(), "cumulative_spend_usd": self._spent(conn)}
                     )
-                    # Append while still holding the SQLite write lock: global trace ordering, and
-                    # if the append fails we roll back (reservation stays held = conservative).
                     self._append_trace_line(json.dumps(record.model_dump(mode="json"), ensure_ascii=False))
                     conn.execute("COMMIT")
                 except BaseException:

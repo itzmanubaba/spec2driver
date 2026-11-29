@@ -61,7 +61,7 @@ def test_render_png_grayscale_and_dpi(pdf):
     gray150 = pdf_tools.render_page_png_bytes(pdf, 5)
     assert gray150.startswith(PNG_MAGIC)
     pix = _pixmap(gray150)
-    assert pix.n == 1  # single gray channel
+    assert pix.n == 1
     assert pix.width == round(612 * 150 / 72)
     rgb = _pixmap(pdf_tools.render_page_png_bytes(pdf, 5, grayscale=False))
     assert rgb.n == 3

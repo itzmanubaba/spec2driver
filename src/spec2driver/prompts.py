@@ -38,8 +38,6 @@ def estimate_tokens(text: str) -> int:
     return len(text) // 4
 
 
-# --------------------------------------------------------------------------- shared static rule text
-
 _PAGE_LABEL_RULES = """\
 PAGE CITATION RULES
 - Every attached page is labelled by the caller. In image mode each image is preceded by a text block "Page N:".
@@ -150,7 +148,6 @@ OUTPUT RULES
 - Prefer omission over fabrication: a missing register is repaired later, an invented one corrupts the driver.
 """
 
-# --------------------------------------------------------------------------- gold worked examples
 
 _EXAMPLE_SENSOR_INPUT = """\
 Worked example A (I2C sensor with 8-bit registers). Caller metadata: chip_id "example_thermo", part_number "XT-100",
@@ -344,9 +341,6 @@ def _compact(obj: Any) -> str:
     return json.dumps(obj, separators=(",", ":"), ensure_ascii=True)
 
 
-# --------------------------------------------------------------------------- static prefixes
-
-
 @cache
 def extraction_prefix_text() -> str:
     parts = [
@@ -491,13 +485,9 @@ def prefix_fingerprints() -> dict[str, str]:
 
 
 def __getattr__(name: str) -> Any:
-    # `prompts.PREFIX_SHA256` -> {"triage": ..., "extract": ..., "repair": ...}, computed lazily on first access.
     if name == "PREFIX_SHA256":
         return dict(prefix_fingerprints())
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-
-
-# --------------------------------------------------------------------------- dynamic user messages
 
 
 def _page_list(pages: Sequence[int]) -> str:

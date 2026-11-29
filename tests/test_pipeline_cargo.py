@@ -65,7 +65,6 @@ async def test_incremental_runs_into_existing_workspace(tmp_path: Path) -> None:
 
     first = await run_pipeline([_job("bme280")], deps=deps, cargo_concurrency=1)
     assert first[0].passed, first[0].error
-    # Second run adds a chip that is NOT yet a workspace member: must verify in staging, not under the workspace.
     second = await run_pipeline([_job("ina219")], deps=deps, cargo_concurrency=1)
     assert second[0].passed, second[0].error
 
@@ -86,7 +85,7 @@ async def test_incremental_runs_into_existing_workspace(tmp_path: Path) -> None:
 @pytest.mark.skipif(shutil.which("cargo") is None, reason="cargo not installed")
 async def test_failing_chip_isolated_from_workspace(tmp_path: Path) -> None:
     bad = _load("ina219").model_dump()
-    bad["registers"][0]["fields"][1]["msb"] = 15  # overlap rst [15] -> Gate 1a failure
+    bad["registers"][0]["fields"][1]["msb"] = 15
     irs = {"bme280": _load("bme280"), "ina219": RegisterMapIR.model_validate(bad)}
     out = await run_pipeline([_job("bme280"), _job("ina219")], deps=_deps(tmp_path, irs), cargo_concurrency=2)
     by = {o.chip_id: o for o in out}

@@ -26,7 +26,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-import httpx
+import httpx2
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TEMPLATE = REPO_ROOT / "datasheets" / "manifest.template.json"
@@ -77,7 +77,7 @@ def validate_pdf(path: Path) -> int:
         head = fh.read(1024)
     if not head.lstrip(b"\r\n\t \x00").startswith(b"%PDF-"):
         raise PdfValidationError("file does not start with %PDF- (likely an HTML bot wall or error page)")
-    import pymupdf  # PyMuPDF; imported lazily so --help works without it
+    import pymupdf
 
     try:
         with pymupdf.open(str(path), filetype="pdf") as doc:
@@ -86,14 +86,14 @@ def validate_pdf(path: Path) -> int:
             pages = int(doc.page_count)
     except PdfValidationError:
         raise
-    except Exception as exc:  # PyMuPDF raises several exception types for corrupt files
+    except Exception as exc:
         raise PdfValidationError(f"PyMuPDF could not open file: {exc}") from exc
     if pages < 1:
         raise PdfValidationError("PDF has zero pages")
     return pages
 
 
-async def download_once(client: httpx.AsyncClient, url: str, dest: Path) -> None:
+async def download_once(client: httpx2.AsyncClient, url: str, dest: Path) -> None:
     """Stream `url` into a temp file next to `dest`, validate it, then atomically move it into place."""
     fd, tmp_name = tempfile.mkstemp(prefix=f".{dest.stem}.", suffix=".part", dir=dest.parent)
     tmp = Path(tmp_name)
@@ -114,7 +114,7 @@ async def download_once(client: httpx.AsyncClient, url: str, dest: Path) -> None
 
 
 async def fetch_chip(
-    client: httpx.AsyncClient,
+    client: httpx2.AsyncClient,
     sem: asyncio.Semaphore,
     chip_id: str,
     source: dict[str, Any] | None,
@@ -159,14 +159,13 @@ async def fetch_chip(
             for attempt in range(1, retries + 1):
                 try:
                     await download_once(client, url, dest)
-                except (httpx.HTTPError, PdfValidationError, OSError) as exc:
+                except (httpx2.HTTPError, PdfValidationError, OSError) as exc:
                     msg = f"{url} attempt {attempt}: {type(exc).__name__}: {exc}"
                     result.errors.append(msg[:300])
-                    is_http_status = isinstance(exc, httpx.HTTPStatusError)
                     if isinstance(exc, PdfValidationError) or (
-                        is_http_status and exc.response.status_code in (401, 403, 404, 410)
+                        isinstance(exc, httpx2.HTTPStatusError) and exc.response.status_code in (401, 403, 404, 410)
                     ):
-                        break  # deterministic failure; try the next fallback URL
+                        break
                     await asyncio.sleep(1.5 * attempt)
                     continue
                 result.status = "ok"
@@ -190,7 +189,7 @@ def load_previous_manifest(path: Path) -> dict[str, dict[str, Any]]:
 
 def build_entry(chip: dict[str, Any], res: FetchResult | None, prev: dict[str, Any] | None) -> dict[str, Any]:
     entry = dict(chip)
-    if res is None:  # chip not selected by --chips: carry forward previous result if any
+    if res is None:
         prev = prev or {}
         for key in ("url", "sha256", "page_count", "file_size_bytes", "pdf_path", "status"):
             entry[key] = prev.get(key)
@@ -234,8 +233,8 @@ async def run(args: argparse.Namespace) -> int:
             return 2
 
     sem = asyncio.Semaphore(args.concurrency)
-    timeout = httpx.Timeout(args.timeout, connect=20.0)
-    async with httpx.AsyncClient(headers=HEADERS, follow_redirects=True, timeout=timeout) as client:
+    timeout = httpx2.Timeout(args.timeout, connect=20.0)
+    async with httpx2.AsyncClient(headers=HEADERS, follow_redirects=True, timeout=timeout) as client:
         tasks = {
             c["chip_id"]: fetch_chip(
                 client,

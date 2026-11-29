@@ -9,6 +9,11 @@
       "start_utc": "2026-11-28T16:19:30.795Z",
       "end_utc": "2026-11-28T16:20:54.706Z",
       "note": "spec2driver run --demo"
+    },
+    {
+      "start_utc": "2026-11-29T14:09:01.052Z",
+      "end_utc": "2026-11-29T14:10:33.256Z",
+      "note": "spec2driver run --demo --inject-demo-fault"
     }
   ]
 }

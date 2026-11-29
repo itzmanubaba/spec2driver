@@ -71,7 +71,6 @@ def test_ground_truth_passes(repo_root, chip: str) -> None:
     assert check_ir(ir) == []
 
 
-# (code, violating mutation, a nearby legal mutation that must NOT trigger the code)
 CASES: list[tuple[str, Mutator, Mutator]] = [
     ("duplicate_address",
      lambda d: _regs(d).append(_reg("CTRL2", "0xF4")),
@@ -196,6 +195,5 @@ def test_multiple_violations_are_all_reported() -> None:
 
 
 def test_spi_bit7_addresses_are_legal_without_alias() -> None:
-    # BME280-style SPI: datasheet addresses have bit 7 set; the R/W flag replaces it on the wire.
     data = _mutated(lambda d: d["bus"].update(protocol="spi", i2c_addresses=[], spi_read_mask="0x80"))
     assert _codes(data) == []

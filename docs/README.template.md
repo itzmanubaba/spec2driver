@@ -153,7 +153,7 @@ python scripts/check_budget.py
 python scripts/render_readme.py    # re-render this README from the artifacts
 ```
 
-The offline test suite (`pytest -q`) never calls the model API.
+spec2driver is a live system: every compile request (`smoke`, `run`, `ablation`) calls `muse-ember-1.0` and is billed through `EmberClient` → `BudgetLedger` (pre-flight token count, reservation, exact-usage commit, append-only `traces/trace.jsonl`). There is no cached or mock mode for the product path. The quality gates (`pytest -q`, `ruff check`, `mypy src scripts`, `cargo test`) are the deterministic verification layer: they check the code and the generated crates and make no model call. See [docs/FEATURE_MAP.md](docs/FEATURE_MAP.md).
 
 ## Repository layout
 
@@ -168,7 +168,7 @@ generated_crates_failed/ chips that failed after 2 repair retries
 traces/                 trace.jsonl (every API call), benchmark_report.json
 scripts/                check_budget.py, render_readme.py, crosscheck_ground_truth.py
 docs/                   README.template.md, INTERFACES.md
-tests/                  offline pytest suite
+tests/                  deterministic gates: unit, property-based (Hypothesis), architecture and hygiene
 ```
 
 ## Honest limitations

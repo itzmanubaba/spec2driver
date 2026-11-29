@@ -44,7 +44,6 @@ def _fld(name: str, msb: int, lsb: int, access: str = "RW") -> dict[str, Any]:
 
 
 SYNTHETIC: dict[str, dict[str, Any]] = {
-    # SPI, 16-bit register addresses, keyword field names, mixed 8/16/32-bit registers, chip id + init.
     "spi16": {
         "chip_id": "spi16", "part_number": "SPI16", "vendor": "Synthetic",
         "bus": {"protocol": "spi", "i2c_addresses": [], "spi_read_mask": "0x80", "address_bits": 16,
@@ -65,7 +64,6 @@ SYNTHETIC: dict[str, dict[str, Any]] = {
             {"op": "read_expect", "register_address": "0x0200", "value": "0x0000", "source_page": 2},
         ],
     },
-    # I2C, little-endian 16/32-bit registers.
     "le_mixed": {
         "chip_id": "le_mixed", "part_number": "LE1", "vendor": "Synthetic",
         "bus": {"protocol": "i2c", "i2c_addresses": ["0x48"], "spi_read_mask": None, "address_bits": 8,
@@ -80,7 +78,6 @@ SYNTHETIC: dict[str, dict[str, Any]] = {
         ],
         "init_sequence": [{"op": "write", "register_address": "0x01", "value": "0x0301", "source_page": 1}],
     },
-    # I2C with 16-bit addresses, read-only registers only, no chip id, no init: minimal test surface.
     "ro_only": {
         "chip_id": "ro_only", "part_number": "RO1", "vendor": "Synthetic",
         "bus": {"protocol": "i2c", "i2c_addresses": ["0x20"], "spi_read_mask": None, "address_bits": 16,
@@ -89,7 +86,6 @@ SYNTHETIC: dict[str, dict[str, Any]] = {
         "registers": [_reg("TEMP", "0x1000", 16, "RO"), _reg("FLAGS", "0x1002", 8, "RO", "0x00", [_fld("a", 0, 0, "RO")])],
         "init_sequence": [],
     },
-    # SPI with a single write-only register and default read mask.
     "spi8_wo": {
         "chip_id": "spi8_wo", "part_number": "SPI8", "vendor": "Synthetic",
         "bus": {"protocol": "spi", "i2c_addresses": [], "spi_read_mask": None, "address_bits": 8,
@@ -110,9 +106,6 @@ ALL_IRS = ["bme280", "ina219", *SYNTHETIC]
 
 def _ir(name: str) -> RegisterMapIR:
     return _gt(name) if name in ("bme280", "ina219") else _synthetic(name)
-
-
-# --------------------------------------------------------------------------- sanitizers
 
 
 @pytest.mark.parametrize(
@@ -151,9 +144,6 @@ def test_pascal_case() -> None:
     assert pascal_case("SELF") == "SelfReg"
 
 
-# --------------------------------------------------------------------------- rendering (no cargo)
-
-
 @pytest.mark.parametrize("name", ALL_IRS)
 def test_generation_is_byte_deterministic(tmp_path: Path, name: str) -> None:
     ir = _ir(name)
@@ -166,7 +156,6 @@ def test_generation_is_byte_deterministic(tmp_path: Path, name: str) -> None:
     for rel in files_a:
         assert (a / rel).read_bytes() == (b / rel).read_bytes(), rel
         assert str(tmp_path) not in (a / rel).read_text(encoding="utf-8")
-    # Re-generation into the same directory leaves files untouched (no needless cargo rebuilds).
     mtimes = {rel: (a / rel).stat().st_mtime_ns for rel in files_a}
     generate_crate(ir, a)
     assert mtimes == {rel: (a / rel).stat().st_mtime_ns for rel in files_a}
@@ -181,7 +170,6 @@ def test_no_std_sources(name: str) -> None:
         assert "vec!" not in files[rel]
     assert "#![cfg_attr(not(test), no_std)]" in files["src/lib.rs"]
     sim = files["tests/bus_sim.rs"]
-    # Every mock that is created is checked with done().
     assert sim.count("Mock::new(") == sim.count(".done()")
 
 
@@ -203,12 +191,9 @@ def test_crate_manifest() -> None:
 
 def test_access_modes_drive_generated_api() -> None:
     lib = render_crate(_gt("bme280"))["src/lib.rs"]
-    # RO: read only.
     assert "pub fn read_id(" in lib and "pub fn write_id(" not in lib
     assert "pub fn read_press_msb(" in lib and "pub fn write_press_msb(" not in lib
-    # WO: write only.
     assert "pub fn write_reset(" in lib and "pub fn read_reset(" not in lib
-    # RW: both.
     assert "pub fn read_ctrl_meas(" in lib and "pub fn write_ctrl_meas(" in lib
     assert "pub fn verify_chip_id(" in lib and "pub const DEFAULT_I2C_ADDR: u8 = 0x76;" in lib
 
@@ -216,10 +201,8 @@ def test_access_modes_drive_generated_api() -> None:
     assert "#[repr(u8)]" in regs
     assert "pub struct CtrlMeasBits(pub u8);" in regs
     assert "pub const fn with_osrs_t(self, val: u8) -> Self" in regs
-    # RO register bitfields expose getters but no setters.
     assert "pub const fn measuring(self) -> u8" in regs
     assert "pub const fn with_measuring(" not in regs
-    # WO register bitfields expose setters but no getters.
     assert "pub const fn with_reset(" in regs
     assert "pub const fn reset(self)" not in regs
 
@@ -236,12 +219,10 @@ def test_spi16_and_little_endian_wire_bytes() -> None:
     spi = render_crate(_synthetic("spi16"))
     assert "#[repr(u16)]" in spi["src/regs.rs"]
     assert "pub const SPI_READ_MASK: u8 = 0x80;" in spi["src/lib.rs"]
-    # 16-bit address 0x0102 read: MSB first with the read flag; 0x0300 write: flag cleared.
     assert "Transaction::write_vec(vec![0x81, 0x02])" in spi["tests/bus_sim.rs"]
     assert "Transaction::write_vec(vec![0x03, 0x00, 0x5A])" in spi["tests/bus_sim.rs"]
     assert "Transaction::write_vec(vec![0x04, 0x00, 0x12, 0x34, 0x56, 0x78])" in spi["tests/bus_sim.rs"]
     assert "transaction_start()" in spi["tests/bus_sim.rs"]
-    # Keyword field names are escaped.
     assert "pub const fn type_(self) -> u16" in spi["src/regs.rs"]
     assert "pub const fn with_match_(self, val: u16)" in spi["src/regs.rs"]
 
@@ -278,9 +259,6 @@ def test_write_workspace(tmp_path: Path) -> None:
     assert text.count('"ina219"') == 1
 
 
-# --------------------------------------------------------------------------- real cargo (Gate 1b + 2)
-
-
 @pytest.fixture(scope="session")
 def cargo_target() -> Path:
     path = REPO_ROOT / "work" / "cargo_target"
@@ -315,7 +293,7 @@ def test_averify_chip_with_semaphore(tmp_path: Path, cargo_target: Path) -> None
 
 def test_gate1a_failure_stops_before_codegen(tmp_path: Path) -> None:
     data = json.loads(_gt("bme280").model_dump_json())
-    data["registers"].append(dict(data["registers"][-1]))  # duplicate HUM_LSB
+    data["registers"].append(dict(data["registers"][-1]))
     ir = RegisterMapIR.model_validate(data)
     report = verify_chip("bme280", ir, tmp_path / "bme280", cargo_target_dir=tmp_path / "target")
     assert not report.gate1a_pass and not report.gate1b_pass and not report.gate2_pass
@@ -354,15 +332,12 @@ def test_verifier_flags_warnings_and_maps_to_register(tmp_path: Path, cargo_targ
     assert warn and warn[0].gate == "gate1b"
     assert warn[0].error_text.startswith("[rustc warning]")
     assert (warn[0].register_name, warn[0].source_page) == ("CTRL_MEAS", 29)
-    # The same diagnostic replayed by later cargo invocations is reported once.
     assert len(warn) == 1
 
 
 @pytest.mark.cargo
 @needs_cargo
 def test_verifier_maps_bus_sim_failures(tmp_path: Path, cargo_target: Path, monkeypatch) -> None:
-    # Corrupt the expected wire bytes of the init sequence's ctrl_meas write (step 2, p.29), and make a
-    # regs.rs bitfield unit test for CONFIG fail at runtime.
     edits = {
         "tests/bus_sim.rs": ("Transaction::write(0x76, vec![0xF4, 0x27])", "Transaction::write(0x76, vec![0xF4, 0x28])"),
         "src/regs.rs": ("assert_eq!(set.raw(), ConfigBits::T_SB_MASK);", "assert_eq!(set.raw(), 0x01);"),

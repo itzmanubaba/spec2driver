@@ -87,7 +87,6 @@ async def test_pdf_mode_sends_one_slice_per_window(pdf, tmp_path):
 
 
 async def test_context_budget_error_halves_window(pdf, tmp_path):
-    # 12 pages * 20k = 240k > 195k -> split to 6-page windows (120k).
     client = FakeEmberClient(truthful, tokens_per_page=20_000)
     result = await run(client, pdf, tmp_path)
     assert sorted(c["pages"] for c in client.rejected) == [list(range(1, 13)), list(range(13, 25))]

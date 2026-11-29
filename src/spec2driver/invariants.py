@@ -15,7 +15,6 @@ I2C_MIN_ADDR = 0x08
 I2C_MAX_ADDR = 0x77
 DEFAULT_SPI_READ_MASK = 0x80
 
-# Field access must be no more permissive than its register's access.
 _ALLOWED_FIELD_ACCESS = {"RO": {"RO"}, "WO": {"WO"}, "RW": {"RO", "WO", "RW"}}
 
 
@@ -151,8 +150,6 @@ def _check_bus(ir: RegisterMapIR) -> list[VerificationFailure]:
     if mask == 0:
         out.append(_fail("spi_read_mask_zero", "spi_read_mask is 0x00, so reads and writes are indistinguishable"))
         return out
-    # The R/W flag is applied to the first (most significant) address byte. Two registers whose
-    # addresses differ only in those flag bits would alias on the wire.
     shift = bus.address_bits - 8
     wire: dict[int, Register] = {}
     for reg in ir.registers:

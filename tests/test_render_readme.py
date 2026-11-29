@@ -164,7 +164,7 @@ def test_full_render_numbers_match_inputs(root: Path) -> None:
     assert "{{" not in text
     assert "2 real semiconductor datasheets, 140 PDF pages" in text
     total = sum(t["cost_usd"] for t in TRACE)
-    assert f"${total:.4f}" in text  # 0.2563
+    assert f"${total:.4f}" in text
     assert "2026-11-28T12:34:56Z" in text
 
     a = _row(text, "`chipa`")
@@ -195,19 +195,17 @@ def test_full_render_numbers_match_inputs(root: Path) -> None:
 
 
 def test_render_is_deterministic_and_check_mode(root: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    assert rr.main(["--root", str(root), "--check"]) == 1  # README missing → stale
+    assert rr.main(["--root", str(root), "--check"]) == 1
     assert rr.main(["--root", str(root)]) == 0
     first = (root / "README.md").read_text(encoding="utf-8")
     assert rr.main(["--root", str(root), "--check"]) == 0
     assert rr.main(["--root", str(root)]) == 0
     assert (root / "README.md").read_text(encoding="utf-8") == first
 
-    # New trace record → README stale.
     with (root / "traces" / "trace.jsonl").open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(_trace("t6", "chipa", "repair", "xhigh", 1000, 0, 100, 0.01)) + "\n")
     assert rr.main(["--root", str(root), "--check"]) == 1
     assert "stale" in capsys.readouterr().err
-    # --check never writes.
     assert (root / "README.md").read_text(encoding="utf-8") == first
 
 
@@ -252,7 +250,6 @@ def test_allow_missing_renders_na(root: Path) -> None:
     assert "{{" not in text
     assert "140 PDF pages, compiled into `#![no_std]` unit-tested Rust drivers for $n/a" in text
     assert "### Spend by stage\n\nn/a\n" in text
-    # Report-derived numbers still come from the real report.
     assert "**0.842**" in text
 
 
@@ -270,7 +267,6 @@ def test_unresolved_placeholder_is_error(root: Path) -> None:
     tpl.write_text(tpl.read_text(encoding="utf-8") + "\n{{spend.not_a_real_key}} {{table:bogus}}\n", encoding="utf-8")
     with pytest.raises(rr.RenderError, match=r"spend\.not_a_real_key.*table:bogus"):
         rr.render(root)
-    # Even with --allow-missing, unknown keys from present artifacts are errors.
     assert rr.main(["--root", str(root), "--allow-missing"]) == 1
     assert not (root / "README.md").exists()
 

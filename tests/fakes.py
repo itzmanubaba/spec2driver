@@ -57,8 +57,8 @@ class FakeEmberClient:
         self.tokens_per_page = tokens_per_page
         self.max_input_tokens = max_input_tokens
         self.return_text_only = return_text_only
-        self.calls: list[dict[str, Any]] = []  # accepted calls (passed pre-flight)
-        self.rejected: list[dict[str, Any]] = []  # calls rejected with ContextBudgetError
+        self.calls: list[dict[str, Any]] = []
+        self.rejected: list[dict[str, Any]] = []
         self.in_flight = 0
         self.max_in_flight = 0
         self._ids = itertools.count(1)
@@ -113,7 +113,7 @@ class FakeEmberClient:
         self.in_flight += 1
         self.max_in_flight = max(self.max_in_flight, self.in_flight)
         try:
-            await asyncio.sleep(0)  # let siblings interleave, like real network I/O
+            await asyncio.sleep(0)
             result = self.responder(call)
         finally:
             self.in_flight -= 1
@@ -134,8 +134,6 @@ class FakeEmberClient:
             preflight_input_tokens=preflight,
         )
 
-
-# --------------------------------------------------------------------------- synthetic datasheet PDFs
 
 FILLER = "Typical performance characteristics. Supply current versus temperature graph."
 

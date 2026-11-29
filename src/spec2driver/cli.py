@@ -4,7 +4,7 @@ Every command resolves paths from a configurable repo root (hidden global `--roo
 `SPEC2DRIVER_ROOT` env var, else `config.REPO_ROOT`) so tests can run against tmp dirs.
 
 Wave 2/3 modules (pdf_tools, prompts, triage, extract, codegen, verifier, ...) are imported lazily
-inside the commands that need them, so offline commands (`budget`, `bench`, `verify`,
+inside the commands that need them, so the local commands that make no model call (`budget`, `bench`, `verify`,
 `demo-reset`, `--help`) work without them.
 
 All Meta Model API traffic goes through `EmberClient` + `BudgetLedger`; this module never talks to
@@ -31,7 +31,7 @@ from typing import Annotated, Any
 
 import typer
 from pydantic import ValidationError
-from rich.console import Console
+from rich.console import Console, JustifyMethod
 from rich.table import Table
 
 from spec2driver import config
@@ -52,7 +52,6 @@ DEFAULT_MANIFEST = Path("datasheets/manifest.json")
 DEFAULT_WORKSPACE = Path("generated_crates")
 BUDGET_STAGES = ("smoke", "triage", "extract", "repair", "ablation_baseline")
 
-# BME280 modality-probe expectations (spec 02 §2): register name -> address.
 BME280_PROBE_REGISTERS = {"id": 0xD0, "reset": 0xE0, "ctrl_hum": 0xF2, "status": 0xF3, "ctrl_meas": 0xF4,
                           "config": 0xF5}
 PROBE_SCHEMA: dict[str, Any] = {
@@ -80,9 +79,6 @@ PROBE_PREFIX = (
     "every register you can see with its name, hex address (e.g. \"0xD0\") and hex reset value (or null). "
     "Respond with JSON matching the provided schema only."
 )
-
-
-# --------------------------------------------------------------------------- root / settings
 
 
 @dataclass
@@ -124,12 +120,9 @@ def _require_api_key(settings: Any) -> None:
     if not settings.has_api_key:
         raise _fail(
             "MODEL_API_KEY (or MUSE_API_KEY) is not set in the environment or <repo>/.env — refusing to start a "
-            "live run. Offline commands (verify, bench, budget, demo-reset) do not need a key.",
+            "live run. Every compile request (smoke, run, ablation) is a billed muse-ember-1.0 call; only the local inspection commands (verify, bench, budget, demo-reset) run without a key.",
             code=2,
         )
-
-
-# --------------------------------------------------------------------------- trace helpers
 
 
 def load_trace_records(path: Path) -> tuple[list[dict[str, Any]], list[str]]:
@@ -172,9 +165,6 @@ def _chip_cost_fn(db_path: Path, since_utc: str | None = None) -> Callable[[str]
         return float(row[0] if row else 0.0)
 
     return chip_cost
-
-
-# --------------------------------------------------------------------------- manifest
 
 
 @dataclass
@@ -251,9 +241,6 @@ def select_chips(
     return sel
 
 
-# --------------------------------------------------------------------------- production deps
-
-
 def _gate1b_members(crates_dir: Path, work_dir: Path) -> set[str]:
     """Chips already in `crates_dir` whose checkpointed verify report passed (Gate 1b at minimum)."""
     members: set[str] = set()
@@ -325,7 +312,6 @@ def build_deps(
         return await fn(job, *args)
 
     def write_workspace(ws_dir: Path, members: list[str]) -> None:
-        # Merge with previously-passing crates so a partial run (--chips / smoke) never drops members.
         merged = sorted(set(members) | _gate1b_members(ws_dir, work_dir))
         codegen.write_workspace(ws_dir, merged)
 
@@ -408,12 +394,9 @@ def _print_spend(summary: dict[str, Any]) -> None:
     )
 
 
-# --------------------------------------------------------------------------- smoke
-
-
 def _probe_pages(pdf_path: Path, n: int = 4) -> list[int]:
     """Pick the BME280 register-map slice locally (zero tokens) by scoring page text for register names."""
-    import fitz  # pymupdf
+    import fitz
 
     needles = [*BME280_PROBE_REGISTERS, "0xd0", "0xe0", "0xf2", "0xf3", "0xf4", "0xf5", "memory map"]
     with fitz.open(pdf_path) as doc:
@@ -517,9 +500,6 @@ def smoke(
     raise typer.Exit(_print_outcomes(outcomes))
 
 
-# --------------------------------------------------------------------------- run
-
-
 @app.command()
 def run(
     ctx: typer.Context,
@@ -567,9 +547,6 @@ def run(
                                + (" --inject-demo-fault" if inject_demo_fault else ""))
     _print_spend(summary)
     raise typer.Exit(_print_outcomes(outcomes))
-
-
-# --------------------------------------------------------------------------- verify
 
 
 @dataclass
@@ -658,7 +635,6 @@ def parse_cargo_test_output(text: str, members: list[str]) -> dict[str, CrateTes
     return results
 
 
-
 def _workspace_members(ws_dir: Path) -> list[str]:
     try:
         data = tomllib.loads((ws_dir / "Cargo.toml").read_text(encoding="utf-8"))
@@ -682,7 +658,7 @@ def verify(
     ctx: typer.Context,
     workspace: Annotated[Path, typer.Option("--workspace", help="Cargo workspace directory.")] = DEFAULT_WORKSPACE,
 ) -> None:
-    """Run `cargo test --workspace` offline and print a per-crate pass/fail table."""
+    """Run `cargo test --workspace` locally (no model call) and print a per-crate pass/fail table."""
     root = _root(ctx)
     ws = workspace if workspace.is_absolute() else root / workspace
     manifest = ws / "Cargo.toml"
@@ -695,7 +671,6 @@ def verify(
     cmd = ["cargo", "test", "--workspace", "--no-fail-fast", "--manifest-path", str(manifest)]
     console.print(f"[dim]$ {' '.join(cmd)}[/dim]")
     try:
-        # Merge stderr into stdout: cargo prints "Running <target>" on stderr and results on stdout.
         proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env,
                               check=False)
     except FileNotFoundError as exc:
@@ -704,9 +679,10 @@ def verify(
     results = parse_cargo_test_output(output, members)
 
     table = Table(title=f"cargo test --workspace · {ws}")
-    for col, justify in (("Crate", "left"), ("Status", "center"), ("Passed", "right"), ("Failed", "right"),
-                         ("Failing targets", "left")):
-        table.add_column(col, justify=justify)  # type: ignore[arg-type]
+    columns: tuple[tuple[str, JustifyMethod], ...] = (("Crate", "left"), ("Status", "center"), ("Passed", "right"), ("Failed", "right"),
+                         ("Failing targets", "left"))
+    for col, justify in columns:
+        table.add_column(col, justify=justify)
     style = {"PASS": "bold green", "FAIL": "bold red", "COMPILE ERROR": "bold red", "NOT RUN": "yellow"}
     for name in sorted(results):
         r = results[name]
@@ -721,9 +697,6 @@ def verify(
         tail = "\n".join(output.strip().splitlines()[-15:])
         err_console.print(f"[dim]{tail}[/dim]")
     raise typer.Exit(0 if proc.returncode == 0 else 1)
-
-
-# --------------------------------------------------------------------------- bench
 
 
 def _read_json(path: Path) -> Any:
@@ -841,9 +814,6 @@ def bench(ctx: typer.Context) -> None:
     console.print(f"wrote {out_path}")
 
 
-# --------------------------------------------------------------------------- ablation
-
-
 ABLATION_CHIPS = "bme280,ina219,ads1115,mpu6050,mcp23017"
 
 
@@ -919,9 +889,6 @@ def ablation(
                   f"{a.cascade_register_f1:.3f}; bitfield F1 {a.baseline_bitfield_f1:.3f} vs {a.cascade_bitfield_f1:.3f}")
 
 
-# --------------------------------------------------------------------------- budget
-
-
 @app.command()
 def budget(
     ctx: typer.Context,
@@ -983,9 +950,6 @@ def budget(
     raise typer.Exit(status)
 
 
-# --------------------------------------------------------------------------- demo-reset
-
-
 def _load_demo_reset_module(root: Path) -> Any:
     candidates = [Path(__file__).resolve().parents[2] / "scripts" / "demo_reset.py",
                   root / "scripts" / "demo_reset.py"]
@@ -1016,9 +980,9 @@ def demo_reset(
         console.print(f"{'would delete' if dry_run else 'deleted'}: {p}")
 
 
-def main() -> None:  # pragma: no cover
+def main() -> None:
     app()
 
 
-if __name__ == "__main__":  # pragma: no cover
+if __name__ == "__main__":
     main()

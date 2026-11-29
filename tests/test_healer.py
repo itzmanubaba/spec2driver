@@ -8,12 +8,9 @@ from typing import Any
 import pytest
 
 from spec2driver import config
+from spec2driver.errors import BudgetExceededError, EmberAPIError
 from spec2driver.healer import heal_chip, heal_chip_detailed, inject_demo_fault
 from spec2driver.models import RegisterMapIR, VerificationFailure, VerifyReport, load_schema
-
-
-class BudgetExceededError(RuntimeError):
-    pass
 
 
 class FakeResp:
@@ -95,7 +92,7 @@ def good_ir(sample_ir_dict: dict[str, Any]) -> RegisterMapIR:
 @pytest.fixture
 def broken_ir(sample_ir_dict: dict[str, Any]) -> RegisterMapIR:
     d = copy.deepcopy(sample_ir_dict)
-    d["registers"][1]["fields"][0]["lsb"] = 3  # osrs_t [7:3] overlaps osrs_p [4:2]
+    d["registers"][1]["fields"][0]["lsb"] = 3
     return RegisterMapIR.model_validate(d)
 
 
@@ -155,7 +152,7 @@ async def test_exhaust_retries(broken_ir):
         render_png=fake_render, build_repair_prefix=prefix, build_repair_user_message=user_msg,
     )
     assert not report.all_passed and report.repair_attempts == 2 and report.healed_on_attempt is None
-    assert len(client.calls) == 2  # max_retries=2
+    assert len(client.calls) == 2
 
 
 async def test_budget_capped_makes_zero_calls(broken_ir):
@@ -166,7 +163,7 @@ async def test_budget_capped_makes_zero_calls(broken_ir):
 
 
 async def test_invalid_patch_json_counts_as_failed_attempt(broken_ir, sample_ir_dict):
-    bad_shape = {"diagnosis": "x"}  # missing required keys
+    bad_shape = {"diagnosis": "x"}
     client = FakeClient([FakeResp(None, text="{not json"), FakeResp(bad_shape)])
     out = await _run(client, broken_ir)
     assert out.attempts == 2 and out.report.repair_attempts == 2 and not out.report.all_passed
@@ -178,7 +175,7 @@ async def test_invalid_patch_json_counts_as_failed_attempt(broken_ir, sample_ir_
 async def test_inapplicable_patch_counts_as_failed(broken_ir, sample_ir_dict):
     patch = good_patch(sample_ir_dict)
     patch["delete_register_addresses"] = ["0xD0", "0xF4"]
-    patch["upsert_registers"] = []  # deletes every register -> RegisterMapIR min_length=1 ValidationError
+    patch["upsert_registers"] = []
     client = FakeClient([FakeResp(patch), FakeResp(good_patch(sample_ir_dict))])
     out = await _run(client, broken_ir)
     assert out.healed_on_attempt == 2
@@ -193,7 +190,7 @@ async def test_request_kwargs_and_localization(broken_ir, sample_ir_dict):
     assert call["max_output_tokens"] == 24576
     assert call["schema_name"] == "RepairPatch" and call["json_schema"] == load_schema("RepairPatch")
     assert call["ingest_mode"] == "png"
-    assert call["pages"] == [28, 29, 30]  # CTRL_MEAS on page 29 ± 1
+    assert call["pages"] == [28, 29, 30]
     dev, user = call["input"]
     assert dev["role"] == "developer" and dev["content"][0]["text"] == "STATIC REPAIR PREFIX"
     texts = [b["text"] for b in user["content"] if b["type"] == "input_text"]
@@ -204,9 +201,6 @@ async def test_request_kwargs_and_localization(broken_ir, sample_ir_dict):
 
 
 async def test_recoverable_client_error_then_success(broken_ir, sample_ir_dict):
-    class EmberAPIError(RuntimeError):
-        pass
-
     client = FakeClient([EmberAPIError("500"), FakeResp(good_patch(sample_ir_dict))])
     out = await _run(client, broken_ir)
     assert out.healed_on_attempt == 2
@@ -225,8 +219,8 @@ def test_inject_demo_fault_creates_overlap(good_ir, caplog):
     fails = overlap_failures(bad)
     assert fails and fails[0].register_name == "CTRL_MEAS"
     assert "[DEMO FAULT INJECTION]" in caplog.text
-    assert inject_demo_fault(good_ir) == bad  # deterministic
-    assert good_ir.registers[1].fields[2].msb == 1  # input untouched
+    assert inject_demo_fault(good_ir) == bad
+    assert good_ir.registers[1].fields[2].msb == 1
 
 
 def test_inject_demo_fault_requires_rw_register(sample_ir_dict):
@@ -241,7 +235,7 @@ async def test_heal_with_inject_demo_fault_flag(good_ir, sample_ir_dict):
     client = FakeClient([FakeResp(good_patch(sample_ir_dict))])
     out = await _run(client, good_ir, verify=make_verify(seen), inject_demo_fault=True)
     assert out.demo_fault_injected and out.healed_on_attempt == 1 and out.report.all_passed
-    assert overlap_failures(seen[0])  # first verify saw the corrupted IR
+    assert overlap_failures(seen[0])
     assert client.calls[0]["pages"] == [28, 29, 30]
 
 

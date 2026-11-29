@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import importlib.util
 import json
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -35,13 +36,9 @@ def _commit(ledger: BudgetLedger, rid: str, *, inp: int = 1000, cached: int = 0,
     )
 
 
-# ----------------------------------------------------------------------------- pricing
-
-
 def test_cliff_at_200k_exact():
     assert compute_cost_usd(199_999, 0, 0) == pytest.approx(0.0199999)
     assert compute_cost_usd(200_000, 0, 0) == pytest.approx(0.02)
-    # 200,001 is billed IN FULL at 3x
     assert compute_cost_usd(200_001, 0, 0) == pytest.approx(0.0600003)
     assert compute_cost_usd(200_001, 0, 1000) == pytest.approx((200_001 * 0.30 + 1000 * 1.50) / 1e6)
     assert compute_cost_usd(200_000, 0, 1000) == pytest.approx((200_000 * 0.10 + 1000 * 0.50) / 1e6)
@@ -51,7 +48,6 @@ def test_cliff_at_200k_exact():
 
 
 def test_cached_discount_math():
-    # $0.004 / 1M cached vs $0.10 / 1M uncached (standard tier, <= 200K)
     assert compute_cost_usd(200_000, 200_000, 0) == pytest.approx(200_000 * 0.004 / 1e6)
     assert compute_cost_usd(200_000, 0, 0) == pytest.approx(200_000 * 0.10 / 1e6)
     assert compute_cost_usd(100_000, 100_000, 0) == pytest.approx(0.0004)
@@ -59,7 +55,6 @@ def test_cached_discount_math():
     assert compute_cost_usd(100_000, 40_000, 2_000) == pytest.approx(
         (60_000 * 0.10 + 40_000 * 0.004 + 2_000 * 0.50) / 1e6
     )
-    # long-context cached rate
     assert compute_cost_usd(300_000, 100_000, 0) == pytest.approx((200_000 * 0.30 + 100_000 * 0.012) / 1e6)
     assert compute_cost_usd(0, 0, 1_000_000) == pytest.approx(0.50)
 
@@ -67,9 +62,6 @@ def test_cached_discount_math():
 def test_cached_clamped_to_input_and_nonnegative():
     assert compute_cost_usd(1000, 5000, 0) == pytest.approx(compute_cost_usd(1000, 1000, 0))
     assert compute_cost_usd(1000, -5, 0) == pytest.approx(compute_cost_usd(1000, 0, 0))
-
-
-# ----------------------------------------------------------------------------- ledger basics
 
 
 def test_reserve_commit_and_trace_schema(tmp_path):
@@ -105,7 +97,7 @@ def test_reserve_commit_and_trace_schema(tmp_path):
 def test_trace_is_append_only_across_instances(tmp_path):
     a = _ledger(tmp_path)
     _commit(a, a.reserve_budget(chip_id="x", stage="smoke", estimated_cost_usd=0.001), stage="smoke")
-    b = _ledger(tmp_path)  # re-opening must not truncate anything
+    b = _ledger(tmp_path)
     _commit(b, b.reserve_budget(chip_id="x", stage="smoke", estimated_cost_usd=0.001), stage="smoke")
     assert len((tmp_path / "trace.jsonl").read_text().splitlines()) == 2
     assert b.summary()["calls"] == 2
@@ -117,7 +109,7 @@ def test_release_reservation_frees_budget(tmp_path):
     with pytest.raises(BudgetExceededError):
         ledger.reserve_budget(chip_id="x", stage="extract", estimated_cost_usd=0.05)
     ledger.release_reservation(rid)
-    ledger.release_reservation(rid)  # idempotent
+    ledger.release_reservation(rid)
     assert ledger.pending_reservations() == 0
     assert ledger.reserved_usd() == 0
     ledger.reserve_budget(chip_id="x", stage="extract", estimated_cost_usd=0.05)
@@ -127,10 +119,9 @@ def test_release_reservation_frees_budget(tmp_path):
 def test_refuse_at_cap_boundary(tmp_path):
     ledger = _ledger(tmp_path, cap=0.10)
     with pytest.raises(BudgetExceededError):
-        ledger.reserve_budget(chip_id="x", stage="extract", estimated_cost_usd=0.10)  # == cap refused
+        ledger.reserve_budget(chip_id="x", stage="extract", estimated_cost_usd=0.10)
     rid = ledger.reserve_budget(chip_id="x", stage="extract", estimated_cost_usd=0.099)
-    # Actual billed cost can exceed the estimate; once spent >= cap everything is refused.
-    _commit(ledger, rid, inp=1_000_000, out=0)  # $0.10
+    _commit(ledger, rid, inp=1_000_000, out=0)
     assert ledger.total_spent_usd() >= 0.10
     with pytest.raises(BudgetExceededError):
         ledger.reserve_budget(chip_id="x", stage="extract", estimated_cost_usd=0.0)
@@ -151,7 +142,7 @@ def test_invalid_record_rejected_before_db(tmp_path):
     rid = ledger.reserve_budget(chip_id="x", stage="extract", estimated_cost_usd=0.01)
     with pytest.raises(ValueError):
         _commit(ledger, rid, stage="not_a_stage")
-    assert ledger.pending_reservations() == 1  # untouched; caller releases
+    assert ledger.pending_reservations() == 1
     assert ledger.summary()["calls"] == 0
     assert not (tmp_path / "trace.jsonl").exists() or (tmp_path / "trace.jsonl").read_text() == ""
 
@@ -160,7 +151,7 @@ def test_double_commit_rejected(tmp_path):
     ledger = _ledger(tmp_path)
     rid = ledger.reserve_budget(chip_id="x", stage="extract", estimated_cost_usd=0.01)
     _commit(ledger, rid)
-    with pytest.raises(Exception):  # noqa: B017 - sqlite IntegrityError
+    with pytest.raises(sqlite3.IntegrityError):
         _commit(ledger, rid)
     assert ledger.summary()["calls"] == 1
     assert len((tmp_path / "trace.jsonl").read_text().splitlines()) == 1
@@ -171,14 +162,10 @@ def test_cap_above_safety_limit_rejected(tmp_path):
         _ledger(tmp_path, cap=9.0)
 
 
-# ----------------------------------------------------------------------------- concurrency
-
-
 async def test_concurrent_stress_never_exceeds_cap(tmp_path):
     cap = 0.05
-    # Two instances on one db, driven from worker threads (cross-process: see test below).
     ledgers = [_ledger(tmp_path, cap), _ledger(tmp_path, cap)]
-    est = 0.004  # 20 tasks * $0.004 = $0.08 demand vs $0.05 cap
+    est = 0.004
     refused = 0
     lock = threading.Lock()
 
@@ -194,7 +181,6 @@ async def test_concurrent_stress_never_exceeds_cap(tmp_path):
                     refused += 1
                 return
             await asyncio.sleep(0)
-            # actual cost <= reservation: 30,000 in + 2,000 out = $0.004
             await asyncio.to_thread(_commit, ledger, rid, inp=30_000, cached=0, out=2_000)
 
     await asyncio.gather(*(worker(i) for i in range(20)))
@@ -206,7 +192,6 @@ async def test_concurrent_stress_never_exceeds_cap(tmp_path):
     lines = [json.loads(x) for x in (tmp_path / "trace.jsonl").read_text().splitlines()]
     assert len(lines) == ledgers[0].summary()["calls"]
     assert sum(x["cost_usd"] for x in lines) == pytest.approx(total)
-    # trace order matches cumulative spend (appended inside the write transaction)
     cums = [x["cumulative_spend_usd"] for x in lines]
     assert cums == sorted(cums)
     assert cums[-1] == pytest.approx(total)
@@ -231,20 +216,16 @@ for i in range(40):
 
 
 def test_cross_process_never_exceeds_cap(tmp_path):
-    # Separate processes do not share the in-process lock: BEGIN IMMEDIATE alone must hold the cap.
     procs = [subprocess.Popen([sys.executable, "-c", _PROC_WORKER, str(tmp_path)]) for _ in range(3)]
     assert all(p.wait(timeout=60) == 0 for p in procs)
     ledger = _ledger(tmp_path, 0.05)
     assert ledger.total_spent_usd() < 0.05
-    assert ledger.summary()["calls"] == 12  # floor-ish: 12 * $0.004 = $0.048 < $0.05
+    assert ledger.summary()["calls"] == 12
     assert ledger.pending_reservations() == 0
     lines = [json.loads(x) for x in (tmp_path / "trace.jsonl").read_text().splitlines()]
     assert len(lines) == 12
     cums = [x["cumulative_spend_usd"] for x in lines]
     assert cums == sorted(cums)
-
-
-# ----------------------------------------------------------------------------- check_budget.py
 
 
 def _load_check_budget():
@@ -282,9 +263,7 @@ def test_check_budget_totals_and_failures(tmp_path, capsys):
     assert data["total_cost_usd"] == pytest.approx(ledger.total_spent_usd())
     assert set(data["by_stage"]) == {"extract", "triage"}
 
-    # over cap
     assert cb.main([str(trace), "--hard-cap", "0.000001"]) == 1
-    # an invalid line
     with trace.open("a") as fh:
         fh.write('{"not": "a trace record"}\n')
     assert cb.main([str(trace)]) == 1

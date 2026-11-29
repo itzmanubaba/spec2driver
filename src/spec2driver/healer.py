@@ -25,6 +25,7 @@ from typing import Any, Protocol
 from pydantic import ValidationError
 
 from spec2driver import config
+from spec2driver.errors import RECOVERABLE_REPAIR_ERRORS, BudgetExceededError, MissingAPIKeyError
 from spec2driver.healer_patch import apply_patch, ir_slice, localize_pages
 from spec2driver.models import RegisterMapIR, RepairPatch, VerificationFailure, VerifyReport, load_schema
 
@@ -33,12 +34,8 @@ log = logging.getLogger(__name__)
 MAX_RETRIES = 2
 REPAIR_DPI = 200
 REPAIR_EFFORT = "xhigh"
-REPAIR_MAX_OUTPUT_TOKENS = config.MAX_OUTPUT_TOKENS["repair"]  # 24576
+REPAIR_MAX_OUTPUT_TOKENS = config.MAX_OUTPUT_TOKENS["repair"]
 DEMO_FAULT_TAG = "[DEMO FAULT INJECTION]"
-
-# Errors raised by the client that count as a failed attempt (not fatal). Matched by class name so this module
-# does not hard-depend on `ember_client` being importable.
-_RECOVERABLE_CLIENT_ERRORS = frozenset({"EmberAPIError", "ContextBudgetError"})
 
 VerifyFn = Callable[[str, RegisterMapIR, Path], Awaitable[VerifyReport]]
 RenderFn = Callable[..., bytes]
@@ -64,11 +61,7 @@ class HealOutcome:
 
 
 def is_budget_exceeded(exc: BaseException) -> bool:
-    """True if `exc` is (a subclass of) `ledger.BudgetExceededError`, matched by class name."""
-    return any(cls.__name__ == "BudgetExceededError" for cls in type(exc).__mro__)
-
-
-# --------------------------------------------------------------------------- demo fault injection
+    return isinstance(exc, BudgetExceededError)
 
 
 def inject_demo_fault(ir: RegisterMapIR) -> RegisterMapIR:
@@ -103,26 +96,23 @@ def inject_demo_fault(ir: RegisterMapIR) -> RegisterMapIR:
     return RegisterMapIR.model_validate(data)
 
 
-_inject_demo_fault = inject_demo_fault  # alias: `heal_chip` has a kwarg of the same name
-
-
-# --------------------------------------------------------------------------- prompt assembly
+_inject_demo_fault = inject_demo_fault
 
 
 def _default_render_png() -> RenderFn:
-    from spec2driver.pdf_tools import render_page_png_bytes  # Wave 3
+    from spec2driver.pdf_tools import render_page_png_bytes
 
     return render_page_png_bytes
 
 
 def _default_prefix_builder() -> Callable[[], Any]:
-    from spec2driver.prompts import build_repair_prefix  # Wave 3
+    from spec2driver.prompts import build_repair_prefix
 
     return build_repair_prefix
 
 
 def _default_user_builder() -> Callable[..., Any]:
-    from spec2driver.prompts import build_repair_user_message  # Wave 3
+    from spec2driver.prompts import build_repair_user_message
 
     return build_repair_user_message
 
@@ -156,9 +146,6 @@ def _parse_patch(resp: Any) -> RepairPatch:
     if parsed is None:
         parsed = json.loads(getattr(resp, "text", "") or "")
     return RepairPatch.model_validate(parsed)
-
-
-# --------------------------------------------------------------------------- repair loop
 
 
 async def heal_chip_detailed(
@@ -231,7 +218,7 @@ async def heal_chip_detailed(
                 ingest_mode="png",
             )
         except Exception as exc:
-            if is_budget_exceeded(exc) or type(exc).__name__ not in _RECOVERABLE_CLIENT_ERRORS:
+            if isinstance(exc, MissingAPIKeyError) or not isinstance(exc, RECOVERABLE_REPAIR_ERRORS):
                 raise
             log.warning("%s: repair attempt %d client error: %s", chip_id, attempt, exc)
             outcome.report = outcome.report.model_copy(update={"repair_attempts": attempt})
@@ -240,7 +227,7 @@ async def heal_chip_detailed(
         try:
             patch = _parse_patch(resp)
             new_ir = apply_patch(outcome.ir, patch)
-        except (ValidationError, ValueError) as exc:  # json.JSONDecodeError is a ValueError
+        except (ValidationError, ValueError) as exc:
             log.warning("%s: repair attempt %d produced an invalid/inapplicable patch: %s", chip_id, attempt, exc)
             outcome.report = outcome.report.model_copy(update={"repair_attempts": attempt})
             continue

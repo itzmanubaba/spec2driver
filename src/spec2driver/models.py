@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from functools import cache
 from pathlib import Path
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, get_args
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
@@ -29,13 +29,15 @@ Protocol = Literal["i2c", "spi"]
 Effort = Literal["minimal", "low", "medium", "high", "xhigh", "max"]
 Stage = Literal["smoke", "triage", "extract", "repair", "ablation_baseline"]
 TriageTag = Literal["register_map", "bitfield_detail", "bus_protocol", "init_sequence", "irrelevant"]
+IngestMode = Literal["pdf", "png", "text"]
+TraceStatus = Literal["ok", "error"]
+Gate = Literal["gate1a", "gate1b", "gate2"]
+EFFORT_BY_NAME: dict[str, Effort] = {name: name for name in get_args(Effort)}
+TAG_BY_NAME: dict[str, TriageTag] = {name: name for name in get_args(TriageTag)}
 
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
-
-
-# --------------------------------------------------------------------------- RegisterMapIR
 
 
 class Bus(StrictModel):
@@ -100,9 +102,6 @@ class RegisterMapIR(StrictModel):
         return None
 
 
-# --------------------------------------------------------------------------- Triage
-
-
 class TriagePage(StrictModel):
     page_number: PageNumber
     tags: Annotated[list[TriageTag], Field(min_length=1)]
@@ -125,9 +124,6 @@ class TriageResult(StrictModel):
     fallback_used: bool = False
 
 
-# --------------------------------------------------------------------------- RepairPatch
-
-
 class RepairPatch(StrictModel):
     diagnosis: Annotated[str, StringConstraints(min_length=1)]
     upsert_registers: list[Register]
@@ -137,9 +133,6 @@ class RepairPatch(StrictModel):
     updated_init_sequence: list[InitStep] | None
 
 
-# --------------------------------------------------------------------------- TraceRecord
-
-
 class TraceRecord(StrictModel):
     timestamp_utc: str
     call_id: str
@@ -147,7 +140,7 @@ class TraceRecord(StrictModel):
     stage: Stage
     model: str
     reasoning_effort: Effort
-    ingest_mode: Literal["pdf", "png", "text"]
+    ingest_mode: IngestMode
     pages: list[PageNumber]
     preflight_input_tokens: NonNegInt
     input_tokens: NonNegInt
@@ -158,12 +151,9 @@ class TraceRecord(StrictModel):
     cost_usd: Annotated[float, Field(ge=0)]
     cumulative_spend_usd: Annotated[float, Field(ge=0)]
     latency_ms: NonNegInt
-    status: Literal["ok", "error"]
+    status: TraceStatus
     prompt_preview: str
     response_preview: str
-
-
-# --------------------------------------------------------------------------- BenchmarkReport
 
 
 class CorpusSummary(StrictModel):
@@ -238,11 +228,8 @@ class BenchmarkReport(StrictModel):
     spend_summary: SpendSummary
 
 
-# --------------------------------------------------------------------------- Verification (internal)
-
-
 class VerificationFailure(StrictModel):
-    gate: Literal["gate1a", "gate1b", "gate2"]
+    gate: Gate
     register_name: str | None = None
     source_page: PageNumber | None = None
     error_text: str
@@ -261,8 +248,6 @@ class VerifyReport(StrictModel):
     def all_passed(self) -> bool:
         return self.gate1a_pass and self.gate1b_pass and self.gate2_pass
 
-
-# --------------------------------------------------------------------------- Schema helpers
 
 SCHEMA_FILES: dict[str, str] = {
     "RegisterMapIR": "register_ir.schema.json",

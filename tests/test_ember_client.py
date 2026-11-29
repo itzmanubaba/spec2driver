@@ -1,4 +1,4 @@
-"""Fully mocked EmberClient tests. httpx.MockTransport means no socket is ever opened."""
+"""Fully mocked EmberClient tests. httpx2.MockTransport means no socket is ever opened."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-import httpx
+import httpx2
 import openai
 import pytest
 
@@ -73,16 +73,16 @@ def response_json(text: str = '{"ok": true}', *, inp: int = 1200, cached: int = 
 class FakeAPI:
     """Routes MockTransport requests; records every request body."""
 
-    def __init__(self, *, count: int = 1200, create: list[httpx.Response | Callable[[], httpx.Response]] | None = None,
-                 count_responses: list[httpx.Response] | None = None):
+    def __init__(self, *, count: int = 1200, create: list[httpx2.Response | Callable[[], httpx2.Response]] | None = None,
+                 count_responses: list[httpx2.Response] | None = None):
         self.count = count
         self.create_queue = list(create or [])
         self.count_queue = list(count_responses or [])
         self.count_bodies: list[dict[str, Any]] = []
         self.create_bodies: list[dict[str, Any]] = []
-        self.headers: list[httpx.Headers] = []
+        self.headers: list[httpx2.Headers] = []
 
-    def handler(self, request: httpx.Request) -> httpx.Response:
+    def handler(self, request: httpx2.Request) -> httpx2.Response:
         assert request.url.host == "api.meta.ai"
         self.headers.append(request.headers)
         body = json.loads(request.content)
@@ -90,19 +90,18 @@ class FakeAPI:
             self.count_bodies.append(body)
             if self.count_queue:
                 return self.count_queue.pop(0)
-            return httpx.Response(200, json={"object": "response.input_tokens", "input_tokens": self.count})
+            return httpx2.Response(200, json={"object": "response.input_tokens", "input_tokens": self.count})
         if request.url.path == "/v1/responses":
             self.create_bodies.append(body)
-            item = self.create_queue.pop(0) if self.create_queue else httpx.Response(200, json=response_json())
-            if isinstance(item, httpx.Response):
+            item = self.create_queue.pop(0) if self.create_queue else httpx2.Response(200, json=response_json())
+            if isinstance(item, httpx2.Response):
                 return item
             return item()
-        return httpx.Response(404, json={"error": "unexpected path"})
+        return httpx2.Response(404, json={"error": "unexpected path"})
 
 
 @pytest.fixture
 def settings(tmp_path: Path):
-    # Built directly: no environment or .env file is consulted.
     return Settings(repo_root=tmp_path, model_api_key="test-key-not-real", hard_cap_usd=8.50,
                     ingest_mode="png", cargo_target_dir=tmp_path / "target")
 
@@ -120,7 +119,7 @@ class Harness:
         async def fake_sleep(d: float) -> None:
             self.sleeps.append(d)
 
-        self.http = httpx.AsyncClient(transport=httpx.MockTransport(api.handler))
+        self.http = httpx2.AsyncClient(transport=httpx2.MockTransport(api.handler))
         self.client = EmberClient(settings, ledger, http_client=self.http, sleep=fake_sleep)
 
 
@@ -142,18 +141,12 @@ async def _call(h: Harness, **kw):
     return await h.client.create_response(**params)
 
 
-# ----------------------------------------------------------------------------- effort validation
-
-
 @pytest.mark.parametrize("effort", [None, "", "  ", "none", "None", "ultra", "MAX"])
 async def test_rejects_missing_or_bad_effort(make, effort):
     h = make()
     with pytest.raises(ValueError):
         await _call(h, effort=effort)
     assert h.api.count_bodies == [] and h.api.create_bodies == []
-
-
-# ----------------------------------------------------------------------------- happy path
 
 
 async def test_exact_request_body_and_commit(make, ledger, tmp_path):
@@ -185,7 +178,7 @@ async def test_exact_request_body_and_commit(make, ledger, tmp_path):
 
 async def test_structured_output_and_fences(make):
     schema = {"type": "object", "properties": {"pages": {"type": "array"}}}
-    api = FakeAPI(create=[httpx.Response(200, json=response_json('```json\n{"pages": [1, 2]}\n```'))])
+    api = FakeAPI(create=[httpx2.Response(200, json=response_json('```json\n{"pages": [1, 2]}\n```'))])
     h = make(api)
     resp = await _call(h, stage="triage", effort="minimal", schema_name="TriageWindowResult", json_schema=schema)
     body = api.create_bodies[0]
@@ -197,7 +190,7 @@ async def test_structured_output_and_fences(make):
 
 
 async def test_unparseable_json_still_billed(make, ledger):
-    api = FakeAPI(create=[httpx.Response(200, json=response_json("sorry, no json here"))])
+    api = FakeAPI(create=[httpx2.Response(200, json=response_json("sorry, no json here"))])
     h = make(api)
     resp = await _call(h, schema_name="X", json_schema={"type": "object"})
     assert resp.parsed is None
@@ -214,12 +207,11 @@ def test_parse_json_text():
 
 
 async def test_count_endpoint_rejects_text_falls_back(make):
-    api = FakeAPI(count_responses=[httpx.Response(400, json={"error": "text not supported"})])
+    api = FakeAPI(count_responses=[httpx2.Response(400, json={"error": "text not supported"})])
     h = make(api)
     await _call(h, schema_name="X", json_schema={"type": "object"})
     assert "text" in api.count_bodies[0] and "text" not in api.count_bodies[1]
     assert "text" in api.create_bodies[0]
-    # remembered: next call does not send `text` to the count endpoint at all
     await _call(h, schema_name="X", json_schema={"type": "object"})
     assert len(api.count_bodies) == 3 and "text" not in api.count_bodies[2]
 
@@ -234,9 +226,6 @@ async def test_count_shape_object_with_attribute(make):
     assert _extract_input_tokens({"input_tokens": 7}) == 7
     with pytest.raises(EmberAPIError):
         _extract_input_tokens({"tokens": 7})
-
-
-# ----------------------------------------------------------------------------- guards
 
 
 async def test_preflight_over_limit_raises_without_create_or_reservation(make, ledger, tmp_path):
@@ -258,9 +247,8 @@ async def test_preflight_at_limit_allowed(make):
 async def test_budget_exceeded_blocks_create(make, tmp_path, settings):
     small = BudgetLedger(tmp_path / "small.db", tmp_path / "small.jsonl", hard_cap_usd=0.001)
     api = FakeAPI(count=1200)
-    http = httpx.AsyncClient(transport=httpx.MockTransport(api.handler))
+    http = httpx2.AsyncClient(transport=httpx2.MockTransport(api.handler))
     client = EmberClient(settings, small, http_client=http)
-    # estimate = 1200 in + 16384 out ~= $0.0083 > $0.001 cap
     with pytest.raises(BudgetExceededError):
         await client.create_response(chip_id="x", stage="extract", effort="low", input=INPUT)
     assert api.create_bodies == []
@@ -294,31 +282,28 @@ def test_kwargs_allowlist_enforced(make):
     assert "prompt_cache_retention" in FORBIDDEN_CREATE_KWARGS
 
 
-# ----------------------------------------------------------------------------- retries
-
-
 async def test_retry_on_429_then_success(make, ledger):
     api = FakeAPI(create=[
-        httpx.Response(429, headers={"retry-after": "3"}, json={"error": {"message": "slow down"}}),
-        httpx.Response(503, json={"error": {"message": "unavailable"}}),
-        httpx.Response(200, json=response_json()),
+        httpx2.Response(429, headers={"retry-after": "3"}, json={"error": {"message": "slow down"}}),
+        httpx2.Response(503, json={"error": {"message": "unavailable"}}),
+        httpx2.Response(200, json=response_json()),
     ])
     h = make(api)
     resp = await _call(h)
     assert len(api.create_bodies) == 3
     assert len(h.sleeps) == 2
-    assert h.sleeps[0] >= 3.0  # Retry-After honored
-    assert 2.0 <= h.sleeps[1] <= 2.5  # second backoff step, jittered
+    assert h.sleeps[0] >= 3.0
+    assert 2.0 <= h.sleeps[1] <= 2.5
     assert ledger.pending_reservations() == 0
     assert ledger.summary()["calls"] == 1
     assert ledger.total_spent_usd() == pytest.approx(resp.cost_usd)
 
 
 async def test_retry_on_connection_error(make, ledger):
-    def boom() -> httpx.Response:
-        raise httpx.ConnectError("refused")
+    def boom() -> httpx2.Response:
+        raise httpx2.ConnectError("refused")
 
-    api = FakeAPI(create=[boom, httpx.Response(200, json=response_json())])
+    api = FakeAPI(create=[boom, httpx2.Response(200, json=response_json())])
     h = make(api)
     await _call(h)
     assert len(api.create_bodies) == 2 and len(h.sleeps) == 1
@@ -326,7 +311,7 @@ async def test_retry_on_connection_error(make, ledger):
 
 
 async def test_no_retry_on_400_and_reservation_released(make, ledger, tmp_path):
-    api = FakeAPI(create=[httpx.Response(400, json={"error": {"message": "bad effort"}})])
+    api = FakeAPI(create=[httpx2.Response(400, json={"error": {"message": "bad effort"}})])
     h = make(api)
     with pytest.raises(openai.BadRequestError):
         await _call(h)
@@ -338,11 +323,11 @@ async def test_no_retry_on_400_and_reservation_released(make, ledger, tmp_path):
 
 
 async def test_retries_exhausted(make, ledger):
-    api = FakeAPI(create=[httpx.Response(500, json={"error": {"message": "x"}}) for _ in range(6)])
+    api = FakeAPI(create=[httpx2.Response(500, json={"error": {"message": "x"}}) for _ in range(6)])
     h = make(api)
     with pytest.raises(openai.InternalServerError):
         await _call(h)
-    assert len(api.create_bodies) == 5  # 1 + 4 retries
+    assert len(api.create_bodies) == 5
     assert len(h.sleeps) == 4
     for got, base in zip(h.sleeps, (1, 2, 4, 8), strict=True):
         assert base <= got <= base * 1.25
@@ -351,25 +336,22 @@ async def test_retries_exhausted(make, ledger):
 
 
 async def test_count_endpoint_retries_429(make):
-    api = FakeAPI(count_responses=[httpx.Response(429), httpx.Response(502)])
+    api = FakeAPI(count_responses=[httpx2.Response(429), httpx2.Response(502)])
     h = make(api)
     await _call(h)
     assert len(api.count_bodies) == 3 and len(h.sleeps) == 2
 
 
 async def test_count_endpoint_400_not_retried(make):
-    api = FakeAPI(count_responses=[httpx.Response(400, json={"error": "bad"})])
+    api = FakeAPI(count_responses=[httpx2.Response(400, json={"error": "bad"})])
     h = make(api)
     with pytest.raises(EmberAPIError):
         await _call(h)
     assert len(api.count_bodies) == 1 and api.create_bodies == [] and h.sleeps == []
 
 
-# ----------------------------------------------------------------------------- previews
-
-
 async def test_previews_have_no_base64(make, tmp_path):
-    h = make(FakeAPI(create=[httpx.Response(200, json=response_json("x" * 5000))]))
+    h = make(FakeAPI(create=[httpx2.Response(200, json=response_json("x" * 5000))]))
     await _call(h)
     rec = json.loads((tmp_path / "trace.jsonl").read_text().splitlines()[0])
     assert BASE64_BLOB[:20] not in rec["prompt_preview"]
@@ -413,7 +395,7 @@ def test_prefix_cache_key_static_and_prefix_only() -> None:
 def test_possibly_billed_classification() -> None:
     import asyncio as _asyncio
 
-    import httpx as _httpx
+    import httpx2 as _httpx
 
     from spec2driver.ember_client import possibly_billed
 
@@ -440,7 +422,7 @@ async def test_prefix_warm_gate_serializes_first_call(make) -> None:
         events.append(f"end:{tag}")
         return tag
 
-    h.client._create_response_inner = fake_inner  # type: ignore[method-assign]
+    h.client._create_response_inner = fake_inner
 
     def call(tag: str):
         return h.client.create_response(

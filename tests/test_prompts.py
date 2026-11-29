@@ -14,7 +14,6 @@ PREFIX_BUILDERS = {
     "repair": (prompts.build_repair_prefix, prompts.repair_prefix_text),
 }
 
-# Bit ranges such as "14:12" are legitimate, so only full clock times (HH:MM:SS / HH:MM am|pm|utc) count.
 DATE_OR_TIME = re.compile(
     r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}:\d{2}:\d{2}\b|\b\d{1,2}:\d{2}\s?(am|pm|utc|gmt)\b"
     r"|\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b(19|20)\d{6}\b|\b1[67]\d{8}\b"

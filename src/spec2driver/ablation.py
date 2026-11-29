@@ -34,7 +34,7 @@ import time
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from spec2driver import benchmark, config, extract, pdf_tools, prompts
 from spec2driver.checkpoint import atomic_write_json, load_json, load_model, write_model
@@ -50,7 +50,7 @@ STAGE = "ablation_baseline"
 EFFORT = "xhigh"
 SCHEMA_NAME = "RegisterMapIR"
 CHUNK_SIZE = 8
-MAX_OUTPUT_TOKENS = config.MAX_OUTPUT_TOKENS[STAGE]  # 32768
+MAX_OUTPUT_TOKENS = config.MAX_OUTPUT_TOKENS[STAGE]
 DEFAULT_EST_OUTPUT_TOKENS_PER_CHUNK = 6000
 INPUT_USD_PER_M = 0.10
 OUTPUT_USD_PER_M = 0.50
@@ -60,9 +60,6 @@ CASCADE_STAGES = ("triage", "extract", "repair")
 
 class AblationBudgetError(RuntimeError):
     """The baseline estimate does not fit under the ablation cap."""
-
-
-# --------------------------------------------------------------------------- request construction
 
 
 def plan_all_pages(page_count: int, chunk_size: int = CHUNK_SIZE) -> list[list[int]]:
@@ -83,7 +80,6 @@ def salted_prefix(chip_id: str) -> dict[str, Any]:
 
 
 def _text_format() -> dict[str, Any]:
-    # Mirrors EmberClient.create_response so the free count matches what the billed call pre-flights.
     return {"format": {"type": "json_schema", "name": SCHEMA_NAME, "schema": load_schema(SCHEMA_NAME),
                        "strict": False}}
 
@@ -109,9 +105,6 @@ def _page_count(job: ChipJob) -> int:
 def _check_mode(mode: str) -> None:
     if mode not in pdf_tools.INGEST_MODES:
         raise ValueError(f"mode must be one of {sorted(pdf_tools.INGEST_MODES)}, got {mode!r}")
-
-
-# --------------------------------------------------------------------------- estimate
 
 
 @dataclass
@@ -180,13 +173,13 @@ async def estimate_baseline(
     return BaselineEstimate(chips, total_in, total_out, round(_cost(total_in, total_out), 6))
 
 
-# --------------------------------------------------------------------------- run
+BaselineStatus = Literal["done", "skipped_checkpoint", "partial", "failed"]
 
 
 @dataclass
 class ChipBaselineResult:
     chip_id: str
-    status: str  # "done" | "skipped_checkpoint" | "partial" | "failed"
+    status: BaselineStatus
     chunks_done: int = 0
     chunks_total: int = 0
     wall_s: float = 0.0
@@ -315,11 +308,11 @@ async def run_baseline(
             try:
                 ir, conflicts = extract.merge_chunk_irs(job.chip_id, job.part_number, job.vendor, done,
                                                         expected_protocol=job.protocol)
-            except Exception as exc:  # recorded; other chips continue
+            except Exception as exc:
                 res.status, res.error = "failed", f"{type(exc).__name__}: {exc}"
             else:
                 atomic_write_json(chip_dir / "merge_conflicts.json", conflicts)
-                write_model(ckpt, ir)  # written last: presence marks the chip complete
+                write_model(ckpt, ir)
                 res.ir_path = ckpt
         atomic_write_json(chip_dir / "status.json", {
             "chip_id": job.chip_id, "status": res.status, "chunks_done": res.chunks_done,
@@ -354,9 +347,6 @@ async def run_baseline(
         timing_path=timing_path,
         notes=notes,
     )
-
-
-# --------------------------------------------------------------------------- summary
 
 
 def _first_existing(paths: Sequence[Path]) -> Path | None:

@@ -35,11 +35,11 @@ from pathlib import Path
 
 try:
     from spec2driver.benchmark import read_trace, spend_summary
-except ImportError:  # running from a checkout without an editable install
+except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
     from spec2driver.benchmark import read_trace, spend_summary
 
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from spec2driver.config import DEFAULT_HARD_CAP_USD, LONG_CONTEXT_THRESHOLD
 from spec2driver.models import BenchmarkReport, RegisterMapIR, TraceRecord, TriageResult, VerifyReport
@@ -49,16 +49,12 @@ PLACEHOLDER_RE = re.compile(r"\{\{\s*([A-Za-z0-9_.:\-]+)\s*\}\}")
 PRODUCTION_STAGES = ("triage", "extract", "repair")
 STAGE_ORDER = ("smoke", "triage", "extract", "repair", "ablation_baseline")
 EFFORT_ORDER = ("minimal", "low", "medium", "high", "xhigh", "max")
-# Full-price vs cache-read input pricing (USD per 1M tokens), spec 01.
 INPUT_PRICE = {False: 0.10, True: 0.30}
 CACHED_PRICE = {False: 0.004, True: 0.012}
 
 
 class RenderError(RuntimeError):
     """Raised for any condition that must abort rendering (missing/invalid artifact, bad template)."""
-
-
-# --------------------------------------------------------------------------- formatting
 
 
 def money(x: float) -> str:
@@ -91,9 +87,6 @@ def md_table(headers: list[str], rows: Iterable[list[str]], align: list[str] | N
     return "\n".join(lines)
 
 
-# --------------------------------------------------------------------------- artifact loading
-
-
 @dataclass
 class ChipArtifacts:
     chip_id: str
@@ -108,7 +101,7 @@ class Artifacts:
     root: Path
     report: BenchmarkReport | None = None
     trace: list[TraceRecord] | None = None
-    prod_trace: list[TraceRecord] | None = None  # trace minus `run --demo` windows
+    prod_trace: list[TraceRecord] | None = None
     manifest: dict[str, dict] = field(default_factory=dict)
     chips: dict[str, ChipArtifacts] = field(default_factory=dict)
     missing: list[str] = field(default_factory=list)
@@ -125,7 +118,7 @@ def _rel(root: Path, p: Path) -> str:
         return str(p)
 
 
-def _load_model(model: type, path: Path, root: Path):
+def _load_model[ModelT: BaseModel](model: type[ModelT], path: Path, root: Path) -> ModelT:
     try:
         return model.model_validate_json(path.read_text(encoding="utf-8"))
     except (OSError, ValidationError, ValueError) as exc:
@@ -192,9 +185,6 @@ def load_artifacts(root: Path) -> Artifacts:
     return art
 
 
-# --------------------------------------------------------------------------- aggregation
-
-
 @dataclass
 class Agg:
     calls: int = 0
@@ -237,9 +227,6 @@ def cache_savings_usd(records: Iterable[TraceRecord]) -> float:
         cached = min(r.cached_tokens, r.input_tokens)
         total += cached * (INPUT_PRICE[long] - CACHED_PRICE[long]) / 1_000_000.0
     return total
-
-
-# --------------------------------------------------------------------------- tables
 
 
 def table_spend(groups: list[tuple[str, Agg]], label: str, total_cost: float) -> str:
@@ -397,17 +384,13 @@ def table_ablation(report: BenchmarkReport, trace: list[TraceRecord] | None) -> 
         ["Wall clock (s)", f"{a.baseline_wall_s:,.2f}", f"{a.cascade_wall_s:,.2f}"],
     ]
     table = md_table(["Metric", "All-`xhigh`, no triage (baseline)", "Cascade (production)"], rows)
-    chips = ", ".join(f"`{c}`" for c in a.chips)
-    return f"{table}\n\nChips: {chips}. Cost reduction: **{a.cost_reduction_x:.2f}x**."
-
-
-# --------------------------------------------------------------------------- context
+    chip_names = ", ".join(f"`{c}`" for c in a.chips)
+    return f"{table}\n\nChips: {chip_names}. Cost reduction: **{a.cost_reduction_x:.2f}x**."
 
 
 @dataclass
 class Context:
     values: dict[str, str] = field(default_factory=dict)
-    # Namespaces (scalar prefix "x." or "table:x") whose source artifact is missing.
     missing_namespaces: set[str] = field(default_factory=set)
 
 
@@ -519,9 +502,6 @@ def build_context(art: Artifacts) -> Context:
     else:
         ctx.missing_namespaces |= {"table:corpus", "chips"}
     return ctx
-
-
-# --------------------------------------------------------------------------- rendering
 
 
 def _namespace(key: str) -> str:

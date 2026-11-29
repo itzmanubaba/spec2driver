@@ -35,3 +35,4 @@ traces/ledger.db-shm
 **/target/
 .DS_Store
 .claude/
+traces/ledger.db.lock

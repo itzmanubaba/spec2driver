@@ -18,7 +18,7 @@ DEMO_DIR_NAME = "demo_output"
 def _default_root() -> Path:
     try:
         from spec2driver.config import REPO_ROOT
-    except ImportError:  # running from a checkout without an editable install
+    except ImportError:
         return Path(__file__).resolve().parents[1]
     return REPO_ROOT
 
@@ -39,7 +39,7 @@ def reset_demo(repo_root: Path, dry_run: bool = False) -> list[Path]:
         return targets
     for target in targets:
         if target.is_symlink() or target.is_file():
-            target.unlink()  # never follow a symlink out of the repo
+            target.unlink()
         else:
             shutil.rmtree(target)
     return targets

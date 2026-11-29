@@ -64,9 +64,6 @@ def merge(chunks, **kw):
     return extract.merge_chunk_irs("demo_chip", "DEMO-1", "Example", chunks, **kw)
 
 
-# --------------------------------------------------------------------------- chunk planning
-
-
 def test_plan_chunks_bus_pages_first_and_every_page_once():
     kept = [2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21]
     tri = make_triage(kept, bus_pages=[3, 10, 11, 12])
@@ -78,11 +75,10 @@ def test_plan_chunks_bus_pages_first_and_every_page_once():
     flat = [p for pages, _ in plan for p in pages]
     assert sorted(flat) == kept and len(flat) == len(set(flat))
     assert all(len(pages) <= 8 for pages, _ in plan)
-    assert [has_bus for _, has_bus in plan] == [True, True]  # page 12 (4th bus page) lands in chunk 2
+    assert [has_bus for _, has_bus in plan] == [True, True]
 
 
 def test_plan_chunks_without_bus_pages_and_fallback_pages():
-    # fallback-kept pages are tagged irrelevant; they must still be chunked.
     tri = TriageResult(
         chip_id="demo_chip",
         page_count=20,
@@ -92,9 +88,6 @@ def test_plan_chunks_without_bus_pages_and_fallback_pages():
     )
     plan = extract.plan_chunks(tri, chunk_size=8)
     assert plan == [(list(range(1, 9)), False), ([9, 10], False)]
-
-
-# --------------------------------------------------------------------------- normaliser
 
 
 def test_normalizer_salvages_and_drops():
@@ -146,11 +139,10 @@ def test_normalizer_salvages_and_drops():
     assert ident["name"] == "REG_1ST_REG"
     assert ident["access"] == "RO"
     assert ident["reset_value"] is None
-    assert ident["source_page"] == 6  # 99 not attached -> nearest attached page
+    assert ident["source_page"] == 6
     temp = regs["0x22"]
     assert temp["name"] == "TEMP_OUT" and temp["width_bits"] == 16 and temp["reset_value"] == "0x0000"
     assert out["init_sequence"] == [{"op": "write", "register_address": "0xF4", "value": "0x27", "source_page": 6}]
-    # idempotent
     again = extract.normalize_chunk_ir(out, chip_id="demo_chip", part_number="DEMO-1", vendor="Ex", pages=[5, 6])
     assert again == out
 
@@ -186,9 +178,6 @@ def test_name_sanitizers():
     assert not extract.is_reserved_field_name("resolution")
 
 
-# --------------------------------------------------------------------------- merger
-
-
 def test_merge_summary_vs_detail_richer_wins_and_conflicts_recorded():
     summary = chunk_ir(
         [reg("CTRL_MEAS", "0xF4", 5, reset="0x00", width=8, access="RO"), reg("ID", "0xD0", 5, access="RO")],
@@ -209,7 +198,7 @@ def test_merge_summary_vs_detail_richer_wins_and_conflicts_recorded():
         "kind": "width_bits", "address": "0xF4", "kept": 16, "discarded": 8, "kept_name": "CTRL_MEAS",
         "discarded_name": "CTRL_MEAS", "kept_source_page": 9, "discarded_source_page": 5,
     }
-    assert ctrl.reset_value is None  # widths differ -> summary reset not adopted
+    assert ctrl.reset_value is None
 
 
 def test_merge_fills_reset_from_summary_when_same_width():
@@ -235,13 +224,13 @@ def test_merge_bus_chip_id_and_init():
     other_bus = dict(BUS, i2c_addresses=["0x76", "0x10"], byte_order="little")
     step_id = {"op": "read_expect", "register_address": "0xD0", "value": "0x60", "source_page": 5}
     step_w = {"op": "write", "register_address": "0xF4", "value": "0x27", "source_page": 9}
-    c1 = chunk_ir([reg("A", "0xF4", 9)], bus=other_bus, init=[step_w])  # no bus pages in this chunk
+    c1 = chunk_ir([reg("A", "0xF4", 9)], bus=other_bus, init=[step_w])
     c2 = chunk_ir([reg("ID", "0xD0", 5, access="RO")], bus=BUS, init=[step_id, step_w],
                   chip_id_check={"register_address": "0xD0", "expected_value": "0x60", "source_page": 5})
     c3 = chunk_ir([], chip_id_check={"register_address": "0xD0", "expected_value": "0x61", "source_page": 12})
     ir, _ = merge([([9], False, c1), ([5], True, c2), ([12], False, c3)])
     assert ir.chip_id == "demo_chip" and ir.part_number == "DEMO-1" and ir.vendor == "Example"
-    assert ir.bus.byte_order == "big"  # preferred: the chunk with bus_protocol pages
+    assert ir.bus.byte_order == "big"
     assert ir.bus.i2c_addresses == ["0x10", "0x76", "0x77"]
     assert ir.chip_id_check.expected_value == "0x60"
     assert [(s.op, s.register_address, s.value) for s in ir.init_sequence] == [
@@ -267,9 +256,6 @@ def test_merge_without_bus_synthesizes_default_and_records_conflict():
 def test_merge_empty_raises():
     with pytest.raises(extract.ExtractionError):
         merge([([3], True, chunk_ir([], bus=BUS)), ([4], False, {"garbage": True})])
-
-
-# --------------------------------------------------------------------------- Stage 2 driver
 
 
 PAGE_REGS = {
@@ -390,7 +376,7 @@ async def test_partial_failure_resumes_without_repaying_completed_chunks(pdf, tm
     client = FakeEmberClient(flaky)
     with pytest.raises(RuntimeError):
         await run(client, pdf, tmp_path, chunk_size=3)
-    assert len(client.calls) == 2  # sibling chunk was allowed to finish
+    assert len(client.calls) == 2
     assert not (tmp_path / "work" / "demo_chip" / "ir_raw.json").exists()
     retry = FakeEmberClient(responder)
     ir = await run(retry, pdf, tmp_path, chunk_size=3)

@@ -9,13 +9,13 @@ description = "Compile semiconductor PDF datasheets into verified #![no_std] Rus
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "openai>=1.60",
+    "openai>=3.60",
     "pydantic>=2.10",
     "pymupdf>=1.24",
     "jinja2>=3.1",
     "typer>=0.12",
     "rich>=13.7",
-    "httpx>=0.27",
+    "httpx2>=2.16",
     "jsonschema>=4.23",
 ]
 
@@ -25,6 +25,7 @@ dev = [
     "pytest-asyncio>=0.24",
     "ruff>=0.7",
     "mypy>=1.13",
+    "hypothesis>=6.100",
 ]
 
 [project.scripts]

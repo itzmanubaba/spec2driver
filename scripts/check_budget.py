@@ -14,7 +14,7 @@ from pathlib import Path
 
 try:
     from spec2driver.config import DEFAULT_HARD_CAP_USD, REPO_ROOT
-except ImportError:  # running from a checkout without an editable install
+except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
     from spec2driver.config import DEFAULT_HARD_CAP_USD, REPO_ROOT
 

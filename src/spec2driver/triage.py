@@ -23,13 +23,11 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, Protocol
 
-from pydantic import ValidationError
-
 from spec2driver import pdf_tools, prompts
 from spec2driver.checkpoint import load_model, write_model
 from spec2driver.config import MAX_OUTPUT_TOKENS
 from spec2driver.ember_client import ContextBudgetError
-from spec2driver.models import TriagePage, TriageResult, load_schema
+from spec2driver.models import TAG_BY_NAME, TriagePage, TriageResult, TriageTag, load_schema
 
 log = logging.getLogger(__name__)
 
@@ -92,7 +90,7 @@ def split_half(pages: Sequence[int]) -> tuple[list[int], list[int]]:
     return list(pages[:mid]), list(pages[mid:])
 
 
-def _clean_entry(raw: Any) -> tuple[int, list[str], str] | None:
+def _clean_entry(raw: Any) -> tuple[int, list[TriageTag], str] | None:
     if not isinstance(raw, dict):
         return None
     page = raw.get("page_number")
@@ -103,10 +101,10 @@ def _clean_entry(raw: Any) -> tuple[int, list[str], str] | None:
     tags_raw = raw.get("tags")
     if isinstance(tags_raw, str):
         tags_raw = [tags_raw]
-    tags: list[str] = []
+    tags: list[TriageTag] = []
     for tag in tags_raw if isinstance(tags_raw, list) else []:
-        t = str(tag).strip().lower()
-        if t in VALID_TAGS and t not in tags:
+        t = TAG_BY_NAME.get(str(tag).strip().lower())
+        if t is not None and t not in tags:
             tags.append(t)
     reason = raw.get("reason")
     return page, tags, (reason if isinstance(reason, str) else "")
@@ -115,7 +113,7 @@ def _clean_entry(raw: Any) -> tuple[int, list[str], str] | None:
 def normalize_window_pages(payload: Any, window: Sequence[int]) -> list[TriagePage]:
     """Salvage a triage window response into exactly one validated TriagePage per window page."""
     window_set = set(window)
-    merged: dict[int, tuple[list[str], str]] = {}
+    merged: dict[int, tuple[list[TriageTag], str]] = {}
     entries = payload.get("pages") if isinstance(payload, dict) else None
     for raw in entries if isinstance(entries, list) else []:
         cleaned = _clean_entry(raw)
@@ -138,13 +136,8 @@ def normalize_window_pages(payload: Any, window: Sequence[int]) -> list[TriagePa
             result.append(TriagePage(page_number=page, tags=["irrelevant"], reason=NOT_RETURNED_REASON))
             continue
         tags, reason = merged[page]
-        relevant = [t for t in tags if t != "irrelevant"]
-        final_tags = relevant or ["irrelevant"]
-        try:
-            result.append(TriagePage(page_number=page, tags=final_tags, reason=reason[:200]))
-        except ValidationError:  # pragma: no cover - defensive; cleaned values always validate
-            missing.append(page)
-            result.append(TriagePage(page_number=page, tags=["irrelevant"], reason=NOT_RETURNED_REASON))
+        relevant: list[TriageTag] = [t for t in tags if t != "irrelevant"]
+        result.append(TriagePage(page_number=page, tags=relevant or ["irrelevant"], reason=reason[:200]))
     if missing:
         log.warning("triage: model did not classify pages %s; treating them as irrelevant", missing)
     return result
@@ -199,7 +192,7 @@ async def triage_chip(
             chip_id=chip_id, part_number=part_number, vendor=vendor, pages=window, media_blocks=media
         )
         try:
-            async with sem:  # held ONLY around the API call (never across the recursive split)
+            async with sem:
                 response = await client.create_response(
                     chip_id=chip_id,
                     stage="triage",

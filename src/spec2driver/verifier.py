@@ -32,7 +32,7 @@ from pathlib import Path
 from spec2driver import codegen
 from spec2driver.config import load_settings
 from spec2driver.invariants import check_ir
-from spec2driver.models import RegisterMapIR, VerificationFailure, VerifyReport
+from spec2driver.models import Gate, RegisterMapIR, VerificationFailure, VerifyReport
 
 CARGO_TIMEOUT_S = 600.0
 STDERR_TAIL_LINES = 40
@@ -52,7 +52,6 @@ _TEST_FAILED = re.compile(r"^test (\S+) \.\.\. FAILED\s*$")
 _SECTION = re.compile(r"^---- (\S+) stdout ----\s*$")
 _PANIC_AT = re.compile(r"panicked at ([^\s:]+(?:\.rs)):(\d+):(\d+)")
 _GENERATED_FILES = ("src/lib.rs", "src/regs.rs", "tests/bus_sim.rs")
-# Backtrace frames of the generated crate are printed relative to the package (`at ./src/lib.rs:12:5`).
 _OUR_FRAME = re.compile(r"(?:^|\s)(?:\./)?((?:tests/bus_sim|src/lib|src/regs)\.rs):(\d+)", re.MULTILINE)
 _MARKER = re.compile(r"//\s*@(reg|chip_id|init|step|none)\b\s*([^\s:]*)")
 
@@ -67,9 +66,6 @@ class CargoResult:
     duration_s: float = 0.0
 
 
-# --------------------------------------------------------------------------- environment
-
-
 def _cargo_bin() -> str:
     return shutil.which("cargo") or "cargo"
 
@@ -80,7 +76,6 @@ def _cargo_env(cargo_target_dir: Path | None) -> dict[str, str]:
     env = dict(os.environ)
     env["CARGO_TARGET_DIR"] = str(target)
     env["CARGO_TERM_COLOR"] = "never"
-    # Backtraces let panics raised inside embedded-hal-mock be traced to the generated test line.
     env["RUST_BACKTRACE"] = "1"
     return env
 
@@ -153,9 +148,6 @@ async def arun_cargo(args: list[str], env: dict[str, str], timeout: float = CARG
     return res
 
 
-# --------------------------------------------------------------------------- failure mapping
-
-
 class _Locator:
     """Maps generated-source locations / identifiers back to IR registers and datasheet pages."""
 
@@ -170,7 +162,6 @@ class _Locator:
         for r in self.ctx["registers"]:
             for ident in {r["snake"], r["pascal"], r["bits_struct"], r["name"]}:
                 idents.append((re.compile(rf"\b{re.escape(ident)}\b"), r["name"]))
-        # Longer identifiers first so `CtrlMeasBits` wins over `Ctrl`.
         self.idents = sorted(idents, key=lambda p: -len(p[0].pattern))
 
     def chip_id_loc(self) -> tuple[str | None, int | None]:
@@ -238,7 +229,7 @@ def _stderr_tail(text: str, n: int = STDERR_TAIL_LINES) -> str:
 
 
 def _compiler_failures(
-    res: CargoResult, gate: str, loc: _Locator, seen: set[tuple[str, ...]]
+    res: CargoResult, gate: Gate, loc: _Locator, seen: set[tuple[str, ...]]
 ) -> tuple[list[VerificationFailure], bool]:
     """Parse `compiler-message` JSON lines. Returns (failures, had_errors)."""
     out: list[VerificationFailure] = []
@@ -276,7 +267,7 @@ def _compiler_failures(
         where = f" at {file_name}:{line}" if primary else ""
         out.append(
             VerificationFailure(
-                gate=gate,  # type: ignore[arg-type]
+                gate=gate,
                 register_name=mapped[0],
                 source_page=mapped[1],
                 error_text=f"[rustc {level}]{where}: {rendered}",
@@ -285,7 +276,7 @@ def _compiler_failures(
     return out, had_errors
 
 
-def _test_failures(res: CargoResult, gate: str, loc: _Locator) -> list[VerificationFailure]:
+def _test_failures(res: CargoResult, gate: Gate, loc: _Locator) -> list[VerificationFailure]:
     """Parse libtest output for FAILED tests and their panic messages."""
     lines = res.stdout.splitlines()
     failed: list[str] = []
@@ -331,7 +322,7 @@ def _test_failures(res: CargoResult, gate: str, loc: _Locator) -> list[Verificat
             register, page = loc.from_text(body)
         out.append(
             VerificationFailure(
-                gate=gate,  # type: ignore[arg-type]
+                gate=gate,
                 register_name=register,
                 source_page=page,
                 error_text=f"[test failed] {name}: {body[:2000] if body else '(no panic output captured)'}",
@@ -341,14 +332,14 @@ def _test_failures(res: CargoResult, gate: str, loc: _Locator) -> list[Verificat
 
 
 def _analyze(
-    res: CargoResult, gate: str, loc: _Locator, seen: set[tuple[str, ...]], *, tests: bool
+    res: CargoResult, gate: Gate, loc: _Locator, seen: set[tuple[str, ...]], *, tests: bool
 ) -> tuple[list[VerificationFailure], bool]:
     """All failures of one cargo invocation. Returns (failures, had_compile_errors)."""
     cmd = "cargo " + " ".join(res.args)
     if res.timed_out:
         return [
             VerificationFailure(
-                gate=gate,  # type: ignore[arg-type]
+                gate=gate,
                 error_text=f"[timeout] `{cmd}` exceeded {CARGO_TIMEOUT_S:.0f}s\n{_stderr_tail(res.stderr)}",
             )
         ], True
@@ -358,15 +349,12 @@ def _analyze(
     if res.returncode != 0 and not any(not f.error_text.startswith("[rustc warning]") for f in failures):
         failures.append(
             VerificationFailure(
-                gate=gate,  # type: ignore[arg-type]
+                gate=gate,
                 error_text=f"[cargo exit {res.returncode}] `{cmd}`\n{_stderr_tail(res.stderr)}",
             )
         )
         had_errors = had_errors or not tests
     return failures, had_errors
-
-
-# --------------------------------------------------------------------------- the verification flow
 
 
 def _verify_flow(
@@ -395,7 +383,6 @@ def _verify_flow(
 
     res = yield ["test", "--manifest-path", manifest, "--test", "bus_sim", fmt]
     gate2, _ = _analyze(res, "gate2", loc, seen, tests=True)
-    # Library diagnostics replayed during the bus_sim build were already counted under Gate 1b.
     return VerifyReport(
         chip_id=chip_id,
         gate1a_pass=True,
@@ -403,6 +390,12 @@ def _verify_flow(
         gate2_pass=not gate2,
         failures=gate1b + gate2,
     )
+
+
+def _report(stop: StopIteration) -> VerifyReport:
+    if not isinstance(stop.value, VerifyReport):
+        raise TypeError(f"verify flow returned {type(stop.value).__name__}, expected VerifyReport")
+    return stop.value
 
 
 def verify_chip(
@@ -413,13 +406,13 @@ def verify_chip(
     try:
         args = next(flow)
     except StopIteration as stop:
-        return stop.value  # type: ignore[no-any-return]
+        return _report(stop)
     env = _cargo_env(cargo_target_dir)
     while True:
         try:
             args = flow.send(run_cargo(args, env))
         except StopIteration as stop:
-            return stop.value  # type: ignore[no-any-return]
+            return _report(stop)
 
 
 async def averify_chip(
@@ -436,7 +429,7 @@ async def averify_chip(
     try:
         args = next(flow)
     except StopIteration as stop:
-        return stop.value  # type: ignore[no-any-return]
+        return _report(stop)
     env = _cargo_env(cargo_target_dir)
 
     async def drive(first: list[str]) -> VerifyReport:
@@ -446,7 +439,7 @@ async def averify_chip(
             try:
                 current = flow.send(result)
             except StopIteration as stop:
-                return stop.value  # type: ignore[no-any-return]
+                return _report(stop)
 
     if semaphore is None:
         return await drive(args)

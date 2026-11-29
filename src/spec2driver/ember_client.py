@@ -16,18 +16,17 @@ import re
 import time
 from collections.abc import Awaitable, Callable, Iterable, Sequence
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, TypedDict
 
-import httpx
+import httpx2
 import openai
 
 from spec2driver.config import ALLOWED_EFFORTS, MAX_OUTPUT_TOKENS, PREFLIGHT_MAX_INPUT_TOKENS, Settings
-from spec2driver.ledger import BudgetExceededError, BudgetLedger, compute_cost_usd
-from spec2driver.models import Effort, Stage, TraceRecord
+from spec2driver.errors import BudgetExceededError, ContextBudgetError, EmberAPIError, MissingAPIKeyError
+from spec2driver.ledger import BudgetLedger, compute_cost_usd
+from spec2driver.models import EFFORT_BY_NAME, Effort, IngestMode, Stage, TraceRecord
 
-# Hard limit published by Meta for muse-ember-1.0.
 MAX_OUTPUT_TOKENS_LIMIT = 524_288
-# The only keyword arguments ever sent to `responses.create`. Anything else is a bug.
 ALLOWED_CREATE_KWARGS = frozenset(
     {"model", "input", "reasoning", "store", "max_output_tokens", "text", "prompt_cache_key"}
 )
@@ -41,32 +40,11 @@ BACKOFF_BASE_S = (1.0, 2.0, 4.0, 8.0)
 MAX_RETRY_AFTER_S = 60.0
 PREVIEW_CHARS = 400
 INGEST_MODES = frozenset({"pdf", "png", "text"})
-REQUEST_TIMEOUT = httpx.Timeout(600.0, connect=30.0)
-PREFLIGHT_TIMEOUT = httpx.Timeout(60.0, connect=30.0)
+REQUEST_TIMEOUT = httpx2.Timeout(600.0, connect=30.0)
+PREFLIGHT_TIMEOUT = httpx2.Timeout(60.0, connect=30.0)
 
 _BASE64_RE = re.compile(r"data:[\w.+-]+/[\w.+-]+;base64,[A-Za-z0-9+/=\s]+")
 _FENCE_RE = re.compile(r"^```[A-Za-z0-9_-]*\s*\n?(.*?)\n?\s*```$", re.DOTALL)
-
-
-class ContextBudgetError(RuntimeError):
-    """Pre-flight count exceeded 195,000 tokens. Callers must split the page batch and retry."""
-
-    def __init__(self, input_tokens: int, limit: int = PREFLIGHT_MAX_INPUT_TOKENS):
-        super().__init__(f"pre-flight input_tokens={input_tokens} exceeds limit {limit}; split the batch")
-        self.input_tokens = int(input_tokens)
-        self.limit = limit
-
-
-class EmberAPIError(RuntimeError):
-    """Non-retryable (or retries exhausted) failure talking to the Meta Model API."""
-
-    def __init__(self, message: str, *, status_code: int | None = None):
-        super().__init__(message)
-        self.status_code = status_code
-
-
-class MissingAPIKeyError(EmberAPIError):
-    """A live call was attempted without MODEL_API_KEY configured."""
 
 
 class _RetryableHTTPError(EmberAPIError):
@@ -96,10 +74,18 @@ class EmberResponse:
     raw_usage: dict[str, Any] | None = None
 
 
-# --------------------------------------------------------------------------- helpers
+class _CallIdentity(TypedDict):
+    chip_id: str
+    stage: Stage
+    model: str
+    reasoning_effort: Effort
+    ingest_mode: IngestMode
+    pages: list[int]
+    preflight_input_tokens: int
+    prompt_preview: str
 
 
-def validate_effort(effort: Any) -> str:
+def validate_effort(effort: object) -> Effort:
     if effort is None or not isinstance(effort, str) or not effort.strip():
         raise ValueError("reasoning effort is required (omitting it defaults to 'max'); pass one of "
                          f"{sorted(ALLOWED_EFFORTS)}")
@@ -107,7 +93,7 @@ def validate_effort(effort: Any) -> str:
         raise ValueError("reasoning effort 'none' is unsupported by muse-ember-1.0 (HTTP 400)")
     if effort not in ALLOWED_EFFORTS:
         raise ValueError(f"invalid reasoning effort {effort!r}; expected one of {sorted(ALLOWED_EFFORTS)}")
-    return effort
+    return EFFORT_BY_NAME[effort]
 
 
 def parse_json_text(text: str) -> Any:
@@ -196,7 +182,7 @@ def _retry_info(exc: BaseException) -> tuple[bool, float | None]:
         if exc.status_code in RETRYABLE_STATUS:
             return True, _parse_retry_after(getattr(exc.response, "headers", None))
         return False, None
-    if isinstance(exc, openai.APIConnectionError | httpx.TimeoutException | httpx.TransportError):
+    if isinstance(exc, openai.APIConnectionError | httpx2.TimeoutException | httpx2.TransportError):
         return True, None
     if isinstance(exc, TimeoutError):
         return True, None
@@ -241,9 +227,9 @@ def possibly_billed(exc: BaseException) -> bool:
     """True when the request may have reached the server and been billed despite the client-side failure."""
     if isinstance(exc, asyncio.CancelledError | KeyboardInterrupt | TimeoutError):
         return True
-    if isinstance(exc, openai.APITimeoutError | openai.APIConnectionError | httpx.TimeoutException):
+    if isinstance(exc, openai.APITimeoutError | openai.APIConnectionError | httpx2.TimeoutException):
         return True
-    return isinstance(exc, httpx.TransportError) and not isinstance(exc, httpx.ConnectError)
+    return isinstance(exc, httpx2.TransportError) and not isinstance(exc, httpx2.ConnectError)
 
 
 def prefix_cache_key(input: list[dict[str, Any]]) -> str | None:
@@ -278,7 +264,6 @@ def _output_text(response: Any) -> str:
         text = None
     if isinstance(text, str):
         return text
-    # Fallback: walk output[].content[].text
     chunks: list[str] = []
     for item in getattr(response, "output", None) or []:
         for c in getattr(item, "content", None) or []:
@@ -292,9 +277,6 @@ def _default_jitter(base: float) -> float:
     return base + random.uniform(0.0, base * 0.25)
 
 
-# --------------------------------------------------------------------------- client
-
-
 class EmberClient:
     def __init__(
         self,
@@ -302,7 +284,7 @@ class EmberClient:
         ledger: BudgetLedger,
         *,
         openai_client: Any | None = None,
-        http_client: httpx.AsyncClient | None = None,
+        http_client: httpx2.AsyncClient | None = None,
         sleep: Callable[[float], Awaitable[Any]] = asyncio.sleep,
         jitter: Callable[[float], float] = _default_jitter,
         warm_wait_s: float = 120.0,
@@ -311,16 +293,12 @@ class EmberClient:
         self.ledger = ledger
         self._openai = openai_client
         self._owns_http = http_client is None
-        self._http = http_client if http_client is not None else httpx.AsyncClient(timeout=REQUEST_TIMEOUT)
+        self._http = http_client if http_client is not None else httpx2.AsyncClient(timeout=REQUEST_TIMEOUT)
         self._sleep = sleep
         self._jitter = jitter
         self._count_accepts_text: bool | None = None
-        # Cache warm-up gate: the first call for each static prefix runs alone so it writes the server-side
-        # prefix cache; concurrent siblings sharing that prefix wait for it, then read the cache.
         self._prefix_warm: dict[str, asyncio.Event] = {}
         self.warm_wait_s = warm_wait_s
-
-    # ------------------------------------------------------------------ plumbing
 
     def _api_key(self) -> str:
         key = self.settings.model_api_key
@@ -335,9 +313,9 @@ class EmberClient:
         if self._openai is None:
             self._openai = openai.AsyncOpenAI(
                 base_url=self.settings.base_url,
-                api_key=self._api_key(),  # never None: the SDK would fall back to OPENAI_API_KEY
+                api_key=self._api_key(),
                 http_client=self._http,
-                max_retries=0,  # retries are governed by _with_retries only
+                max_retries=0,
                 timeout=REQUEST_TIMEOUT,
             )
         return self._openai
@@ -358,7 +336,7 @@ class EmberClient:
                 attempt += 1
                 await self._sleep(delay)
 
-    async def _post_count(self, body: dict[str, Any]) -> httpx.Response:
+    async def _post_count(self, body: dict[str, Any]) -> httpx2.Response:
         url = self.settings.base_url.rstrip("/") + "/responses/input_tokens"
         headers = {"Authorization": f"Bearer {self._api_key()}", "Content-Type": "application/json"}
         resp = await self._http.post(url, json=body, headers=headers, timeout=PREFLIGHT_TIMEOUT)
@@ -370,8 +348,6 @@ class EmberClient:
             )
         return resp
 
-    # ------------------------------------------------------------------ public API
-
     async def count_input_tokens(self, *, input: list[dict[str, Any]], text: dict[str, Any] | None = None) -> int:
         """Free pre-flight count via ``POST {base_url}/responses/input_tokens``."""
         self._api_key()
@@ -381,7 +357,6 @@ class EmberClient:
             body["text"] = text
         resp = await self._with_retries(lambda: self._post_count(body))
         if resp.status_code == 400 and send_text:
-            # Count endpoint rejected `text`: fall back once to {model, input} and remember.
             body = {"model": self.settings.model, "input": input}
             resp = await self._with_retries(lambda: self._post_count(body))
             if resp.status_code < 400:
@@ -434,9 +409,9 @@ class EmberClient:
         json_schema: dict[str, Any] | None = None,
         max_output_tokens: int | None = None,
         pages: Iterable[int] = (),
-        ingest_mode: str = "png",
+        ingest_mode: IngestMode = "png",
     ) -> EmberResponse:
-        effort = validate_effort(effort)  # type: ignore[assignment]
+        effort = validate_effort(effort)
         if stage not in MAX_OUTPUT_TOKENS:
             raise ValueError(f"unknown stage {stage!r}; expected one of {sorted(MAX_OUTPUT_TOKENS)}")
         if ingest_mode not in INGEST_MODES:
@@ -448,7 +423,6 @@ class EmberClient:
             raise ValueError(f"max_output_tokens must be in 1..{MAX_OUTPUT_TOKENS_LIMIT}, got {max_out}")
         pages = list(pages)
         if not all(isinstance(p, int) and not isinstance(p, bool) and p >= 1 for p in pages):
-            # Validated up front: an invalid trace record discovered after billing would be lost.
             raise ValueError(f"pages must be 1-based integers >= 1, got {pages!r}")
         text: dict[str, Any] | None = None
         if json_schema is not None:
@@ -476,34 +450,33 @@ class EmberClient:
 
     async def _create_response_inner(
         self, *, kwargs: dict[str, Any], text: dict[str, Any] | None, input: list[dict[str, Any]], chip_id: str,
-        stage: str, effort: str, ingest_mode: str, pages: list[int], max_out: int,
+        stage: Stage, effort: Effort, ingest_mode: IngestMode, pages: list[int], max_out: int,
         json_schema: dict[str, Any] | None,
     ) -> EmberResponse:
+        """Billed-call protocol: free pre-flight count (over 195K raises before any reservation), conservative
+        reservation (all input uncached + full output allowance), the call itself, then exact usage committed
+        before parsing. A timeout, dropped connection or cancellation may still be billed server-side, so it is
+        charged at the reservation estimate; definite rejections record $0; missing usage charges the estimate."""
         prompt_preview = summarize_input(input)
-        # 1. Free pre-flight count. Over the limit -> no reservation, no create call.
         preflight = await self.count_input_tokens(input=input, text=text)
         if preflight > PREFLIGHT_MAX_INPUT_TOKENS:
             raise ContextBudgetError(preflight)
 
-        # 2. Conservative reservation: all input uncached + the full output allowance.
         estimate = compute_cost_usd(preflight, 0, max_out)
         reservation_id = self.ledger.reserve_budget(chip_id=chip_id, stage=stage, estimated_cost_usd=estimate)
 
-        common = {
+        common: _CallIdentity = {
             "chip_id": chip_id, "stage": stage, "model": self.settings.model, "reasoning_effort": effort,
             "ingest_mode": ingest_mode, "pages": pages, "preflight_input_tokens": preflight,
             "prompt_preview": prompt_preview,
         }
 
-        # 3. The billed call (reservation held across retries; released/recorded on any failure).
         t0 = time.monotonic()
         try:
             client = self._get_openai()
             response = await self._with_retries(lambda: client.responses.create(**kwargs))
         except BaseException as exc:
             latency_ms = int((time.monotonic() - t0) * 1000)
-            # A timeout / dropped connection / cancellation may still have been billed server-side, so charge
-            # the conservative reservation estimate (never under-count). Definite rejections record $0.
             maybe_billed = possibly_billed(exc)
             charged_in, charged_out = (preflight, max_out) if maybe_billed else (0, 0)
             note = " [charged conservative estimate: request may have been billed]" if maybe_billed else ""
@@ -518,10 +491,8 @@ class EmberClient:
             raise
         latency_ms = int((time.monotonic() - t0) * 1000)
 
-        # 4. Commit exact usage BEFORE anything else that could fail (the call is already billed).
         usage = extract_usage(response)
         if usage is None:
-            # No usage reported: charge the conservative estimate rather than under-count spend.
             usage = EmberUsage(input_tokens=preflight, cached_tokens=0, output_tokens=max_out, reasoning_tokens=0)
         out_text = _output_text(response)
         trace = self.ledger.commit_call(
@@ -530,7 +501,6 @@ class EmberClient:
             latency_ms=latency_ms, status="ok", response_preview=_truncate(_scrub(out_text)),
         )
 
-        # 5. Parse structured output (failure -> parsed=None; callers validate with Pydantic).
         parsed: dict[str, Any] | None = None
         if json_schema is not None:
             try:
@@ -543,7 +513,7 @@ class EmberClient:
             call_id=reservation_id,
             text=out_text,
             parsed=parsed,
-            usage=EmberUsage(  # as billed (cached clamped to input)
+            usage=EmberUsage(
                 input_tokens=trace.input_tokens,
                 cached_tokens=trace.cached_tokens,
                 output_tokens=trace.output_tokens,

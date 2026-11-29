@@ -1,0 +1,17 @@
+[DEMO FAULT INJECTION] bme280: register CTRL_MEAS field mode now spans [2:0], overlapping field osrs_p [4:2]
+[DEMO FAULT INJECTION] bme280: post-injection gates 1a=False 1b=False 2=False
+╭─────────────────────────── spec2driver run --demo ───────────────────────────╮
+│ Model muse-ember-1.0   Hard Cap $8.50   Spend $0.8949   Cache Hit 18.6%      │
+│ Tokens Saved 1,398,064 ($0.1342)   Calls 395                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+┏━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━┳━━━━━━┳━━━━━━┳━━━━━┳━━━━━━┳━━━━━━━┓
+┃ Chip ┃ Pages (Kept/To… ┃ Stage      ┃ Ef… ┃ Gat… ┃ Gat… ┃ Ga… ┃ Ret… ┃ Cost… ┃
+┡━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━╇━━━━━━╇━━━━━━╇━━━━━╇━━━━━━╇━━━━━━━┩
+│ ads… │           13/57 │ done       │ -   │  ✓   │  ✓   │  ✓  │    0 │ 0.01… │
+│ bme… │           25/60 │ done (hea… │ -   │  ✓   │  ✓   │  ✓  │    1 │ 0.02… │
+│ ina… │           15/38 │ done       │ -   │  ✓   │  ✓   │  ✓  │    0 │ 0.01… │
+└──────┴─────────────────┴────────────┴─────┴──────┴──────┴─────┴──────┴───────┘
+Passed 3   Healed 1   Failed 0   Running 0   Elapsed 91.9sspend $0.8949 / cap $8.50 · calls 395 · cache hit 18.6% · cached 1,398,064 tok 
+(saved $0.1342) · calls >200K: 0
+3 passed (1 healed), 0 failed
+spec2driver run --demo --inject-demo-fault  7.85s user 2.17s system 10% cpu 1:32.38 total

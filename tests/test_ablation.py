@@ -45,9 +45,6 @@ def make_job(tmp_path: Path, chip_id: str, pages: int) -> ChipJob:
     return ChipJob(chip_id=chip_id, part_number=chip_id.upper(), vendor="V", protocol="i2c", pdf_path=pdf)
 
 
-# --------------------------------------------------------------------------- planning + prefix
-
-
 @pytest.mark.parametrize("count,size", [(1, 8), (8, 8), (9, 8), (37, 8), (20, 3), (0, 8)])
 def test_chunking_covers_all_pages_exactly_once(count, size):
     plan = ablation.plan_all_pages(count, size)
@@ -66,9 +63,6 @@ def test_salt_differs_across_chips_identical_within_chip():
     assert a1["role"] == "developer"
 
 
-# --------------------------------------------------------------------------- estimate
-
-
 async def test_estimate_uses_count_only(tmp_path):
     client = FakeEmberClient(chunk_payload)
     jobs = [make_job(tmp_path, "c1", 20), make_job(tmp_path, "c2", 8)]
@@ -80,7 +74,6 @@ async def test_estimate_uses_count_only(tmp_path):
     assert est.total_input_tokens == sum(c.input_tokens for c in est.chips)
     expected = (est.total_input_tokens * 0.10 + est.total_est_output_tokens * 0.50) / 1e6
     assert est.total_est_cost_usd == pytest.approx(expected, abs=1e-6)
-    # each image page counted by the fake at 1500 tokens
     assert est.chips[0].input_tokens > 20 * 1500
 
 
@@ -90,9 +83,6 @@ async def test_over_cap_estimate_refuses_with_zero_create_calls(tmp_path):
         await ablation.run_baseline(client, [make_job(tmp_path, "c1", 20)], work_dir=tmp_path / "work",
                                     mode="png", ledger=StubLedger(), cap_usd=0.001)
     assert client.calls == []
-
-
-# --------------------------------------------------------------------------- run
 
 
 async def test_run_kwargs_exact_and_checkpoint(tmp_path):
@@ -151,7 +141,6 @@ async def test_mid_run_cap_stop_records_partial(tmp_path):
     assert not (work / "ablation_baseline/c1/ir_raw.json").exists()
     status = json.loads((work / "ablation_baseline/c1/status.json").read_text())
     assert status["status"] == "partial"
-    # resume with more budget re-pays only the missing chunks
     client2 = FakeEmberClient(chunk_payload)
     res2 = await ablation.run_baseline(client2, [make_job(tmp_path, "c1", 32)], work_dir=work, mode="png",
                                        ledger=StubLedger())
@@ -165,9 +154,6 @@ async def test_context_budget_error_halves_chunk(tmp_path):
     assert res.chips[0].status == "done"
     assert client.rejected and all(len(c["pages"]) <= 4 for c in client.calls)
     assert sorted(p for c in client.calls for p in c["pages"]) == list(range(1, 9))
-
-
-# --------------------------------------------------------------------------- summarize
 
 
 def trace(chip, stage, cost, *, inp=1000, cached=0, out=100, reasoning=10, effort="low"):

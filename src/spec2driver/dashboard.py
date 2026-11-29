@@ -12,7 +12,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from rich.console import Group
+from rich.console import Group, JustifyMethod
 from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
@@ -102,8 +102,6 @@ class Dashboard:
         self.cached_tokens = 0
         self.calls = 0
 
-    # ------------------------------------------------------------------ inputs
-
     def update(self, event: Any) -> None:
         """Apply a `PipelineEvent` (or any object with the same attributes)."""
         row = self.rows.get(event.chip_id)
@@ -129,8 +127,6 @@ class Dashboard:
     def finish(self) -> None:
         self._t_end = self._clock()
 
-    # ------------------------------------------------------------------ derived
-
     @property
     def elapsed_s(self) -> float:
         return (self._t_end if self._t_end is not None else self._clock()) - self._t0
@@ -146,8 +142,6 @@ class Dashboard:
             "running": len(self.rows) - passed - failed,
             "total": len(self.rows),
         }
-
-    # ------------------------------------------------------------------ rendering
 
     def render_header(self) -> Panel:
         pct_cap = (self.spend_usd / self.hard_cap_usd * 100.0) if self.hard_cap_usd else 0.0
@@ -166,7 +160,7 @@ class Dashboard:
     def render_table(self) -> Table:
         table = Table(expand=True, header_style="bold", show_lines=False)
         for col in COLUMNS:
-            justify = "right" if col in {"Retries", "Cost ($)", "Pages (Kept/Total)"} else (
+            justify: JustifyMethod = "right" if col in {"Retries", "Cost ($)", "Pages (Kept/Total)"} else (
                 "center" if col.startswith("Gate") else "left")
             table.add_column(col, justify=justify, no_wrap=True)
         for chip_id in sorted(self.rows):

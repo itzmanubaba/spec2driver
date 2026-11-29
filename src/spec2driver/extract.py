@@ -54,8 +54,6 @@ class ExtractionError(RuntimeError):
     """Stage 2 produced no usable register map."""
 
 
-# --------------------------------------------------------------------------- scalar normalisation
-
 _HEX_PATTERNS = (
     (re.compile(r"^0x([0-9a-f]+)$"), 16),
     (re.compile(r"^([0-9a-f]+)h$"), 16),
@@ -64,6 +62,9 @@ _HEX_PATTERNS = (
     (re.compile(r"^([01]+)b$"), 2),
 )
 
+
+def _list_of(value: object) -> list[Any]:
+    return value if isinstance(value, list) else []
 
 def parse_hex_int(value: Any) -> int | None:
     """Parse ``0xD0`` / ``D0h`` / ``$D0`` / ``0b1101_0000`` / ``11010000b`` / JSON ints. Bare digit strings are
@@ -132,8 +133,6 @@ def normalize_access(value: Any) -> str | None:
     return None
 
 
-# --------------------------------------------------------------------------- identifier sanitisation
-
 _KEYWORDS_TEXT = (
     "as break const continue crate else enum extern false fn for if impl in let loop match mod move mut pub ref "
     "return self static struct super trait true type unsafe use where while async await dyn abstract become box do "
@@ -176,7 +175,7 @@ def is_reserved_field_name(name: Any) -> bool:
 def _unique(name: str, seen: set[str]) -> str:
     if name not in seen:
         return name
-    base = name.rstrip("_") or name  # "type_" -> "type_2" (sanitizers collapse "__", keep this idempotent)
+    base = name.rstrip("_") or name
     n = 2
     while f"{base}_{n}" in seen:
         n += 1
@@ -185,9 +184,6 @@ def _unique(name: str, seen: set[str]) -> str:
 
 def _one_line(text: Any) -> str:
     return " ".join(str(text).split()) if isinstance(text, str) else ""
-
-
-# --------------------------------------------------------------------------- piecewise chunk normalisation
 
 
 def _snap_page(value: Any, pages: Sequence[int]) -> int:
@@ -254,7 +250,7 @@ def normalize_register(raw: Any, pages: Sequence[int], default_width: int = 8) -
         log.debug("extract: dropping register without a parseable address %r", raw.get("address"))
         return None
     reg_access = normalize_access(raw.get("access"))
-    raw_fields = raw.get("fields") if isinstance(raw.get("fields"), list) else []
+    raw_fields = _list_of(raw.get("fields"))
     fields: list[dict[str, Any]] = []
     seen: set[str] = set()
     for rf in raw_fields:
@@ -370,12 +366,12 @@ def normalize_chunk_ir(
     data = raw if isinstance(raw, dict) else {}
     bus = normalize_bus(data.get("bus"), expected_protocol)
     default_width = bus["register_width_bits"] if bus else 8
-    regs_raw = data.get("registers") if isinstance(data.get("registers"), list) else []
+    regs_raw = _list_of(data.get("registers"))
     registers = [r for r in (normalize_register(x, pages, default_width) for x in regs_raw) if r is not None]
     if len(registers) < len(regs_raw):
         log.info("extract: %s pages %s dropped %d unsalvageable register(s)", chip_id, list(pages),
                  len(regs_raw) - len(registers))
-    init_raw = data.get("init_sequence") if isinstance(data.get("init_sequence"), list) else []
+    init_raw = _list_of(data.get("init_sequence"))
     return {
         "chip_id": chip_id,
         "part_number": part_number,
@@ -385,9 +381,6 @@ def normalize_chunk_ir(
         "registers": registers,
         "init_sequence": [s for s in (normalize_init_step(x, pages) for x in init_raw) if s is not None],
     }
-
-
-# --------------------------------------------------------------------------- deterministic merger
 
 
 def _richness(reg: dict[str, Any]) -> tuple[bool, int, bool, int]:
@@ -437,7 +430,6 @@ def merge_chunk_irs(
         for pages, has_bus, raw in chunks
     ]
 
-    # -- bus: prefer a chunk that contained bus_protocol pages, then chunk order.
     buses = sorted(
         ((not has_bus, idx, n["bus"]) for idx, (_, has_bus, n) in enumerate(norm) if n["bus"] is not None),
         key=lambda t: (t[0], t[1]),
@@ -458,7 +450,6 @@ def merge_chunk_irs(
     if expected_protocol in ("i2c", "spi") and bus["protocol"] != expected_protocol:
         conflicts.append({"kind": "bus_protocol", "kept": bus["protocol"], "expected": expected_protocol})
 
-    # -- registers grouped by integer address; richest entry wins, ties -> earliest chunk/position.
     groups: dict[int, list[tuple[int, int, dict[str, Any]]]] = {}
     for ci, (_, _, n) in enumerate(norm):
         for ri, reg in enumerate(n["registers"]):
@@ -508,7 +499,6 @@ def merge_chunk_irs(
 
     widths = {int(r["address"], 16): r["width_bits"] for r in merged}
 
-    # -- chip id: first non-null in chunk order. init: concatenated in chunk order, deduplicated.
     chip_id_check = next((dict(n["chip_id_check"]) for _, _, n in norm if n["chip_id_check"] is not None), None)
     if chip_id_check is not None:
         a = int(chip_id_check["register_address"], 16)
@@ -518,10 +508,10 @@ def merge_chunk_irs(
     for _, _, n in norm:
         for step in n["init_sequence"]:
             a, v = int(step["register_address"], 16), int(step["value"], 16)
-            key = (step["op"], a, v)
-            if key in seen_steps:
+            step_key = (step["op"], a, v)
+            if step_key in seen_steps:
                 continue
-            seen_steps.add(key)
+            seen_steps.add(step_key)
             init_sequence.append({**step, "value": _pad_value(step["value"], widths.get(a))})
 
     ir = RegisterMapIR.model_validate({
@@ -534,9 +524,6 @@ def merge_chunk_irs(
         "init_sequence": init_sequence,
     })
     return ir, conflicts
-
-
-# --------------------------------------------------------------------------- chunk planning + Stage 2 driver
 
 
 def _bus_pages(triage: TriageResult) -> set[int]:
@@ -620,7 +607,7 @@ async def extract_chip(
             media_blocks=media,
         )
         try:
-            async with sem:  # held ONLY around the API call (never across the recursive split)
+            async with sem:
                 response = await client.create_response(
                     chip_id=chip_id,
                     stage="extract",
@@ -651,5 +638,5 @@ async def extract_chip(
     chunks = [c for r in results for c in r]
     ir, conflicts = merge_chunk_irs(chip_id, part_number, vendor, chunks, expected_protocol=expected_protocol)
     atomic_write_json(chip_dir / "merge_conflicts.json", conflicts)
-    write_model(checkpoint, ir)  # written last: its presence marks Stage 2 complete
+    write_model(checkpoint, ir)
     return ir

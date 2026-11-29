@@ -47,9 +47,6 @@ def _trace_line(sample: dict[str, Any], **over: Any) -> str:
     return json.dumps(rec)
 
 
-# --------------------------------------------------------------------------- help
-
-
 def test_help_lists_all_commands(runner: CliRunner) -> None:
     res = runner.invoke(app, ["--help"])
     assert res.exit_code == 0, res.output
@@ -63,9 +60,6 @@ def test_ablation_without_key_refuses(runner: CliRunner, tmp_root: Path, monkeyp
     res = _invoke(runner, tmp_root, "ablation", "--estimate-only")
     assert res.exit_code != 0
     assert "MODEL_API_KEY" in res.output
-
-
-# --------------------------------------------------------------------------- budget
 
 
 def test_budget_empty_trace(runner: CliRunner, tmp_root: Path) -> None:
@@ -126,9 +120,6 @@ def test_budget_flags_calls_over_200k(runner: CliRunner, tmp_root: Path, sample_
     assert json.loads(res.stdout)["calls_over_200k"] == 1
 
 
-# --------------------------------------------------------------------------- demo-reset
-
-
 def test_demo_reset_only_removes_demo_output(runner: CliRunner, tmp_root: Path) -> None:
     demo = tmp_root / "demo_output"
     (demo / "work" / "bme280").mkdir(parents=True)
@@ -168,9 +159,6 @@ def test_reset_demo_importable(tmp_root: Path) -> None:
     assert not (tmp_root / "demo_output").exists()
 
 
-# --------------------------------------------------------------------------- run without key
-
-
 @pytest.mark.parametrize("cmd", [["run", "--demo"], ["smoke", "--chip", "bme280"]])
 def test_live_commands_without_key_exit_nonzero(
     runner: CliRunner, tmp_root: Path, monkeypatch: pytest.MonkeyPatch, cmd: list[str]
@@ -191,9 +179,6 @@ def test_live_commands_without_key_exit_nonzero(
     assert "MODEL_API_KEY" in res.output
     assert not (tmp_root / "traces").exists()
     assert not (tmp_root / "demo_output").exists()
-
-
-# --------------------------------------------------------------------------- manifest selection
 
 
 def test_select_chips_skips_bad_entries(tmp_root: Path) -> None:
@@ -220,9 +205,6 @@ def test_select_chips_skips_bad_entries(tmp_root: Path) -> None:
     assert ("nope", "not in manifest") in full.skipped
 
 
-# --------------------------------------------------------------------------- bench
-
-
 def test_bench_writes_schema_valid_report(
     runner: CliRunner, tmp_root: Path, sample_ir_dict: dict[str, Any], sample_samples: dict[str, Any]
 ) -> None:
@@ -232,7 +214,7 @@ def test_bench_writes_schema_valid_report(
     (tmp_root / "ground_truth" / "bme280.json").write_text(json.dumps(gt), encoding="utf-8")
 
     pred = copy.deepcopy(gt)
-    pred["registers"] = pred["registers"][:1]  # 1 of 2 registers -> recall 0.5
+    pred["registers"] = pred["registers"][:1]
     crate = tmp_root / "generated_crates" / "bme280"
     crate.mkdir(parents=True)
     (crate / "ir.json").write_text(json.dumps(pred), encoding="utf-8")
@@ -275,7 +257,7 @@ def test_bench_writes_schema_valid_report(
     assert cs["pages_dropped_pct"] == 95.0
     assert cs["healed_chips_count"] == 1
     assert cs["failed_chips"] == []
-    assert report["ablation"] == ablation  # preserved
+    assert report["ablation"] == ablation
     assert report["spend_summary"]["total_calls"] == 1
     assert report["spend_summary"]["hard_cap_usd"] == 8.5
     assert not list(traces.glob("*.tmp"))
@@ -286,8 +268,6 @@ def test_bench_without_ground_truth_fails(runner: CliRunner, tmp_root: Path) -> 
     assert res.exit_code != 0
     assert "ground truth" in res.output
 
-
-# --------------------------------------------------------------------------- verify output parsing
 
 CARGO_OUTPUT = """\
      Running unittests src/lib.rs (/t/debug/deps/aa-64240e36d9ffb262)
@@ -322,14 +302,11 @@ def test_verify_missing_workspace(runner: CliRunner, tmp_root: Path) -> None:
     assert "Cargo.toml" in res.output
 
 
-# --------------------------------------------------------------------------- dashboard
-
-
 def _event(chip: str, stage: str, **kw: Any) -> PipelineEvent:
     base: dict[str, Any] = {"effort": None, "pages_kept": None, "pages_total": None, "gate1a": None,
                             "gate1b": None, "gate2": None, "retries": 0, "cost_usd": 0.0, "error": None}
     base.update(kw)
-    return PipelineEvent(chip_id=chip, stage=stage, **base)  # type: ignore[arg-type]
+    return PipelineEvent(chip_id=chip, stage=stage, **base)
 
 
 def test_dashboard_renders_without_tty() -> None:

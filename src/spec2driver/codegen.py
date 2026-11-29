@@ -22,27 +22,20 @@ from spec2driver.models import BitField, RegisterMapIR
 
 TEMPLATES_DIR = REPO_ROOT / "templates"
 
-# Strict + reserved keywords (2015-2024 editions) plus primitive type names, which a module or
-# function could otherwise shadow.
-RUST_KEYWORDS = frozenset(
-    """
-    as async await break const continue crate dyn else enum extern false fn for gen if impl in let loop
-    match mod move mut pub ref return self static struct super trait true try type unsafe use where while
-    abstract become box do final macro override priv typeof unsized virtual yield union
-    u8 u16 u32 u64 u128 usize i8 i16 i32 i64 i128 isize f32 f64 bool char str
-    """.split()  # noqa: SIM905
-)
+RUST_KEYWORDS = frozenset((
+    "as", "async", "await", "break", "const", "continue", "crate", "dyn", "else", "enum", "extern", "false",
+    "fn", "for", "gen", "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub", "ref",
+    "return", "self", "static", "struct", "super", "trait", "true", "try", "type", "unsafe", "use", "where",
+    "while", "abstract", "become", "box", "do", "final", "macro", "override", "priv", "typeof", "unsized",
+    "virtual", "yield", "union", "u8", "u16", "u32", "u64", "u128", "usize", "i8", "i16", "i32", "i64",
+    "i128", "isize", "f32", "f64", "bool", "char", "str",
+))
 
 RAW_TYPES = {8: "u8", 16: "u16", 32: "u32"}
 HEX_DIGITS = {8: 2, 16: 4, 32: 8}
-# Pattern used to derive distinctive per-byte test values (so byte-order bugs are visible on the wire).
 _TEST_PATTERN = 0xA5C3_96E1
-# Names generated in the register Bits impl / regs module that register- or field-derived names must avoid.
 _RESERVED_FIELD_METHODS = frozenset({"raw", "from_raw"})
 _RESERVED_REG_MODULES = frozenset({"generated_tests"})
-
-
-# --------------------------------------------------------------------------- sanitizers
 
 
 def _collapse(text: str) -> str:
@@ -101,9 +94,6 @@ def _unique(base: str, taken: set[str], sep: str = "_") -> str:
     out = f"{stem}{sep}{n}"
     taken.add(out)
     return out
-
-
-# --------------------------------------------------------------------------- context building
 
 
 def _hex(value: int, bits: int) -> str:
@@ -359,9 +349,6 @@ def build_context(ir: RegisterMapIR) -> dict[str, Any]:
     }
 
 
-# --------------------------------------------------------------------------- rendering & IO
-
-
 def _env(templates_dir: Path | None = None) -> Environment:
     return Environment(
         loader=FileSystemLoader(str(templates_dir or TEMPLATES_DIR)),
@@ -389,8 +376,14 @@ def atomic_write_text(path: Path, text: str) -> bool:
     return True
 
 
+def canonical_ir(ir: RegisterMapIR) -> RegisterMapIR:
+    return ir.model_copy(update={"registers": sorted(ir.registers, key=lambda r: r.address_int)})
+
+
 def render_crate(ir: RegisterMapIR, templates_dir: Path | None = None) -> dict[str, str]:
-    """Render every crate file to text, keyed by crate-relative POSIX path."""
+    """Render every crate file to text, keyed by crate-relative POSIX path. Registers are canonicalized to
+    address order first, so the output depends only on the register map, never on extraction order."""
+    ir = canonical_ir(ir)
     env = _env(templates_dir)
     ctx = build_context(ir)
     ir_json = json.dumps(ir.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n"
@@ -415,4 +408,3 @@ def write_workspace(workspace_dir: Path, members: list[str]) -> None:
     env = _env()
     text = env.get_template("workspace_Cargo.toml.j2").render(members=sorted(set(members)))
     atomic_write_text(Path(workspace_dir) / "Cargo.toml", text)
-

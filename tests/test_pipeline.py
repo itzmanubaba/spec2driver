@@ -7,6 +7,7 @@ from typing import Any
 
 import pytest
 
+from spec2driver.errors import BudgetExceededError
 from spec2driver.models import RegisterMapIR, TriagePage, TriageResult, VerificationFailure, VerifyReport
 from spec2driver.pipeline import (
     BUDGET_CAP_MSG,
@@ -16,10 +17,6 @@ from spec2driver.pipeline import (
     make_heal_dep,
     run_pipeline,
 )
-
-
-class BudgetExceededError(RuntimeError):
-    pass
 
 
 class Tracker:
@@ -48,8 +45,8 @@ class Fakes:
         self.base_ir = base_ir
         self.api = Tracker()
         self.cargo = Tracker()
-        self.fail_verify: set[str] = set()   # chips whose verify always fails
-        self.heal_fixes: set[str] = set()    # chips that heal successfully
+        self.fail_verify: set[str] = set()
+        self.heal_fixes: set[str] = set()
         self.raise_in_extract: dict[str, BaseException] = {}
         self.calls: dict[str, list[str]] = {"triage": [], "extract": [], "verify": [], "heal": []}
         self.workspace: list[tuple[Path, list[str]]] = []
@@ -177,7 +174,7 @@ async def test_checkpoint_not_used_when_report_failed(fakes: Fakes):
     out = await run_pipeline([_job("a")], deps=deps)
     assert out[0].passed and not out[0].skipped_checkpoint
     assert len(fakes.calls["verify"]) == 2
-    assert not (deps.failed_dir / "a").exists()  # promoted back out of failed
+    assert not (deps.failed_dir / "a").exists()
 
 
 async def test_budget_error_stops_scheduling(fakes: Fakes):
@@ -195,7 +192,6 @@ async def test_budget_error_lets_in_flight_finish(fakes: Fakes):
     fakes.raise_in_extract = {"c0": BudgetExceededError("cap hit")}
     jobs = [_job(f"c{i}") for i in range(4)]
     out = {o.chip_id: o for o in await run_pipeline(jobs, deps=fakes.deps(), concurrency=2)}
-    # c1 was admitted alongside c0 and finishes; c2/c3 never start
     assert out["c1"].passed
     assert out["c2"].error == BUDGET_CAP_MSG and out["c3"].error == BUDGET_CAP_MSG
     assert sorted(fakes.calls["triage"]) == ["c0", "c1"]

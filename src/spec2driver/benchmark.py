@@ -133,9 +133,6 @@ def _missing_prediction(gt: RegisterMapIR) -> ChipScore:
     return ChipScore(score, 1, 1, 1)
 
 
-# --------------------------------------------------------------------------- trace aggregation
-
-
 def read_trace(path: Path) -> list[TraceRecord]:
     if not path.is_file():
         return []
@@ -201,8 +198,6 @@ def dump_json(path: Path, data: dict) -> None:
     tmp.replace(path)
 
 
-# --------------------------------------------------------------------------- demo-run exclusion
-
 DEMO_RUNS_FILE = Path("traces") / "demo_runs.json"
 
 
@@ -225,5 +220,4 @@ def record_demo_window(root: Path, start_utc: str, end_utc: str, note: str = "")
 
 
 def production_records(records: list[TraceRecord], windows: list[tuple[str, str]]) -> list[TraceRecord]:
-    # ISO-8601 UTC strings with a fixed format compare correctly as strings.
     return [r for r in records if not any(start <= r.timestamp_utc <= end for start, end in windows)]

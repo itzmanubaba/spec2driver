@@ -115,9 +115,6 @@ def test_sources_discovered() -> None:
     assert any(r.startswith("scripts/") for r in rels)
 
 
-# --------------------------------------------------------------------------- 1. single network choke point
-
-
 def test_only_ember_client_imports_openai() -> None:
     bad = []
     for s in SOURCES:
@@ -208,9 +205,6 @@ def test_base_url_constant_only_consumed_via_settings() -> None:
     assert not bad, f"base URL used outside config.py/ember_client.py: {bad}"
 
 
-# --------------------------------------------------------------------------- 2. explicit effort + stage
-
-
 def _stage_values() -> set[str]:
     from spec2driver.models import Stage
 
@@ -271,9 +265,6 @@ def test_pipeline_stage_effort_map_is_valid() -> None:
     assert {v for v in STAGE_EFFORT.values() if v is not None} <= ALLOWED_EFFORTS
 
 
-# --------------------------------------------------------------------------- 3. forbidden parameters
-
-
 def test_no_forbidden_keyword_arguments_anywhere() -> None:
     bad = []
     for s in SOURCES:
@@ -281,12 +272,11 @@ def test_no_forbidden_keyword_arguments_anywhere() -> None:
             for k in c.keywords:
                 if k.arg in FORBIDDEN_KWARGS:
                     bad.append(f"{s.at(c)} {k.arg}=")
-                elif k.arg is None and isinstance(k.value, ast.Dict):  # **{"temperature": ...}
+                elif k.arg is None and isinstance(k.value, ast.Dict):
                     for key in k.value.keys:
                         if isinstance(key, ast.Constant) and key.value in FORBIDDEN_KWARGS:
                             bad.append(f"{s.at(c)} **{{{key.value!r}: ...}}")
         for node in ast.walk(s.tree):
-            # kwargs["temperature"] = ... on a dict that is later splatted
             if isinstance(node, ast.Assign):
                 for t in node.targets:
                     if (
@@ -306,9 +296,6 @@ def test_ember_client_create_kwargs_allowlist_excludes_forbidden() -> None:
 
     assert not (ember_client.ALLOWED_CREATE_KWARGS & FORBIDDEN_KWARGS)
     assert FORBIDDEN_KWARGS <= ember_client.FORBIDDEN_CREATE_KWARGS
-
-
-# --------------------------------------------------------------------------- 4. static, cacheable prefixes
 
 
 def _module_functions(tree: ast.Module) -> dict[str, ast.FunctionDef]:
@@ -347,7 +334,7 @@ def test_static_prefix_builder_is_deterministic(name: str) -> None:
     from spec2driver import prompts
 
     fn = getattr(prompts, name)
-    raw = getattr(fn, "__wrapped__", fn)  # bypass functools.cache to really build twice
+    raw = getattr(fn, "__wrapped__", fn)
     first, second = raw(), raw()
     assert first == second and fn() == first, f"prompts.{name} output differs between calls"
     text_fns = [n for n in dir(prompts) if n.endswith("_prefix_text")]
@@ -395,9 +382,6 @@ def test_static_prefix_schema_helper_is_pure_file_read() -> None:
             assert ident not in {"datetime", "time", "uuid", "random", "now", "uuid4"}, (
                 f"models.py:{sub.lineno} ({fname}) uses {ident}"
             )
-
-
-# --------------------------------------------------------------------------- 5. config reads only <root>/.env
 
 
 def test_config_has_no_dotenv_search() -> None:
@@ -464,16 +448,13 @@ def test_load_settings_ignores_parent_dotenv(tmp_path: Path, monkeypatch: pytest
 
     def spy(self: Path, *a: object, **k: object) -> str:
         read.append(self)
-        return real_read_text(self, *a, **k)  # type: ignore[arg-type]
+        return real_read_text(self, *a, **k)
 
     monkeypatch.setattr(Path, "read_text", spy)
     s = config.load_settings(root)
     assert s.model_api_key is None
     assert s.hard_cap_usd == config.DEFAULT_HARD_CAP_USD
     assert all(p == root / ".env" for p in read), read
-
-
-# --------------------------------------------------------------------------- 6. single trace writer
 
 
 _WRITE_CALLEES = {"write_text", "write_bytes", "atomic_write_json", "write_model", "dump", "unlink", "rename",
@@ -494,13 +475,12 @@ def _is_write_open(call: ast.Call) -> bool:
             flags = ast.unparse(call.args[1]) if len(call.args) > 1 else ""
             return any(f in flags for f in ("O_WRONLY", "O_RDWR", "O_APPEND", "O_CREAT", "O_TRUNC"))
         mode_nodes = [k.value for k in call.keywords if k.arg == "mode"]
-        # builtin open(path, mode) vs Path.open(mode)
         positional = call.args[1:2] if isinstance(call.func, ast.Name) else call.args[0:1]
         for m in mode_nodes + positional:
             if isinstance(m, ast.Constant) and isinstance(m.value, str) and set(m.value) & set("wax+"):
                 return True
             if not isinstance(m, ast.Constant):
-                return True  # dynamic mode: treat as a write
+                return True
     return False
 
 
@@ -516,7 +496,6 @@ def test_only_ledger_writes_trace_jsonl() -> None:
                 target_nodes.append(c.func.value)
             if (_is_write_open(c) or name in _WRITE_CALLEES) and any(_mentions_trace(n) for n in target_nodes):
                 bad.append(f"{s.at(c)} {ast.unparse(c)[:80]}")
-            # settings.trace_jsonl may only be handed to the ledger or to read-only loaders
             for arg in target_nodes:
                 if (
                     isinstance(arg, ast.Attribute)
@@ -545,13 +524,10 @@ def test_trace_readers_are_read_only() -> None:
 
 def test_ledger_writes_trace_append_only() -> None:
     src = _source(LEDGER)
-    opens = [c for c in _calls(src.tree) if _is_write_open(c)]
-    assert len(opens) == 1, [src.at(c) for c in opens]
+    opens = [c for c in _calls(src.tree) if _is_write_open(c) and "trace_path" in ast.unparse(c.args[0])]
+    assert len(opens) == 1, f"ledger.py must open trace.jsonl for writing exactly once: {[src.at(c) for c in opens]}"
     flags = ast.unparse(opens[0].args[1])
     assert "O_APPEND" in flags and "O_TRUNC" not in flags, f"{src.at(opens[0])}: trace must be opened O_APPEND"
-
-
-# --------------------------------------------------------------------------- 7. hard cap
 
 
 def test_default_hard_cap_is_at_most_850() -> None:

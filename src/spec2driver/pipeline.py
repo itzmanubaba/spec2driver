@@ -129,9 +129,6 @@ class ChipOutcome:
         return self.healed_on_attempt is not None
 
 
-# --------------------------------------------------------------------------- helpers
-
-
 def atomic_write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
@@ -194,11 +191,8 @@ async def _emit(on_event: Callable[[PipelineEvent], Any] | None, st: ChipStatus)
         res = on_event(PipelineEvent.from_status(st))
         if inspect.isawaitable(res):
             await res
-    except Exception:  # a broken UI callback must never break the pipeline
+    except Exception:
         log.exception("on_event callback failed for %s", st.chip_id)
-
-
-# --------------------------------------------------------------------------- orchestrator
 
 
 async def run_pipeline(
@@ -312,16 +306,11 @@ async def run_pipeline(
         await _emit(on_event, st)
     outcomes = list(await asyncio.gather(*(run_one(job) for job in jobs)))
 
-    # Members = every promoted crate on disk (this run's passes + earlier passes). Failing chips were moved
-    # to failed_dir by _promote, so a subset run (`--chips`) never shrinks or breaks the workspace.
     members = sorted(
         d.name for d in deps.crates_dir.glob("*") if (d / "Cargo.toml").is_file() and (d / "ir.json").is_file()
     ) if deps.crates_dir.is_dir() else []
     deps.write_workspace(deps.crates_dir, members)
     return outcomes
-
-
-# --------------------------------------------------------------------------- production adapter
 
 
 def make_heal_dep(
