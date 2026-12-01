@@ -212,5 +212,6 @@ Chips that did not pass every gate:
 - Built during the Meta Muse Ember Hackathon, Nov 23 – Dec 2, 2026.
 - Every Muse Ember call is logged in `traces/trace.jsonl` ({{spend.total_calls}} calls, ${{spend.total_cost_usd}} total); `python scripts/check_budget.py` audits it.
 - Measured total spend: ${{spend.total_cost_usd}}. The ledger enforces a local `$8.50` hard cap, under the `$10.00` limit.
+- Spend from {{spend.archived_files}} superseded parallel branch(es) on the same API key is kept in `traces/archive/` ({{spend.archived_calls}} calls, ${{spend.archived_cost_usd}}; audit with `python scripts/check_budget.py traces/archive/<file>`). Total across all branches: **${{spend.all_branches_cost_usd}}**, still under the `$10.00` limit.
 - No secrets are committed: `.env` is gitignored, and the key is read only from the environment or `.env`.
 - This README is generated; `python scripts/render_readme.py --check` fails if it has drifted from the artifacts.
