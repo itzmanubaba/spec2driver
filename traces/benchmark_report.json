@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-28T16:21:52Z",
+  "generated_at_utc": "2026-12-01T21:29:59Z",
   "corpus_summary": {
     "total_chips": 36,
     "total_pdf_pages": 1704,
@@ -13,12 +13,12 @@
   },
   "gate3_ground_truth": {
     "macro_avg": {
-      "register_precision": 0.9877,
-      "register_recall": 0.9912,
-      "register_f1": 0.9891,
-      "reset_value_accuracy": 0.9273,
-      "access_mode_accuracy": 0.9683,
-      "bitfield_span_f1": 0.8575
+      "register_precision": 0.9876,
+      "register_recall": 0.992,
+      "register_f1": 0.9895,
+      "reset_value_accuracy": 0.9339,
+      "access_mode_accuracy": 0.9712,
+      "bitfield_span_f1": 0.8548
     },
     "per_chip": [
       {
@@ -140,6 +140,18 @@
         "reset_value_accuracy": 1.0,
         "access_mode_accuracy": 0.9524,
         "bitfield_span_f1": 0.8259
+      },
+      {
+        "chip_id": "pca9685",
+        "gt_registers": 75,
+        "pred_registers": 76,
+        "matched_registers": 75,
+        "register_precision": 0.9868,
+        "register_recall": 1.0,
+        "register_f1": 0.9934,
+        "reset_value_accuracy": 1.0,
+        "access_mode_accuracy": 1.0,
+        "bitfield_span_f1": 0.8276
       }
     ]
   },
@@ -162,14 +174,14 @@
     "cascade_wall_s": 258.53
   },
   "spend_summary": {
-    "total_calls": 372,
-    "total_input_tokens": 7111094,
-    "total_cached_tokens": 1351128,
-    "cache_hit_pct": 19.0,
-    "total_output_tokens": 532713,
-    "total_reasoning_tokens": 265141,
+    "total_calls": 417,
+    "total_input_tokens": 7938513,
+    "total_cached_tokens": 1478420,
+    "cache_hit_pct": 18.62,
+    "total_output_tokens": 569878,
+    "total_reasoning_tokens": 283225,
     "calls_over_200k": 0,
-    "total_cost_usd": 0.847758,
+    "total_cost_usd": 0.936862,
     "hard_cap_usd": 8.5
   }
 }

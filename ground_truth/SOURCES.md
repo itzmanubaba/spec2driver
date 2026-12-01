@@ -6,7 +6,7 @@ was transcribed from the exact datasheet PDF listed below (the file `scripts/fet
 for each chip (results below). `source_page` values are
 **1-indexed page numbers in that downloaded PDF**, not printed page numbers.
 
-This file covers the 8 chips in this batch. `bme280.json` and `ina219.json` are maintained separately.
+This file covers the 8 chips in this batch plus pca9685. `bme280.json` and `ina219.json` are maintained separately.
 
 ## Per-chip sources
 
@@ -20,6 +20,7 @@ This file covers the 8 chips in this batch. `bme280.json` and `ina219.json` are 
 | adxl345 | https://people.ece.ubc.ca/edc/7660.jan2018/ADXL345.pdf | `889e63f7503a0115054f9cbc5bdcdf175e549dabb629fa688167cb4dcbf80c74` | Rev. E | `adxl343` crate register map (NeoBirth/ADXL343.rs; ADXL343 and ADXL345 share the map; no `adxl345` crate fetched) | 30 |
 | lis3dh | https://cdn-learn.adafruit.com/assets/assets/000/085/846/original/lis3dh.pdf | `852bfcf1a993f04cc147f26a26612a22fdc307c234f3e53d2c24c850ad421533` | DocID17530 Rev 2 (Dec 2016) | `lis3dh` (BenBergman/lis3dh-rs); ST `lis3dh-pid` `lis3dh_reg.h` (bitfields) | 42 |
 | ds3231 | https://cdn-shop.adafruit.com/product-files/3013/DS3231.pdf | `5ead8440e491059cf9fa20d0c1bd00793dcefef014d7cbdd55577417012d4c82` | 19-5170 Rev 10 | `ds323x` (eldruin) | 19 |
+| pca9685 | https://cdn-shop.adafruit.com/datasheets/PCA9685.pdf | `237d47f339cac4c3a0d56a5f0b4d3c93df71e3eb43f36ac57ea4ff38e6b2e585` | Rev. 4 (16 Apr 2015) | none (no crate ref; PDF only) | 75 |
 
 Mirrors: st.com and analog.com block automated downloads (bot-wall stalls and HTTP/2 resets, also from alternate hosts).
 invensense.tdk.com now serves HTML. For these chips an unmodified manufacturer PDF was fetched from a reputable mirror;
@@ -130,3 +131,10 @@ Driver constants were fetched as plain text and regex-parsed; no driver code was
   - No rendered-page visual check was done for every mpu6050 bit diagram.
 - **Page citations:** `source_page` is the page holding each register's detail section or table, located by text search in
   the fetched PDF. Pages were not visually confirmed one by one.
+
+## pca9685 (added from the parallel `wave2-codegen` branch)
+
+Transcribed by an agent from the same NXP datasheet PDF the corpus uses (identical SHA-256). Judgment calls:
+TestMode 0xFF is excluded (Table 4 footnote [2]: "Reserved. Writes to this register may cause unpredictable
+results"); ALL_LED_* are WO (Table 8 "W only"); ALL_LED_ON_H/OFF_H reset 0x10 follows Table 8's literal default.
+The production prediction scores register F1 0.993 against it; the only disagreement is 0xFF.

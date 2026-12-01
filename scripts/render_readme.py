@@ -467,6 +467,22 @@ def build_context(art: Artifacts) -> Context:
                 "spend.last_call_utc": max(r.timestamp_utc for r in trace),
             }
         )
+        archive_files = sorted((art.root / "traces" / "archive").glob("*.jsonl"))
+        archived = []
+        for path in archive_files:
+            try:
+                archived.extend(read_trace(path))
+            except (ValidationError, ValueError) as exc:
+                raise RenderError(f"invalid artifact {_rel(art.root, path)}: {exc}") from exc
+        archived_cost = sum(r.cost_usd for r in archived)
+        v.update(
+            {
+                "spend.archived_calls": integer(len(archived)),
+                "spend.archived_cost_usd": money(archived_cost),
+                "spend.archived_files": integer(len(archive_files)),
+                "spend.all_branches_cost_usd": money(total + archived_cost),
+            }
+        )
         v["table:spend_by_stage"] = table_spend(
             _ordered(aggregate(trace, lambda r: r.stage), STAGE_ORDER), "Stage", total
         )

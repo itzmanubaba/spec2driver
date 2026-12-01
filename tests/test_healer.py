@@ -254,3 +254,52 @@ async def test_heal_with_real_prompt_builders(broken_ir, sample_ir_dict):
     sent = client.calls[0]["input"]
     assert sent[0] == prompts.build_repair_prefix()
     assert sent[1]["role"] == "user"
+
+
+
+
+@pytest.mark.live
+@pytest.mark.cargo
+def test_live_self_heal_repairs_corrupted_bme280(tmp_path):
+    """Corrupt CTRL_MEAS (osrs_p overlaps osrs_t) in the verified BME280 IR; one xhigh repair must turn it green."""
+    import asyncio
+    import json as _json
+
+    from spec2driver import verifier
+    from spec2driver.config import REPO_ROOT, load_settings
+    from spec2driver.ember_client import EmberClient
+    from spec2driver.healer import heal_chip_detailed
+    from spec2driver.ledger import BudgetLedger
+    from spec2driver.models import RegisterMapIR
+
+    settings = load_settings()
+    if not settings.model_api_key:
+        pytest.skip("MODEL_API_KEY not set")
+    pdf = REPO_ROOT / "datasheets" / "pdfs" / "bme280.pdf"
+    if not pdf.is_file():
+        pytest.skip("bme280.pdf not fetched (scripts/fetch_datasheets.py)")
+
+    data = _json.loads((REPO_ROOT / "ground_truth" / "bme280.json").read_text())
+    reg = next(r for r in data["registers"] if r["name"] == "CTRL_MEAS")
+    overlapping_osrs_p_msb = 6
+    next(f for f in reg["fields"] if f["name"] == "osrs_p")["msb"] = overlapping_osrs_p_msb
+    ir = RegisterMapIR.model_validate(data)
+    crate = tmp_path / "bme280"
+    target = settings.cargo_target_dir
+
+    async def verify(chip_id, ir_, crate_dir):
+        return await verifier.averify_chip(chip_id, ir_, crate_dir, cargo_target_dir=target)
+
+    async def go():
+        report = await verify("bme280", ir, crate)
+        assert not report.gate1a_pass and report.failures[0].register_name == "CTRL_MEAS"
+        ledger = BudgetLedger(settings.ledger_db, settings.trace_jsonl, settings.hard_cap_usd)
+        async with EmberClient(settings, ledger) as client:
+            return await heal_chip_detailed(client, ir=ir, report=report, pdf_path=pdf, crate_dir=crate,
+                                            page_count=60, verify=verify, ledger=ledger)
+
+    res = asyncio.run(go())
+    assert res.report.all_passed, res.report.failures
+    assert res.healed_on_attempt in (1, 2)
+    fixed = next(r for r in res.ir.registers if r.name == "CTRL_MEAS")
+    assert {(f.name, f.msb, f.lsb) for f in fixed.fields} >= {("osrs_t", 7, 5), ("osrs_p", 4, 2)}

@@ -186,7 +186,7 @@ async def test_budget_endpoint_matches_the_trace() -> None:
 async def test_benchmark_endpoint_serves_report_and_recent_trace() -> None:
     async with _client(create_app(REPO, _settings(), port=PORT)) as c:
         data = (await c.get("/api/benchmark")).json()
-    assert len(data["report"]["gate3_ground_truth"]["per_chip"]) == 10
+    assert len(data["report"]["gate3_ground_truth"]["per_chip"]) == len(list((REPO / "ground_truth").glob("*.json")))
     assert data["report"]["ablation"]["chips"]
     assert 0 < len(data["recent_trace"]) <= 25
 
