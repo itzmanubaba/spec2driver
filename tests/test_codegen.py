@@ -158,7 +158,7 @@ def test_failure_parsers_map_registers(repo_root: Path) -> None:
     res = verifier.CargoResult(101, out, "")
     fails = verifier._cargo_failures("gate2", res, ir, verifier._register_lookup(ir))
     got = {(f.register_name, f.source_page) for f in fails}
-    assert got == {("CTRL_MEAS", 28), ("ID", 27)}
+    assert got == {("CTRL_MEAS", 29), ("ID", 27)}
     assert all(f.gate == "gate2" for f in fails)
 
     diag = {

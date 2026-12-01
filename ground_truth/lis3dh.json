@@ -1,0 +1,1412 @@
+{
+  "chip_id": "lis3dh",
+  "part_number": "LIS3DH",
+  "vendor": "STMicroelectronics",
+  "bus": {
+    "protocol": "spi",
+    "i2c_addresses": [],
+    "spi_read_mask": "0x80",
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "little"
+  },
+  "chip_id_check": {
+    "register_address": "0x0F",
+    "expected_value": "0x33",
+    "source_page": 34
+  },
+  "registers": [
+    {
+      "name": "STATUS_REG_AUX",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary ADC data status register",
+      "fields": [
+        {
+          "name": "r_321or",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "321OR: 1, 2 and 3-axis data overrun"
+        },
+        {
+          "name": "r_3or",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "3OR"
+        },
+        {
+          "name": "r_2or",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "2OR"
+        },
+        {
+          "name": "r_1or",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "1OR"
+        },
+        {
+          "name": "r_321da",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "321DA: 1, 2 and 3-axis new data available"
+        },
+        {
+          "name": "r_3da",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "3DA"
+        },
+        {
+          "name": "r_2da",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "2DA"
+        },
+        {
+          "name": "r_1da",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "1DA"
+        }
+      ]
+    },
+    {
+      "name": "OUT_ADC1_L",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary 10-bit ADC channel 1 conversion (low byte)",
+      "fields": [
+        {
+          "name": "out_adc1_l",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "OUT_ADC1_L"
+        }
+      ]
+    },
+    {
+      "name": "OUT_ADC1_H",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary 10-bit ADC channel 1 conversion (high byte)",
+      "fields": [
+        {
+          "name": "out_adc1_h",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "OUT_ADC1_H"
+        }
+      ]
+    },
+    {
+      "name": "OUT_ADC2_L",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary 10-bit ADC channel 2 conversion (low byte)",
+      "fields": [
+        {
+          "name": "out_adc2_l",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "OUT_ADC2_L"
+        }
+      ]
+    },
+    {
+      "name": "OUT_ADC2_H",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary 10-bit ADC channel 2 conversion (high byte)",
+      "fields": [
+        {
+          "name": "out_adc2_h",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "OUT_ADC2_H"
+        }
+      ]
+    },
+    {
+      "name": "OUT_ADC3_L",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary 10-bit ADC channel 3 conversion (low byte) / temperature data",
+      "fields": [
+        {
+          "name": "out_adc3_l",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "OUT_ADC3_L"
+        }
+      ]
+    },
+    {
+      "name": "OUT_ADC3_H",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary 10-bit ADC channel 3 conversion (high byte) / temperature data",
+      "fields": [
+        {
+          "name": "out_adc3_h",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "OUT_ADC3_H"
+        }
+      ]
+    },
+    {
+      "name": "WHO_AM_I",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x33",
+      "source_page": 34,
+      "description": "Device identification register (dummy register)",
+      "fields": [
+        {
+          "name": "who_am_i",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "WHO_AM_I"
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG0",
+      "address": "0x1E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 34,
+      "description": "Control register 0",
+      "fields": [
+        {
+          "name": "sdo_pu_disc",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Disconnect SDO/SA0 pull-up"
+        }
+      ]
+    },
+    {
+      "name": "TEMP_CFG_REG",
+      "address": "0x1F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Temperature sensor / ADC configuration",
+      "fields": [
+        {
+          "name": "adc_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "ADC_EN"
+        },
+        {
+          "name": "temp_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "TEMP_EN"
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG1",
+      "address": "0x20",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x07",
+      "source_page": 35,
+      "description": "Control register 1: data rate, low-power, axis enables",
+      "fields": [
+        {
+          "name": "odr",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ODR[3:0] data rate selection"
+        },
+        {
+          "name": "lpen",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "LPEN"
+        },
+        {
+          "name": "zen",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "ZEN"
+        },
+        {
+          "name": "yen",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "YEN"
+        },
+        {
+          "name": "xen",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "XEN"
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG2",
+      "address": "0x21",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 36,
+      "description": "Control register 2: high-pass filter",
+      "fields": [
+        {
+          "name": "hpm",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "HPM"
+        },
+        {
+          "name": "hpcf",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "HPCF"
+        },
+        {
+          "name": "fds",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "FDS"
+        },
+        {
+          "name": "hpclick",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "HPCLICK"
+        },
+        {
+          "name": "hp_ia2",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "HP_IA2"
+        },
+        {
+          "name": "hp_ia1",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "HP_IA1"
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG3",
+      "address": "0x22",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 36,
+      "description": "Control register 3: INT1 routing",
+      "fields": [
+        {
+          "name": "i1_click",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "I1_CLICK"
+        },
+        {
+          "name": "i1_ia1",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "I1_IA1"
+        },
+        {
+          "name": "i1_ia2",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "I1_IA2"
+        },
+        {
+          "name": "i1_zyxda",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "I1_ZYXDA"
+        },
+        {
+          "name": "i1_321da",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "I1_321DA"
+        },
+        {
+          "name": "i1_wtm",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "I1_WTM"
+        },
+        {
+          "name": "i1_overrun",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "I1_OVERRUN"
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG4",
+      "address": "0x23",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 37,
+      "description": "Control register 4: BDU, endianness, full scale, HR, self-test, SPI mode",
+      "fields": [
+        {
+          "name": "bdu",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "BDU"
+        },
+        {
+          "name": "ble",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "BLE"
+        },
+        {
+          "name": "fs",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "FS"
+        },
+        {
+          "name": "hr",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "HR"
+        },
+        {
+          "name": "st",
+          "msb": 2,
+          "lsb": 1,
+          "access": "RW",
+          "description": "ST"
+        },
+        {
+          "name": "sim",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "SIM"
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG5",
+      "address": "0x24",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 38,
+      "description": "Control register 5: boot, FIFO enable, interrupt latch / 4D",
+      "fields": [
+        {
+          "name": "boot",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "BOOT"
+        },
+        {
+          "name": "fifo_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "FIFO_EN"
+        },
+        {
+          "name": "lir_int1",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "LIR_INT1"
+        },
+        {
+          "name": "d4d_int1",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "D4D_INT1"
+        },
+        {
+          "name": "lir_int2",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "LIR_INT2"
+        },
+        {
+          "name": "d4d_int2",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "D4D_INT2"
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG6",
+      "address": "0x25",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 38,
+      "description": "Control register 6: INT2 routing and polarity",
+      "fields": [
+        {
+          "name": "i2_click",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "I2_CLICK"
+        },
+        {
+          "name": "i2_ia1",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "I2_IA1"
+        },
+        {
+          "name": "i2_ia2",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "I2_IA2"
+        },
+        {
+          "name": "i2_boot",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "I2_BOOT"
+        },
+        {
+          "name": "i2_act",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "I2_ACT"
+        },
+        {
+          "name": "int_polarity",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "INT_POLARITY"
+        }
+      ]
+    },
+    {
+      "name": "REFERENCE",
+      "address": "0x26",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 39,
+      "description": "Reference value for interrupt generation",
+      "fields": [
+        {
+          "name": "ref",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Ref[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "STATUS_REG",
+      "address": "0x27",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Status register",
+      "fields": [
+        {
+          "name": "zyxor",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "ZYXOR"
+        },
+        {
+          "name": "zor",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "ZOR"
+        },
+        {
+          "name": "yor",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "YOR"
+        },
+        {
+          "name": "xor",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "XOR"
+        },
+        {
+          "name": "zyxda",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "ZYXDA"
+        },
+        {
+          "name": "zda",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "ZDA"
+        },
+        {
+          "name": "yda",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "YDA"
+        },
+        {
+          "name": "xda",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "XDA"
+        }
+      ]
+    },
+    {
+      "name": "OUT_X_L",
+      "address": "0x28",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "X-axis acceleration data (low byte), two's complement left-justified",
+      "fields": [
+        {
+          "name": "out_x_l",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "OUT_X_L"
+        }
+      ]
+    },
+    {
+      "name": "OUT_X_H",
+      "address": "0x29",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "X-axis acceleration data (high byte), two's complement left-justified",
+      "fields": [
+        {
+          "name": "out_x_h",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "OUT_X_H"
+        }
+      ]
+    },
+    {
+      "name": "OUT_Y_L",
+      "address": "0x2A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "Y-axis acceleration data (low byte), two's complement left-justified",
+      "fields": [
+        {
+          "name": "out_y_l",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "OUT_Y_L"
+        }
+      ]
+    },
+    {
+      "name": "OUT_Y_H",
+      "address": "0x2B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "Y-axis acceleration data (high byte), two's complement left-justified",
+      "fields": [
+        {
+          "name": "out_y_h",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "OUT_Y_H"
+        }
+      ]
+    },
+    {
+      "name": "OUT_Z_L",
+      "address": "0x2C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "Z-axis acceleration data (low byte), two's complement left-justified",
+      "fields": [
+        {
+          "name": "out_z_l",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "OUT_Z_L"
+        }
+      ]
+    },
+    {
+      "name": "OUT_Z_H",
+      "address": "0x2D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "Z-axis acceleration data (high byte), two's complement left-justified",
+      "fields": [
+        {
+          "name": "out_z_h",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "OUT_Z_H"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL_REG",
+      "address": "0x2E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 40,
+      "description": "FIFO control register",
+      "fields": [
+        {
+          "name": "fm",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "FIFO mode"
+        },
+        {
+          "name": "tr",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Trigger selection"
+        },
+        {
+          "name": "fth",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FTH"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_SRC_REG",
+      "address": "0x2F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 41,
+      "description": "FIFO source register",
+      "fields": [
+        {
+          "name": "wtm",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "WTM"
+        },
+        {
+          "name": "ovrn_fifo",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "OVRN_FIFO"
+        },
+        {
+          "name": "empty",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "EMPTY"
+        },
+        {
+          "name": "fss",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RO",
+          "description": "FSS"
+        }
+      ]
+    },
+    {
+      "name": "INT1_CFG",
+      "address": "0x30",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 41,
+      "description": "Interrupt 1 configuration",
+      "fields": [
+        {
+          "name": "aoi",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "AOI"
+        },
+        {
+          "name": "r_6d",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "R_6D"
+        },
+        {
+          "name": "zhie",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "ZHIE"
+        },
+        {
+          "name": "zlie",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ZLIE"
+        },
+        {
+          "name": "yhie",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "YHIE"
+        },
+        {
+          "name": "ylie",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "YLIE"
+        },
+        {
+          "name": "xhie",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "XHIE"
+        },
+        {
+          "name": "xlie",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "XLIE"
+        }
+      ]
+    },
+    {
+      "name": "INT1_SRC",
+      "address": "0x31",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 42,
+      "description": "Interrupt 1 source",
+      "fields": [
+        {
+          "name": "ia",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "IA"
+        },
+        {
+          "name": "zh",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "ZH"
+        },
+        {
+          "name": "zl",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "ZL"
+        },
+        {
+          "name": "yh",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "YH"
+        },
+        {
+          "name": "yl",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "YL"
+        },
+        {
+          "name": "xh",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "XH"
+        },
+        {
+          "name": "xl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "XL"
+        }
+      ]
+    },
+    {
+      "name": "INT1_THS",
+      "address": "0x32",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 43,
+      "description": "Interrupt 1 threshold",
+      "fields": [
+        {
+          "name": "ths",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "THS"
+        }
+      ]
+    },
+    {
+      "name": "INT1_DURATION",
+      "address": "0x33",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 43,
+      "description": "Interrupt 1 duration",
+      "fields": [
+        {
+          "name": "d",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "D[6:0] duration"
+        }
+      ]
+    },
+    {
+      "name": "INT2_CFG",
+      "address": "0x34",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 44,
+      "description": "Interrupt 2 configuration",
+      "fields": [
+        {
+          "name": "aoi",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "AOI"
+        },
+        {
+          "name": "r_6d",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "R_6D"
+        },
+        {
+          "name": "zhie",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "ZHIE"
+        },
+        {
+          "name": "zlie",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ZLIE"
+        },
+        {
+          "name": "yhie",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "YHIE"
+        },
+        {
+          "name": "ylie",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "YLIE"
+        },
+        {
+          "name": "xhie",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "XHIE"
+        },
+        {
+          "name": "xlie",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "XLIE"
+        }
+      ]
+    },
+    {
+      "name": "INT2_SRC",
+      "address": "0x35",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 45,
+      "description": "Interrupt 2 source",
+      "fields": [
+        {
+          "name": "ia",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "IA"
+        },
+        {
+          "name": "zh",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "ZH"
+        },
+        {
+          "name": "zl",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "ZL"
+        },
+        {
+          "name": "yh",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "YH"
+        },
+        {
+          "name": "yl",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "YL"
+        },
+        {
+          "name": "xh",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "XH"
+        },
+        {
+          "name": "xl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "XL"
+        }
+      ]
+    },
+    {
+      "name": "INT2_THS",
+      "address": "0x36",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 45,
+      "description": "Interrupt 2 threshold",
+      "fields": [
+        {
+          "name": "ths",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "THS"
+        }
+      ]
+    },
+    {
+      "name": "INT2_DURATION",
+      "address": "0x37",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 46,
+      "description": "Interrupt 2 duration",
+      "fields": [
+        {
+          "name": "d",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "D[6:0] duration"
+        }
+      ]
+    },
+    {
+      "name": "CLICK_CFG",
+      "address": "0x38",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 46,
+      "description": "Click interrupt configuration",
+      "fields": [
+        {
+          "name": "zd",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "ZD"
+        },
+        {
+          "name": "zs",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ZS"
+        },
+        {
+          "name": "yd",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "YD"
+        },
+        {
+          "name": "ys",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "YS"
+        },
+        {
+          "name": "xd",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "XD"
+        },
+        {
+          "name": "xs",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "XS"
+        }
+      ]
+    },
+    {
+      "name": "CLICK_SRC",
+      "address": "0x39",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 47,
+      "description": "Click interrupt source",
+      "fields": [
+        {
+          "name": "ia",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "IA"
+        },
+        {
+          "name": "dclick",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "DCLICK"
+        },
+        {
+          "name": "sclick",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "SCLICK"
+        },
+        {
+          "name": "sign",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "SIGN"
+        },
+        {
+          "name": "z",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Z"
+        },
+        {
+          "name": "y",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Y"
+        },
+        {
+          "name": "x",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "X"
+        }
+      ]
+    },
+    {
+      "name": "CLICK_THS",
+      "address": "0x3A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 47,
+      "description": "Click threshold",
+      "fields": [
+        {
+          "name": "lir_click",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "LIR_CLICK"
+        },
+        {
+          "name": "ths",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "THS"
+        }
+      ]
+    },
+    {
+      "name": "TIME_LIMIT",
+      "address": "0x3B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 47,
+      "description": "Click time limit",
+      "fields": [
+        {
+          "name": "tli",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "TLI"
+        }
+      ]
+    },
+    {
+      "name": "TIME_LATENCY",
+      "address": "0x3C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 48,
+      "description": "Click time latency",
+      "fields": [
+        {
+          "name": "tla",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "TLA"
+        }
+      ]
+    },
+    {
+      "name": "TIME_WINDOW",
+      "address": "0x3D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 48,
+      "description": "Click time window",
+      "fields": [
+        {
+          "name": "tw",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "TW"
+        }
+      ]
+    },
+    {
+      "name": "ACT_THS",
+      "address": "0x3E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 48,
+      "description": "Sleep-to-wake, return-to-sleep activation threshold",
+      "fields": [
+        {
+          "name": "acth",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "ACTH"
+        }
+      ]
+    },
+    {
+      "name": "ACT_DUR",
+      "address": "0x3F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 48,
+      "description": "Sleep-to-wake, return-to-sleep duration",
+      "fields": [
+        {
+          "name": "actd",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "ACTD"
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x0F",
+      "value": "0x33",
+      "source_page": 34
+    },
+    {
+      "op": "write",
+      "register_address": "0x20",
+      "value": "0x57",
+      "source_page": 35
+    },
+    {
+      "op": "write",
+      "register_address": "0x23",
+      "value": "0x80",
+      "source_page": 37
+    }
+  ]
+}

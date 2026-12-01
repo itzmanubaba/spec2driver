@@ -25,8 +25,258 @@
       "width_bits": 8,
       "access": "RO",
       "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib00 (read only, NVM trimming); holds dig_T1 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB01",
+      "address": "0x89",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib01 (read only, NVM trimming); holds dig_T1 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB02",
+      "address": "0x8A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib02 (read only, NVM trimming); holds dig_T2 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB03",
+      "address": "0x8B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib03 (read only, NVM trimming); holds dig_T2 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB04",
+      "address": "0x8C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib04 (read only, NVM trimming); holds dig_T3 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB05",
+      "address": "0x8D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib05 (read only, NVM trimming); holds dig_T3 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB06",
+      "address": "0x8E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib06 (read only, NVM trimming); holds dig_P1 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB07",
+      "address": "0x8F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib07 (read only, NVM trimming); holds dig_P1 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB08",
+      "address": "0x90",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib08 (read only, NVM trimming); holds dig_P2 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB09",
+      "address": "0x91",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib09 (read only, NVM trimming); holds dig_P2 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB10",
+      "address": "0x92",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib10 (read only, NVM trimming); holds dig_P3 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB11",
+      "address": "0x93",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib11 (read only, NVM trimming); holds dig_P3 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB12",
+      "address": "0x94",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib12 (read only, NVM trimming); holds dig_P4 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB13",
+      "address": "0x95",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib13 (read only, NVM trimming); holds dig_P4 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB14",
+      "address": "0x96",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib14 (read only, NVM trimming); holds dig_P5 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB15",
+      "address": "0x97",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib15 (read only, NVM trimming); holds dig_P5 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB16",
+      "address": "0x98",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib16 (read only, NVM trimming); holds dig_P6 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB17",
+      "address": "0x99",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib17 (read only, NVM trimming); holds dig_P6 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB18",
+      "address": "0x9A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib18 (read only, NVM trimming); holds dig_P7 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB19",
+      "address": "0x9B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib19 (read only, NVM trimming); holds dig_P7 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB20",
+      "address": "0x9C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib20 (read only, NVM trimming); holds dig_P8 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB21",
+      "address": "0x9D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib21 (read only, NVM trimming); holds dig_P8 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB22",
+      "address": "0x9E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib22 (read only, NVM trimming); holds dig_P9 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB23",
+      "address": "0x9F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib23 (read only, NVM trimming); holds dig_P9 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB24",
+      "address": "0xA0",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
       "source_page": 27,
-      "description": "First byte of the 26-byte calibration block calib00..calib25 (0x88-0xA1)",
+      "description": "Calibration data byte calib24 (read only, NVM trimming)",
+      "fields": []
+    },
+    {
+      "name": "CALIB25",
+      "address": "0xA1",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib25 (read only, NVM trimming); holds dig_H1 [7:0]",
       "fields": []
     },
     {
@@ -36,14 +286,14 @@
       "access": "RO",
       "reset_value": "0x60",
       "source_page": 27,
-      "description": "Chip identification number chip_id = 0x60",
+      "description": "Chip identification number chip_id[7:0] = 0x60",
       "fields": [
         {
           "name": "chip_id",
           "msb": 7,
           "lsb": 0,
           "access": "RO",
-          "description": "Chip ID 0x60"
+          "description": "Chip identification number"
         }
       ]
     },
@@ -54,14 +304,14 @@
       "access": "WO",
       "reset_value": "0x00",
       "source_page": 27,
-      "description": "Soft reset; writing 0xB6 resets the device",
+      "description": "Soft reset word; writing 0xB6 performs a complete power-on-reset. Readout value is always 0x00",
       "fields": [
         {
           "name": "reset",
           "msb": 7,
           "lsb": 0,
           "access": "WO",
-          "description": "Write 0xB6 to soft-reset"
+          "description": "Soft reset word; 0xB6 resets the device"
         }
       ]
     },
@@ -71,8 +321,158 @@
       "width_bits": 8,
       "access": "RO",
       "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib26 (read only, NVM trimming); holds dig_H2 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB27",
+      "address": "0xE2",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib27 (read only, NVM trimming); holds dig_H2 [15:8]",
+      "fields": []
+    },
+    {
+      "name": "CALIB28",
+      "address": "0xE3",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib28 (read only, NVM trimming); holds dig_H3 [7:0]",
+      "fields": []
+    },
+    {
+      "name": "CALIB29",
+      "address": "0xE4",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib29 (read only, NVM trimming); holds dig_H4 [11:4]",
+      "fields": []
+    },
+    {
+      "name": "CALIB30",
+      "address": "0xE5",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib30 (read only, NVM trimming); holds dig_H4 [3:0] (bits 3:0) / dig_H5 [3:0] (bits 7:4)",
+      "fields": []
+    },
+    {
+      "name": "CALIB31",
+      "address": "0xE6",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 24,
+      "description": "Calibration data byte calib31 (read only, NVM trimming); holds dig_H5 [11:4]",
+      "fields": []
+    },
+    {
+      "name": "CALIB32",
+      "address": "0xE7",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 25,
+      "description": "Calibration data byte calib32 (read only, NVM trimming); holds dig_H6",
+      "fields": []
+    },
+    {
+      "name": "CALIB33",
+      "address": "0xE8",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
       "source_page": 27,
-      "description": "First byte of the humidity calibration block calib26..calib41 (0xE1-0xF0)",
+      "description": "Calibration data byte calib33 (read only, NVM trimming)",
+      "fields": []
+    },
+    {
+      "name": "CALIB34",
+      "address": "0xE9",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte calib34 (read only, NVM trimming)",
+      "fields": []
+    },
+    {
+      "name": "CALIB35",
+      "address": "0xEA",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte calib35 (read only, NVM trimming)",
+      "fields": []
+    },
+    {
+      "name": "CALIB36",
+      "address": "0xEB",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte calib36 (read only, NVM trimming)",
+      "fields": []
+    },
+    {
+      "name": "CALIB37",
+      "address": "0xEC",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte calib37 (read only, NVM trimming)",
+      "fields": []
+    },
+    {
+      "name": "CALIB38",
+      "address": "0xED",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte calib38 (read only, NVM trimming)",
+      "fields": []
+    },
+    {
+      "name": "CALIB39",
+      "address": "0xEE",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte calib39 (read only, NVM trimming)",
+      "fields": []
+    },
+    {
+      "name": "CALIB40",
+      "address": "0xEF",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte calib40 (read only, NVM trimming)",
+      "fields": []
+    },
+    {
+      "name": "CALIB41",
+      "address": "0xF0",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte calib41 (read only, NVM trimming)",
       "fields": []
     },
     {
@@ -82,14 +482,14 @@
       "access": "RW",
       "reset_value": "0x00",
       "source_page": 28,
-      "description": "Humidity data acquisition options",
+      "description": "Humidity data acquisition options; effective only after a write to ctrl_meas",
       "fields": [
         {
           "name": "osrs_h",
           "msb": 2,
           "lsb": 0,
           "access": "RW",
-          "description": "Humidity oversampling"
+          "description": "Oversampling of humidity data"
         }
       ]
     },
@@ -107,14 +507,14 @@
           "msb": 3,
           "lsb": 3,
           "access": "RO",
-          "description": "Conversion running"
+          "description": "1 while a conversion is running"
         },
         {
           "name": "im_update",
           "msb": 0,
           "lsb": 0,
           "access": "RO",
-          "description": "NVM data being copied"
+          "description": "1 while NVM data are being copied to image registers"
         }
       ]
     },
@@ -124,29 +524,29 @@
       "width_bits": 8,
       "access": "RW",
       "reset_value": "0x00",
-      "source_page": 28,
-      "description": "Pressure/temperature data acquisition options",
+      "source_page": 29,
+      "description": "Pressure and temperature data acquisition options and sensor mode",
       "fields": [
         {
           "name": "osrs_t",
           "msb": 7,
           "lsb": 5,
           "access": "RW",
-          "description": "Temperature oversampling"
+          "description": "Oversampling of temperature data"
         },
         {
           "name": "osrs_p",
           "msb": 4,
           "lsb": 2,
           "access": "RW",
-          "description": "Pressure oversampling"
+          "description": "Oversampling of pressure data"
         },
         {
           "name": "mode",
           "msb": 1,
           "lsb": 0,
           "access": "RW",
-          "description": "Sensor mode"
+          "description": "Sensor mode: 00 sleep, 01/10 forced, 11 normal"
         }
       ]
     },
@@ -156,7 +556,7 @@
       "width_bits": 8,
       "access": "RW",
       "reset_value": "0x00",
-      "source_page": 29,
+      "source_page": 30,
       "description": "Rate, filter and interface options",
       "fields": [
         {
@@ -164,7 +564,7 @@
           "msb": 7,
           "lsb": 5,
           "access": "RW",
-          "description": "Standby time in normal mode"
+          "description": "Inactive duration t_standby in normal mode"
         },
         {
           "name": "filter",
@@ -178,7 +578,7 @@
           "msb": 0,
           "lsb": 0,
           "access": "RW",
-          "description": "Enable 3-wire SPI"
+          "description": "Enables 3-wire SPI interface when 1"
         }
       ]
     },
@@ -188,9 +588,17 @@
       "width_bits": 8,
       "access": "RO",
       "reset_value": "0x80",
-      "source_page": 30,
-      "description": "Raw pressure measurement bits [19:12]",
-      "fields": []
+      "source_page": 31,
+      "description": "MSB part up[19:12] of raw press measurement output",
+      "fields": [
+        {
+          "name": "press_msb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "up[19:12]"
+        }
+      ]
     },
     {
       "name": "PRESS_LSB",
@@ -198,9 +606,17 @@
       "width_bits": 8,
       "access": "RO",
       "reset_value": "0x00",
-      "source_page": 30,
-      "description": "Raw pressure measurement bits [11:4]",
-      "fields": []
+      "source_page": 31,
+      "description": "LSB part up[11:4] of raw press measurement output",
+      "fields": [
+        {
+          "name": "press_lsb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "up[11:4]"
+        }
+      ]
     },
     {
       "name": "PRESS_XLSB",
@@ -208,15 +624,15 @@
       "width_bits": 8,
       "access": "RO",
       "reset_value": "0x00",
-      "source_page": 30,
-      "description": "Raw pressure measurement bits [3:0] in bits 7:4",
+      "source_page": 31,
+      "description": "XLSB part up[3:0] of raw press measurement output (bits 7:4)",
       "fields": [
         {
           "name": "press_xlsb",
           "msb": 7,
           "lsb": 4,
           "access": "RO",
-          "description": "Pressure bits 3:0"
+          "description": "up[3:0]"
         }
       ]
     },
@@ -226,9 +642,17 @@
       "width_bits": 8,
       "access": "RO",
       "reset_value": "0x80",
-      "source_page": 30,
-      "description": "Raw temperature measurement bits [19:12]",
-      "fields": []
+      "source_page": 31,
+      "description": "MSB part ut[19:12] of raw temp measurement output",
+      "fields": [
+        {
+          "name": "temp_msb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "ut[19:12]"
+        }
+      ]
     },
     {
       "name": "TEMP_LSB",
@@ -236,9 +660,17 @@
       "width_bits": 8,
       "access": "RO",
       "reset_value": "0x00",
-      "source_page": 30,
-      "description": "Raw temperature measurement bits [11:4]",
-      "fields": []
+      "source_page": 31,
+      "description": "LSB part ut[11:4] of raw temp measurement output",
+      "fields": [
+        {
+          "name": "temp_lsb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "ut[11:4]"
+        }
+      ]
     },
     {
       "name": "TEMP_XLSB",
@@ -247,14 +679,14 @@
       "access": "RO",
       "reset_value": "0x00",
       "source_page": 31,
-      "description": "Raw temperature measurement bits [3:0] in bits 7:4",
+      "description": "XLSB part ut[3:0] of raw temp measurement output (bits 7:4)",
       "fields": [
         {
           "name": "temp_xlsb",
           "msb": 7,
           "lsb": 4,
           "access": "RO",
-          "description": "Temperature bits 3:0"
+          "description": "ut[3:0]"
         }
       ]
     },
@@ -265,8 +697,16 @@
       "access": "RO",
       "reset_value": "0x80",
       "source_page": 31,
-      "description": "Raw humidity measurement bits [15:8]",
-      "fields": []
+      "description": "MSB part uh[15:8] of raw humidity measurement output",
+      "fields": [
+        {
+          "name": "hum_msb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "uh[15:8]"
+        }
+      ]
     },
     {
       "name": "HUM_LSB",
@@ -275,8 +715,16 @@
       "access": "RO",
       "reset_value": "0x00",
       "source_page": 31,
-      "description": "Raw humidity measurement bits [7:0]",
-      "fields": []
+      "description": "LSB part uh[7:0] of raw humidity measurement output",
+      "fields": [
+        {
+          "name": "hum_lsb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "uh[7:0]"
+        }
+      ]
     }
   ],
   "init_sequence": [
@@ -290,19 +738,19 @@
       "op": "write",
       "register_address": "0xF2",
       "value": "0x01",
-      "source_page": 28
-    },
-    {
-      "op": "write",
-      "register_address": "0xF4",
-      "value": "0x27",
-      "source_page": 28
+      "source_page": 19
     },
     {
       "op": "write",
       "register_address": "0xF5",
-      "value": "0xA0",
-      "source_page": 29
+      "value": "0x00",
+      "source_page": 19
+    },
+    {
+      "op": "write",
+      "register_address": "0xF4",
+      "value": "0x25",
+      "source_page": 19
     }
   ]
 }

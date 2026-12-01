@@ -1,0 +1,2742 @@
+{
+  "chip_id": "lsm6ds3",
+  "part_number": "LSM6DS3TR-C",
+  "vendor": "STMicroelectronics",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x6A",
+      "0x6B"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "little"
+  },
+  "chip_id_check": {
+    "register_address": "0x0F",
+    "expected_value": "0x6A",
+    "source_page": 60
+  },
+  "registers": [
+    {
+      "name": "FUNC_CFG_ACCESS",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 53,
+      "description": "Enable embedded functions register",
+      "fields": [
+        {
+          "name": "func_cfg_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "FUNC_CFG_EN"
+        },
+        {
+          "name": "func_cfg_en_b",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "FUNC_CFG_EN_B"
+        }
+      ]
+    },
+    {
+      "name": "SENSOR_SYNC_TIME_FRAME",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 53,
+      "description": "Sensor synchronization time frame",
+      "fields": [
+        {
+          "name": "tph",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "TPH_[3:0] sync time frame, 500 ms step"
+        }
+      ]
+    },
+    {
+      "name": "SENSOR_SYNC_RES_RATIO",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 54,
+      "description": "Sensor synchronization resolution ratio",
+      "fields": [
+        {
+          "name": "rr",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "RR_[1:0] resolution ratio"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL1",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 54,
+      "description": "FIFO control register 1",
+      "fields": [
+        {
+          "name": "fth",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FTH_[7:0] FIFO threshold level"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL2",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 55,
+      "description": "FIFO control register 2",
+      "fields": [
+        {
+          "name": "timer_pedo_fifo_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "TIMER_PEDO_FIFO_EN"
+        },
+        {
+          "name": "timer_pedo_fifo_drdy",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "TIMER_PEDO_FIFO_DRDY"
+        },
+        {
+          "name": "fifo_temp_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "FIFO_TEMP_EN"
+        },
+        {
+          "name": "fth",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FTH_[10:8] FIFO threshold level"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL3",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 56,
+      "description": "FIFO control register 3",
+      "fields": [
+        {
+          "name": "dec_fifo_gyro",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RW",
+          "description": "DEC_FIFO_GYRO"
+        },
+        {
+          "name": "dec_fifo_xl",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "DEC_FIFO_XL"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL4",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 57,
+      "description": "FIFO control register 4",
+      "fields": [
+        {
+          "name": "stop_on_fth",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "STOP_ON_FTH"
+        },
+        {
+          "name": "only_high_data",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "ONLY_HIGH_DATA"
+        },
+        {
+          "name": "dec_ds4_fifo",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RW",
+          "description": "DEC_DS4_FIFO"
+        },
+        {
+          "name": "dec_ds3_fifo",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "DEC_DS3_FIFO"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL5",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 58,
+      "description": "FIFO control register 5",
+      "fields": [
+        {
+          "name": "odr_fifo",
+          "msb": 6,
+          "lsb": 3,
+          "access": "RW",
+          "description": "ODR_FIFO"
+        },
+        {
+          "name": "fifo_mode",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FIFO_MODE"
+        }
+      ]
+    },
+    {
+      "name": "DRDY_PULSE_CFG_G",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 59,
+      "description": "DataReady configuration register",
+      "fields": [
+        {
+          "name": "drdy_pulsed",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "DRDY_PULSED"
+        },
+        {
+          "name": "int2_wrist_tilt",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "INT2_WRIST_TILT"
+        }
+      ]
+    },
+    {
+      "name": "INT1_CTRL",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 59,
+      "description": "INT1 pin control",
+      "fields": [
+        {
+          "name": "int1_step_detector",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "INT1_STEP_DETECTOR"
+        },
+        {
+          "name": "int1_sign_mot",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "INT1_SIGN_MOT"
+        },
+        {
+          "name": "int1_full_flag",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "INT1_FULL_FLAG"
+        },
+        {
+          "name": "int1_fifo_ovr",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "INT1_FIFO_OVR"
+        },
+        {
+          "name": "int1_fth",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "INT1_FTH"
+        },
+        {
+          "name": "int1_boot",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "INT1_BOOT"
+        },
+        {
+          "name": "int1_drdy_g",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "INT1_DRDY_G"
+        },
+        {
+          "name": "int1_drdy_xl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "INT1_DRDY_XL"
+        }
+      ]
+    },
+    {
+      "name": "INT2_CTRL",
+      "address": "0x0E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 60,
+      "description": "INT2 pin control",
+      "fields": [
+        {
+          "name": "int2_step_delta",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "INT2_STEP_DELTA"
+        },
+        {
+          "name": "int2_step_count_ov",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "INT2_STEP_COUNT_OV"
+        },
+        {
+          "name": "int2_full_flag",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "INT2_FULL_FLAG"
+        },
+        {
+          "name": "int2_fifo_ovr",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "INT2_FIFO_OVR"
+        },
+        {
+          "name": "int2_fth",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "INT2_FTH"
+        },
+        {
+          "name": "int2_drdy_temp",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "INT2_DRDY_TEMP"
+        },
+        {
+          "name": "int2_drdy_g",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "INT2_DRDY_G"
+        },
+        {
+          "name": "int2_drdy_xl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "INT2_DRDY_XL"
+        }
+      ]
+    },
+    {
+      "name": "WHO_AM_I",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x6A",
+      "source_page": 60,
+      "description": "Who I am ID",
+      "fields": [
+        {
+          "name": "who_am_i",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "WHO_AM_I"
+        }
+      ]
+    },
+    {
+      "name": "CTRL1_XL",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 61,
+      "description": "Linear acceleration sensor control register 1",
+      "fields": [
+        {
+          "name": "odr_xl",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ODR_XL"
+        },
+        {
+          "name": "fs_xl",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "FS_XL"
+        },
+        {
+          "name": "lpf1_bw_sel",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "LPF1_BW_SEL"
+        },
+        {
+          "name": "bw0_xl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "BW0_XL"
+        }
+      ]
+    },
+    {
+      "name": "CTRL2_G",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 62,
+      "description": "Angular rate sensor control register 2",
+      "fields": [
+        {
+          "name": "odr_g",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ODR_G"
+        },
+        {
+          "name": "fs_g",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "FS_G"
+        },
+        {
+          "name": "fs_125",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "FS_125"
+        }
+      ]
+    },
+    {
+      "name": "CTRL3_C",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x04",
+      "source_page": 63,
+      "description": "Control register 3",
+      "fields": [
+        {
+          "name": "boot",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "BOOT"
+        },
+        {
+          "name": "bdu",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "BDU"
+        },
+        {
+          "name": "h_lactive",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "H_LACTIVE"
+        },
+        {
+          "name": "pp_od",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "PP_OD"
+        },
+        {
+          "name": "sim",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "SIM"
+        },
+        {
+          "name": "if_inc",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "IF_INC"
+        },
+        {
+          "name": "ble",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "BLE"
+        },
+        {
+          "name": "sw_reset",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "SW_RESET"
+        }
+      ]
+    },
+    {
+      "name": "CTRL4_C",
+      "address": "0x13",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 64,
+      "description": "Control register 4",
+      "fields": [
+        {
+          "name": "den_xl_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "DEN_XL_EN"
+        },
+        {
+          "name": "sleep",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "SLEEP"
+        },
+        {
+          "name": "int2_on_int1",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "INT2_ON_INT1"
+        },
+        {
+          "name": "den_drdy_int1",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "DEN_DRDY_INT1"
+        },
+        {
+          "name": "drdy_mask",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "DRDY_MASK"
+        },
+        {
+          "name": "i2c_disable",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "I2C_DISABLE"
+        },
+        {
+          "name": "lpf1_sel_g",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "LPF1_SEL_G"
+        }
+      ]
+    },
+    {
+      "name": "CTRL5_C",
+      "address": "0x14",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 64,
+      "description": "Control register 5",
+      "fields": [
+        {
+          "name": "rounding",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "ROUNDING"
+        },
+        {
+          "name": "den_lh",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "DEN_LH"
+        },
+        {
+          "name": "st_g",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "ST_G"
+        },
+        {
+          "name": "st_xl",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "ST_XL"
+        }
+      ]
+    },
+    {
+      "name": "CTRL6_C",
+      "address": "0x15",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 66,
+      "description": "Angular rate sensor control register 6",
+      "fields": [
+        {
+          "name": "trig_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "TRIG_EN"
+        },
+        {
+          "name": "lvl_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "LVL_EN"
+        },
+        {
+          "name": "lvl2_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "LVL2_EN"
+        },
+        {
+          "name": "xl_hm_mode",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "XL_HM_MODE"
+        },
+        {
+          "name": "usr_off_w",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "USR_OFF_W"
+        },
+        {
+          "name": "ftype",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FTYPE"
+        }
+      ]
+    },
+    {
+      "name": "CTRL7_G",
+      "address": "0x16",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 67,
+      "description": "Angular rate sensor control register 7",
+      "fields": [
+        {
+          "name": "g_hm_mode",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "G_HM_MODE"
+        },
+        {
+          "name": "hp_en_g",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "HP_EN_G"
+        },
+        {
+          "name": "hpm_g",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "HPM_G"
+        },
+        {
+          "name": "rounding_status",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "ROUNDING_STATUS"
+        }
+      ]
+    },
+    {
+      "name": "CTRL8_XL",
+      "address": "0x17",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 67,
+      "description": "Linear acceleration sensor control register 8",
+      "fields": [
+        {
+          "name": "lpf2_xl_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "LPF2_XL_EN"
+        },
+        {
+          "name": "hpcf_xl",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "HPCF_XL"
+        },
+        {
+          "name": "hp_ref_mode",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "HP_REF_MODE"
+        },
+        {
+          "name": "input_composite",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "INPUT_COMPOSITE"
+        },
+        {
+          "name": "hp_slope_xl_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "HP_SLOPE_XL_EN"
+        },
+        {
+          "name": "low_pass_on_6d",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LOW_PASS_ON_6D"
+        }
+      ]
+    },
+    {
+      "name": "CTRL9_XL",
+      "address": "0x18",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 68,
+      "description": "Linear acceleration sensor control register 9",
+      "fields": [
+        {
+          "name": "den_x",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "DEN_X"
+        },
+        {
+          "name": "den_y",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "DEN_Y"
+        },
+        {
+          "name": "den_z",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "DEN_Z"
+        },
+        {
+          "name": "den_xl_g",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "DEN_XL_G"
+        },
+        {
+          "name": "soft_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "SOFT_EN"
+        }
+      ]
+    },
+    {
+      "name": "CTRL10_C",
+      "address": "0x19",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 69,
+      "description": "Control register 10",
+      "fields": [
+        {
+          "name": "wrist_tilt_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "WRIST_TILT_EN"
+        },
+        {
+          "name": "timer_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "TIMER_EN"
+        },
+        {
+          "name": "pedo_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "PEDO_EN"
+        },
+        {
+          "name": "tilt_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "TILT_EN"
+        },
+        {
+          "name": "func_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "FUNC_EN"
+        },
+        {
+          "name": "pedo_rst_step",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "PEDO_RST_STEP"
+        },
+        {
+          "name": "sign_motion_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "SIGN_MOTION_EN"
+        }
+      ]
+    },
+    {
+      "name": "MASTER_CONFIG",
+      "address": "0x1A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 69,
+      "description": "Master configuration register",
+      "fields": [
+        {
+          "name": "drdy_on_int1",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "DRDY_ON_INT1"
+        },
+        {
+          "name": "data_valid_sel_fifo",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "DATA_VALID_SEL_FIFO"
+        },
+        {
+          "name": "start_config",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "START_CONFIG"
+        },
+        {
+          "name": "pull_up_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "PULL_UP_EN"
+        },
+        {
+          "name": "pass_through_mode",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "PASS_THROUGH_MODE"
+        },
+        {
+          "name": "iron_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "IRON_EN"
+        },
+        {
+          "name": "master_on",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "MASTER_ON"
+        }
+      ]
+    },
+    {
+      "name": "WAKE_UP_SRC",
+      "address": "0x1B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 70,
+      "description": "Wake up interrupt source register",
+      "fields": [
+        {
+          "name": "ff_ia",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "FF_IA"
+        },
+        {
+          "name": "sleep_state_ia",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "SLEEP_STATE_IA"
+        },
+        {
+          "name": "wu_ia",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "WU_IA"
+        },
+        {
+          "name": "x_wu",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "X_WU"
+        },
+        {
+          "name": "y_wu",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Y_WU"
+        },
+        {
+          "name": "z_wu",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Z_WU"
+        }
+      ]
+    },
+    {
+      "name": "TAP_SRC",
+      "address": "0x1C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 71,
+      "description": "Tap source register",
+      "fields": [
+        {
+          "name": "tap_ia",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "TAP_IA"
+        },
+        {
+          "name": "single_tap",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "SINGLE_TAP"
+        },
+        {
+          "name": "double_tap",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "DOUBLE_TAP"
+        },
+        {
+          "name": "tap_sign",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "TAP_SIGN"
+        },
+        {
+          "name": "x_tap",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "X_TAP"
+        },
+        {
+          "name": "y_tap",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Y_TAP"
+        },
+        {
+          "name": "z_tap",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Z_TAP"
+        }
+      ]
+    },
+    {
+      "name": "D6D_SRC",
+      "address": "0x1D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 72,
+      "description": "Portrait, landscape, face-up and face-down source register",
+      "fields": [
+        {
+          "name": "den_drdy",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "DEN_DRDY"
+        },
+        {
+          "name": "d6d_ia",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "D6D_IA"
+        },
+        {
+          "name": "zh",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "ZH"
+        },
+        {
+          "name": "zl",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "ZL"
+        },
+        {
+          "name": "yh",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "YH"
+        },
+        {
+          "name": "yl",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "YL"
+        },
+        {
+          "name": "xh",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "XH"
+        },
+        {
+          "name": "xl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "XL"
+        }
+      ]
+    },
+    {
+      "name": "STATUS_REG",
+      "address": "0x1E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 72,
+      "description": "Status register",
+      "fields": [
+        {
+          "name": "tda",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "TDA"
+        },
+        {
+          "name": "gda",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "GDA"
+        },
+        {
+          "name": "xlda",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "XLDA"
+        }
+      ]
+    },
+    {
+      "name": "OUT_TEMP_L",
+      "address": "0x20",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 73,
+      "description": "Temperature data output register",
+      "fields": [
+        {
+          "name": "temp",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Temp[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "OUT_TEMP_H",
+      "address": "0x21",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 73,
+      "description": "Temperature data output register",
+      "fields": [
+        {
+          "name": "temp",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Temp[15:8]"
+        }
+      ]
+    },
+    {
+      "name": "OUTX_L_G",
+      "address": "0x22",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 73,
+      "description": "Angular rate sensor X-axis output register (low byte)",
+      "fields": [
+        {
+          "name": "outx_l_g",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "OUTX_H_G",
+      "address": "0x23",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 73,
+      "description": "Angular rate sensor X-axis output register (high byte)",
+      "fields": [
+        {
+          "name": "outx_h_g",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[15:8]"
+        }
+      ]
+    },
+    {
+      "name": "OUTY_L_G",
+      "address": "0x24",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 74,
+      "description": "Angular rate sensor Y-axis output register (low byte)",
+      "fields": [
+        {
+          "name": "outy_l_g",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "OUTY_H_G",
+      "address": "0x25",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 74,
+      "description": "Angular rate sensor Y-axis output register (high byte)",
+      "fields": [
+        {
+          "name": "outy_h_g",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[15:8]"
+        }
+      ]
+    },
+    {
+      "name": "OUTZ_L_G",
+      "address": "0x26",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 74,
+      "description": "Angular rate sensor Z-axis output register (low byte)",
+      "fields": [
+        {
+          "name": "outz_l_g",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "OUTZ_H_G",
+      "address": "0x27",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 75,
+      "description": "Angular rate sensor Z-axis output register (high byte)",
+      "fields": [
+        {
+          "name": "outz_h_g",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[15:8]"
+        }
+      ]
+    },
+    {
+      "name": "OUTX_L_XL",
+      "address": "0x28",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 75,
+      "description": "Linear acceleration sensor X-axis output register (low byte)",
+      "fields": [
+        {
+          "name": "outx_l_xl",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "OUTX_H_XL",
+      "address": "0x29",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 75,
+      "description": "Linear acceleration sensor X-axis output register (high byte)",
+      "fields": [
+        {
+          "name": "outx_h_xl",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[15:8]"
+        }
+      ]
+    },
+    {
+      "name": "OUTY_L_XL",
+      "address": "0x2A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 75,
+      "description": "Linear acceleration sensor Y-axis output register (low byte)",
+      "fields": [
+        {
+          "name": "outy_l_xl",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "OUTY_H_XL",
+      "address": "0x2B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 76,
+      "description": "Linear acceleration sensor Y-axis output register (high byte)",
+      "fields": [
+        {
+          "name": "outy_h_xl",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[15:8]"
+        }
+      ]
+    },
+    {
+      "name": "OUTZ_L_XL",
+      "address": "0x2C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 76,
+      "description": "Linear acceleration sensor Z-axis output register (low byte)",
+      "fields": [
+        {
+          "name": "outz_l_xl",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "OUTZ_H_XL",
+      "address": "0x2D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 76,
+      "description": "Linear acceleration sensor Z-axis output register (high byte)",
+      "fields": [
+        {
+          "name": "outz_h_xl",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[15:8]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB1_REG",
+      "address": "0x2E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 76,
+      "description": "Sensor hub output register 1",
+      "fields": [
+        {
+          "name": "shub1",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub1_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB2_REG",
+      "address": "0x2F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 77,
+      "description": "Sensor hub output register 2",
+      "fields": [
+        {
+          "name": "shub2",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub2_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB3_REG",
+      "address": "0x30",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 77,
+      "description": "Sensor hub output register 3",
+      "fields": [
+        {
+          "name": "shub3",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub3_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB4_REG",
+      "address": "0x31",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 77,
+      "description": "Sensor hub output register 4",
+      "fields": [
+        {
+          "name": "shub4",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub4_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB5_REG",
+      "address": "0x32",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 77,
+      "description": "Sensor hub output register 5",
+      "fields": [
+        {
+          "name": "shub5",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub5_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB6_REG",
+      "address": "0x33",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 78,
+      "description": "Sensor hub output register 6",
+      "fields": [
+        {
+          "name": "shub6",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub6_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB7_REG",
+      "address": "0x34",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 78,
+      "description": "Sensor hub output register 7",
+      "fields": [
+        {
+          "name": "shub7",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub7_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB8_REG",
+      "address": "0x35",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 78,
+      "description": "Sensor hub output register 8",
+      "fields": [
+        {
+          "name": "shub8",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub8_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB9_REG",
+      "address": "0x36",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 78,
+      "description": "Sensor hub output register 9",
+      "fields": [
+        {
+          "name": "shub9",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub9_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB10_REG",
+      "address": "0x37",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 79,
+      "description": "Sensor hub output register 10",
+      "fields": [
+        {
+          "name": "shub10",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub10_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB11_REG",
+      "address": "0x38",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 79,
+      "description": "Sensor hub output register 11",
+      "fields": [
+        {
+          "name": "shub11",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub11_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB12_REG",
+      "address": "0x39",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 79,
+      "description": "Sensor hub output register 12",
+      "fields": [
+        {
+          "name": "shub12",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub12_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_STATUS1",
+      "address": "0x3A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 79,
+      "description": "FIFO status control register 1",
+      "fields": [
+        {
+          "name": "diff_fifo",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "DIFF_FIFO_[7:0] number of unread words"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_STATUS2",
+      "address": "0x3B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 80,
+      "description": "FIFO status control register 2",
+      "fields": [
+        {
+          "name": "waterm",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "WATERM"
+        },
+        {
+          "name": "over_run",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "OVER_RUN"
+        },
+        {
+          "name": "fifo_full_smart",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "FIFO_FULL_SMART"
+        },
+        {
+          "name": "fifo_empty",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "FIFO_EMPTY"
+        },
+        {
+          "name": "diff_fifo",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RO",
+          "description": "DIFF_FIFO_[10:8]"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_STATUS3",
+      "address": "0x3C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 80,
+      "description": "FIFO status control register 3",
+      "fields": [
+        {
+          "name": "fifo_pattern",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "FIFO_PATTERN_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_STATUS4",
+      "address": "0x3D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 81,
+      "description": "FIFO status control register 4",
+      "fields": [
+        {
+          "name": "fifo_pattern",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RO",
+          "description": "FIFO_PATTERN_[9:8]"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_DATA_OUT_L",
+      "address": "0x3E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 81,
+      "description": "FIFO data output register (low byte)",
+      "fields": [
+        {
+          "name": "data_out_fifo_l",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "DATA_OUT_FIFO_L"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_DATA_OUT_H",
+      "address": "0x3F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 81,
+      "description": "FIFO data output register (high byte)",
+      "fields": [
+        {
+          "name": "data_out_fifo_h",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "DATA_OUT_FIFO_H"
+        }
+      ]
+    },
+    {
+      "name": "TIMESTAMP0_REG",
+      "address": "0x40",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 82,
+      "description": "Timestamp first data output register",
+      "fields": [
+        {
+          "name": "timestamp0",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "TIMESTAMP0"
+        }
+      ]
+    },
+    {
+      "name": "TIMESTAMP1_REG",
+      "address": "0x41",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 82,
+      "description": "Timestamp second data output register",
+      "fields": [
+        {
+          "name": "timestamp1",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "TIMESTAMP1"
+        }
+      ]
+    },
+    {
+      "name": "TIMESTAMP2_REG",
+      "address": "0x42",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 82,
+      "description": "Timestamp third data output register",
+      "fields": [
+        {
+          "name": "timestamp2",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "TIMESTAMP2"
+        }
+      ]
+    },
+    {
+      "name": "STEP_TIMESTAMP_L",
+      "address": "0x49",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 83,
+      "description": "Step counter timestamp information register (LSbyte)",
+      "fields": [
+        {
+          "name": "step_timestamp_l",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "STEP_TIMESTAMP_L"
+        }
+      ]
+    },
+    {
+      "name": "STEP_TIMESTAMP_H",
+      "address": "0x4A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 83,
+      "description": "Step counter timestamp information register (MSbyte)",
+      "fields": [
+        {
+          "name": "step_timestamp_h",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "STEP_TIMESTAMP_H"
+        }
+      ]
+    },
+    {
+      "name": "STEP_COUNTER_L",
+      "address": "0x4B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 83,
+      "description": "Step counter output register (LSbyte)",
+      "fields": [
+        {
+          "name": "step_counter_l",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "STEP_COUNTER_L"
+        }
+      ]
+    },
+    {
+      "name": "STEP_COUNTER_H",
+      "address": "0x4C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 84,
+      "description": "Step counter output register (MSbyte)",
+      "fields": [
+        {
+          "name": "step_counter_h",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "STEP_COUNTER_H"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB13_REG",
+      "address": "0x4D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 84,
+      "description": "Sensor hub output register 13",
+      "fields": [
+        {
+          "name": "shub13",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub13_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB14_REG",
+      "address": "0x4E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 84,
+      "description": "Sensor hub output register 14",
+      "fields": [
+        {
+          "name": "shub14",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub14_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB15_REG",
+      "address": "0x4F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 84,
+      "description": "Sensor hub output register 15",
+      "fields": [
+        {
+          "name": "shub15",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub15_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB16_REG",
+      "address": "0x50",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 85,
+      "description": "Sensor hub output register 16",
+      "fields": [
+        {
+          "name": "shub16",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub16_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB17_REG",
+      "address": "0x51",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 85,
+      "description": "Sensor hub output register 17",
+      "fields": [
+        {
+          "name": "shub17",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub17_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "SENSORHUB18_REG",
+      "address": "0x52",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 85,
+      "description": "Sensor hub output register 18",
+      "fields": [
+        {
+          "name": "shub18",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SHub18_[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "FUNC_SRC1",
+      "address": "0x53",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 86,
+      "description": "Significant motion, tilt, step detector, hard/soft-iron and sensor hub interrupt source register",
+      "fields": [
+        {
+          "name": "step_count_delta_ia",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "STEP_COUNT_DELTA_IA"
+        },
+        {
+          "name": "sign_motion_ia",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "SIGN_MOTION_IA"
+        },
+        {
+          "name": "tilt_ia",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "TILT_IA"
+        },
+        {
+          "name": "step_detected",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "STEP_DETECTED"
+        },
+        {
+          "name": "step_overflow",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "STEP_OVERFLOW"
+        },
+        {
+          "name": "hi_fail",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "HI_FAIL"
+        },
+        {
+          "name": "si_end_op",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "SI_END_OP"
+        },
+        {
+          "name": "sensorhub_end_op",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "SENSORHUB_END_OP"
+        }
+      ]
+    },
+    {
+      "name": "FUNC_SRC2",
+      "address": "0x54",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 86,
+      "description": "Wrist tilt interrupt source register",
+      "fields": [
+        {
+          "name": "slave3_nack",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "SLAVE3_NACK"
+        },
+        {
+          "name": "slave2_nack",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "SLAVE2_NACK"
+        },
+        {
+          "name": "slave1_nack",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "SLAVE1_NACK"
+        },
+        {
+          "name": "slave0_nack",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "SLAVE0_NACK"
+        },
+        {
+          "name": "wrist_tilt_ia",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "WRIST_TILT_IA"
+        }
+      ]
+    },
+    {
+      "name": "WRIST_TILT_IA",
+      "address": "0x55",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 87,
+      "description": "Wrist tilt interrupt source register",
+      "fields": [
+        {
+          "name": "wrist_tilt_ia_xpos",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "WRIST_TILT_IA_XPOS"
+        },
+        {
+          "name": "wrist_tilt_ia_xneg",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "WRIST_TILT_IA_XNEG"
+        },
+        {
+          "name": "wrist_tilt_ia_ypos",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "WRIST_TILT_IA_YPOS"
+        },
+        {
+          "name": "wrist_tilt_ia_yneg",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "WRIST_TILT_IA_YNEG"
+        },
+        {
+          "name": "wrist_tilt_ia_zpos",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "WRIST_TILT_IA_ZPOS"
+        },
+        {
+          "name": "wrist_tilt_ia_zneg",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "WRIST_TILT_IA_ZNEG"
+        }
+      ]
+    },
+    {
+      "name": "TAP_CFG",
+      "address": "0x58",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 88,
+      "description": "Enables interrupt and inactivity functions, and tap recognition functions",
+      "fields": [
+        {
+          "name": "interrupts_enable",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "INTERRUPTS_ENABLE"
+        },
+        {
+          "name": "inact_en",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "INACT_EN"
+        },
+        {
+          "name": "slope_fds",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "SLOPE_FDS"
+        },
+        {
+          "name": "tap_x_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "TAP_X_EN"
+        },
+        {
+          "name": "tap_y_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "TAP_Y_EN"
+        },
+        {
+          "name": "tap_z_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "TAP_Z_EN"
+        },
+        {
+          "name": "lir",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LIR"
+        }
+      ]
+    },
+    {
+      "name": "TAP_THS_6D",
+      "address": "0x59",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 89,
+      "description": "Portrait/landscape position and tap function threshold register",
+      "fields": [
+        {
+          "name": "d4d_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "D4D_EN"
+        },
+        {
+          "name": "sixd_ths",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "SIXD_THS"
+        },
+        {
+          "name": "tap_ths",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "TAP_THS"
+        }
+      ]
+    },
+    {
+      "name": "INT_DUR2",
+      "address": "0x5A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 89,
+      "description": "Tap recognition function setting register",
+      "fields": [
+        {
+          "name": "dur",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "DUR"
+        },
+        {
+          "name": "quiet",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "QUIET"
+        },
+        {
+          "name": "shock",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "SHOCK"
+        }
+      ]
+    },
+    {
+      "name": "WAKE_UP_THS",
+      "address": "0x5B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 90,
+      "description": "Single and double-tap function threshold register",
+      "fields": [
+        {
+          "name": "single_double_tap",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "SINGLE_DOUBLE_TAP"
+        },
+        {
+          "name": "wk_ths",
+          "msb": 5,
+          "lsb": 0,
+          "access": "RW",
+          "description": "WK_THS"
+        }
+      ]
+    },
+    {
+      "name": "WAKE_UP_DUR",
+      "address": "0x5C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 90,
+      "description": "Free-fall, wakeup, timestamp and sleep mode functions duration setting register",
+      "fields": [
+        {
+          "name": "ff_dur5",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "FF_DUR5"
+        },
+        {
+          "name": "wake_dur",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "WAKE_DUR"
+        },
+        {
+          "name": "timer_hr",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "TIMER_HR"
+        },
+        {
+          "name": "sleep_dur",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "SLEEP_DUR"
+        }
+      ]
+    },
+    {
+      "name": "FREE_FALL",
+      "address": "0x5D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 91,
+      "description": "Free-fall function duration setting register",
+      "fields": [
+        {
+          "name": "ff_dur",
+          "msb": 7,
+          "lsb": 3,
+          "access": "RW",
+          "description": "FF_DUR[4:0]"
+        },
+        {
+          "name": "ff_ths",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FF_THS"
+        }
+      ]
+    },
+    {
+      "name": "MD1_CFG",
+      "address": "0x5E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 92,
+      "description": "Functions routing on INT1 register",
+      "fields": [
+        {
+          "name": "int1_inact_state",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "INT1_INACT_STATE"
+        },
+        {
+          "name": "int1_single_tap",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "INT1_SINGLE_TAP"
+        },
+        {
+          "name": "int1_wu",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "INT1_WU"
+        },
+        {
+          "name": "int1_ff",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "INT1_FF"
+        },
+        {
+          "name": "int1_double_tap",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "INT1_DOUBLE_TAP"
+        },
+        {
+          "name": "int1_6d",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "INT1_6D"
+        },
+        {
+          "name": "int1_tilt",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "INT1_TILT"
+        },
+        {
+          "name": "int1_timer",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "INT1_TIMER"
+        }
+      ]
+    },
+    {
+      "name": "MD2_CFG",
+      "address": "0x5F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 93,
+      "description": "Functions routing on INT2 register",
+      "fields": [
+        {
+          "name": "int2_inact_state",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "INT2_INACT_STATE"
+        },
+        {
+          "name": "int2_single_tap",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "INT2_SINGLE_TAP"
+        },
+        {
+          "name": "int2_wu",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "INT2_WU"
+        },
+        {
+          "name": "int2_ff",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "INT2_FF"
+        },
+        {
+          "name": "int2_double_tap",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "INT2_DOUBLE_TAP"
+        },
+        {
+          "name": "int2_6d",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "INT2_6D"
+        },
+        {
+          "name": "int2_tilt",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "INT2_TILT"
+        },
+        {
+          "name": "int2_iron",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "INT2_IRON"
+        }
+      ]
+    },
+    {
+      "name": "MASTER_CMD_CODE",
+      "address": "0x60",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 94,
+      "description": "Master command code used for stamping for sensor sync",
+      "fields": [
+        {
+          "name": "master_cmd_code",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "MASTER_CMD_CODE"
+        }
+      ]
+    },
+    {
+      "name": "SENS_SYNC_SPI_ERROR_CODE",
+      "address": "0x61",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 94,
+      "description": "Error code used for sensor synchronization",
+      "fields": [
+        {
+          "name": "error_code",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "ERROR_CODE"
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_X_L",
+      "address": "0x66",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 94,
+      "description": "External magnetometer raw data output X-axis (low byte)",
+      "fields": [
+        {
+          "name": "out_mag_raw_x_l",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_X_H",
+      "address": "0x67",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 94,
+      "description": "External magnetometer raw data output X-axis (high byte)",
+      "fields": [
+        {
+          "name": "out_mag_raw_x_h",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[15:8]"
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_Y_L",
+      "address": "0x68",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 95,
+      "description": "External magnetometer raw data output Y-axis (low byte)",
+      "fields": [
+        {
+          "name": "out_mag_raw_y_l",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_Y_H",
+      "address": "0x69",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 95,
+      "description": "External magnetometer raw data output Y-axis (high byte)",
+      "fields": [
+        {
+          "name": "out_mag_raw_y_h",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[15:8]"
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_Z_L",
+      "address": "0x6A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 95,
+      "description": "External magnetometer raw data output Z-axis (low byte)",
+      "fields": [
+        {
+          "name": "out_mag_raw_z_l",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[7:0]"
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_Z_H",
+      "address": "0x6B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 95,
+      "description": "External magnetometer raw data output Z-axis (high byte)",
+      "fields": [
+        {
+          "name": "out_mag_raw_z_h",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "D[15:8]"
+        }
+      ]
+    },
+    {
+      "name": "X_OFS_USR",
+      "address": "0x73",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 96,
+      "description": "Accelerometer X-axis user offset correction",
+      "fields": [
+        {
+          "name": "x_ofs_usr",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "X_OFS_USR"
+        }
+      ]
+    },
+    {
+      "name": "Y_OFS_USR",
+      "address": "0x74",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 96,
+      "description": "Accelerometer Y-axis user offset correction",
+      "fields": [
+        {
+          "name": "y_ofs_usr",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Y_OFS_USR"
+        }
+      ]
+    },
+    {
+      "name": "Z_OFS_USR",
+      "address": "0x75",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 96,
+      "description": "Accelerometer Z-axis user offset correction",
+      "fields": [
+        {
+          "name": "z_ofs_usr",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Z_OFS_USR"
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x0F",
+      "value": "0x6A",
+      "source_page": 60
+    },
+    {
+      "op": "write",
+      "register_address": "0x12",
+      "value": "0x44",
+      "source_page": 63
+    },
+    {
+      "op": "write",
+      "register_address": "0x10",
+      "value": "0x60",
+      "source_page": 61
+    },
+    {
+      "op": "write",
+      "register_address": "0x11",
+      "value": "0x60",
+      "source_page": 62
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "chip_id": "bmp280",
+  "part_number": "BMP280",
+  "vendor": "Bosch Sensortec",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x76",
+      "0x77"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0xD0",
+    "expected_value": "0x58",
+    "source_page": 24
+  },
+  "registers": [
+    {
+      "name": "CALIB00",
+      "address": "0x88",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib00 (read only, NVM trimming); holds dig_T1 LSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB01",
+      "address": "0x89",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib01 (read only, NVM trimming); holds dig_T1 MSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB02",
+      "address": "0x8A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib02 (read only, NVM trimming); holds dig_T2 LSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB03",
+      "address": "0x8B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib03 (read only, NVM trimming); holds dig_T2 MSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB04",
+      "address": "0x8C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib04 (read only, NVM trimming); holds dig_T3 LSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB05",
+      "address": "0x8D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib05 (read only, NVM trimming); holds dig_T3 MSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB06",
+      "address": "0x8E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib06 (read only, NVM trimming); holds dig_P1 LSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB07",
+      "address": "0x8F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib07 (read only, NVM trimming); holds dig_P1 MSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB08",
+      "address": "0x90",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib08 (read only, NVM trimming); holds dig_P2 LSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB09",
+      "address": "0x91",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib09 (read only, NVM trimming); holds dig_P2 MSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB10",
+      "address": "0x92",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib10 (read only, NVM trimming); holds dig_P3 LSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB11",
+      "address": "0x93",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib11 (read only, NVM trimming); holds dig_P3 MSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB12",
+      "address": "0x94",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib12 (read only, NVM trimming); holds dig_P4 LSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB13",
+      "address": "0x95",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib13 (read only, NVM trimming); holds dig_P4 MSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB14",
+      "address": "0x96",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib14 (read only, NVM trimming); holds dig_P5 LSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB15",
+      "address": "0x97",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib15 (read only, NVM trimming); holds dig_P5 MSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB16",
+      "address": "0x98",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib16 (read only, NVM trimming); holds dig_P6 LSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB17",
+      "address": "0x99",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib17 (read only, NVM trimming); holds dig_P6 MSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB18",
+      "address": "0x9A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib18 (read only, NVM trimming); holds dig_P7 LSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB19",
+      "address": "0x9B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib19 (read only, NVM trimming); holds dig_P7 MSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB20",
+      "address": "0x9C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib20 (read only, NVM trimming); holds dig_P8 LSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB21",
+      "address": "0x9D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib21 (read only, NVM trimming); holds dig_P8 MSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB22",
+      "address": "0x9E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib22 (read only, NVM trimming); holds dig_P9 LSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB23",
+      "address": "0x9F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib23 (read only, NVM trimming); holds dig_P9 MSB",
+      "fields": []
+    },
+    {
+      "name": "CALIB24",
+      "address": "0xA0",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib24 (read only, NVM trimming); holds reserved (Table 17)",
+      "fields": []
+    },
+    {
+      "name": "CALIB25",
+      "address": "0xA1",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Calibration data byte calib25 (read only, NVM trimming); holds reserved (Table 17)",
+      "fields": []
+    },
+    {
+      "name": "ID",
+      "address": "0xD0",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x58",
+      "source_page": 24,
+      "description": "Chip identification number chip_id[7:0] = 0x58",
+      "fields": [
+        {
+          "name": "chip_id",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Chip identification number"
+        }
+      ]
+    },
+    {
+      "name": "RESET",
+      "address": "0xE0",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Soft reset word; writing 0xB6 performs a complete power-on-reset. Readout value is always 0x00",
+      "fields": [
+        {
+          "name": "reset",
+          "msb": 7,
+          "lsb": 0,
+          "access": "WO",
+          "description": "Soft reset word; 0xB6 resets the device"
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "address": "0xF3",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 25,
+      "description": "Device status",
+      "fields": [
+        {
+          "name": "measuring",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "1 while a conversion is running"
+        },
+        {
+          "name": "im_update",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "1 while NVM data are being copied to image registers"
+        }
+      ]
+    },
+    {
+      "name": "CTRL_MEAS",
+      "address": "0xF4",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 25,
+      "description": "Pressure and temperature data acquisition options and sensor mode",
+      "fields": [
+        {
+          "name": "osrs_t",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Oversampling of temperature data"
+        },
+        {
+          "name": "osrs_p",
+          "msb": 4,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Oversampling of pressure data"
+        },
+        {
+          "name": "mode",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Sensor mode: 00 sleep, 01/10 forced, 11 normal"
+        }
+      ]
+    },
+    {
+      "name": "CONFIG",
+      "address": "0xF5",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 26,
+      "description": "Rate, filter and interface options",
+      "fields": [
+        {
+          "name": "t_sb",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Inactive duration t_standby in normal mode"
+        },
+        {
+          "name": "filter",
+          "msb": 4,
+          "lsb": 2,
+          "access": "RW",
+          "description": "IIR filter time constant"
+        },
+        {
+          "name": "spi3w_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Enables 3-wire SPI interface when 1"
+        }
+      ]
+    },
+    {
+      "name": "PRESS_MSB",
+      "address": "0xF7",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x80",
+      "source_page": 26,
+      "description": "MSB part up[19:12] of raw press measurement output",
+      "fields": [
+        {
+          "name": "press_msb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "up[19:12]"
+        }
+      ]
+    },
+    {
+      "name": "PRESS_LSB",
+      "address": "0xF8",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 26,
+      "description": "LSB part up[11:4] of raw press measurement output",
+      "fields": [
+        {
+          "name": "press_lsb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "up[11:4]"
+        }
+      ]
+    },
+    {
+      "name": "PRESS_XLSB",
+      "address": "0xF9",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 26,
+      "description": "XLSB part up[3:0] of raw press measurement output (bits 7:4)",
+      "fields": [
+        {
+          "name": "press_xlsb",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RO",
+          "description": "up[3:0]"
+        }
+      ]
+    },
+    {
+      "name": "TEMP_MSB",
+      "address": "0xFA",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x80",
+      "source_page": 27,
+      "description": "MSB part ut[19:12] of raw temp measurement output",
+      "fields": [
+        {
+          "name": "temp_msb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "ut[19:12]"
+        }
+      ]
+    },
+    {
+      "name": "TEMP_LSB",
+      "address": "0xFB",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 27,
+      "description": "LSB part ut[11:4] of raw temp measurement output",
+      "fields": [
+        {
+          "name": "temp_lsb",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "ut[11:4]"
+        }
+      ]
+    },
+    {
+      "name": "TEMP_XLSB",
+      "address": "0xFC",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 27,
+      "description": "XLSB part ut[3:0] of raw temp measurement output (bits 7:4)",
+      "fields": [
+        {
+          "name": "temp_xlsb",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RO",
+          "description": "ut[3:0]"
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0xD0",
+      "value": "0x58",
+      "source_page": 24
+    },
+    {
+      "op": "write",
+      "register_address": "0xF5",
+      "value": "0x00",
+      "source_page": 14
+    },
+    {
+      "op": "write",
+      "register_address": "0xF4",
+      "value": "0x25",
+      "source_page": 14
+    }
+  ]
+}

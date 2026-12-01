@@ -99,7 +99,7 @@
     },
     {
       "chip_id": "lsm6ds3",
-      "part_number": "LSM6DS3",
+      "part_number": "LSM6DS3TR-C",
       "vendor": "STMicroelectronics",
       "protocol": "i2c",
       "tier": 1,

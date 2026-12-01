@@ -80,9 +80,9 @@
 
 ## Wave 5 — Full 35-Chip Corpus, Gate 3 Ground-Truth Bench & Cascade Ablation (~$2.50–$3.80)
 **Specs to read:** `specs/06-ground-truth-and-ablation.md`
-- [ ] Implement `scripts/fetch_datasheets.py` using `datasheets/manifest.template.json` to fetch 30–40 real public PDFs, verify valid PDFs & SHA-256 hashes, and write `datasheets/manifest.json`. (Replace any dead/blocked URL with an equivalent open-access TI/Bosch/Microchip/ST/Analog datasheet.)
-- [ ] Build all 10 verified ground-truth JSONs in `ground_truth/` (`bme280`, `bmp280`, `mpu6050`, `ina219`, `ads1115`, `ssd1306`, `lsm6ds3`, `sht31`, `mcp23017`, `vl53l0x`) verified against real public Rust crates / manufacturer datasheets.
-- [ ] Implement `src/spec2driver/benchmark.py` and `tests/test_benchmark.py` (Gate 3 F1 scorer + 5-chip Cascade vs All-`xhigh` ablation runner).
+- [x] Implement `scripts/fetch_datasheets.py` using `datasheets/manifest.template.json` to fetch 30–40 real public PDFs, verify valid PDFs & SHA-256 hashes, and write `datasheets/manifest.json`. (Replace any dead/blocked URL with an equivalent open-access TI/Bosch/Microchip/ST/Analog datasheet.)
+- [x] Build all 10 verified ground-truth JSONs in `ground_truth/` (`bme280`, `bmp280`, `mpu6050`, `ina219`, `ads1115`, `ssd1306`, `lsm6ds3`, `sht31`, `mcp23017`, `vl53l0x`) verified against real public Rust crates / manufacturer datasheets.
+- [x] Implement `src/spec2driver/benchmark.py` and `tests/test_benchmark.py` (Gate 3 F1 scorer + 5-chip Cascade vs All-`xhigh` ablation runner).
 - [ ] Execute full batch run across all 30–40 datasheets (`spec2driver run --manifest datasheets/manifest.json --concurrency 6`).
 - [ ] Execute Gate 3 benchmark (`spec2driver bench`) and 5-chip ablation (`spec2driver ablation`).
 - **Wave 5 Gate:**

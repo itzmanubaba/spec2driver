@@ -7,8 +7,20 @@
     "i2c_addresses": [
       "0x40",
       "0x41",
+      "0x42",
+      "0x43",
       "0x44",
-      "0x45"
+      "0x45",
+      "0x46",
+      "0x47",
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B",
+      "0x4C",
+      "0x4D",
+      "0x4E",
+      "0x4F"
     ],
     "spi_read_mask": null,
     "address_bits": 8,
@@ -31,21 +43,21 @@
           "msb": 15,
           "lsb": 15,
           "access": "RW",
-          "description": "Reset bit"
+          "description": "Reset bit; 1 generates a system reset, self-clearing"
         },
         {
           "name": "brng",
           "msb": 13,
           "lsb": 13,
           "access": "RW",
-          "description": "Bus voltage range"
+          "description": "Bus voltage range: 0 = 16V FSR, 1 = 32V FSR"
         },
         {
           "name": "pg",
           "msb": 12,
           "lsb": 11,
           "access": "RW",
-          "description": "PGA gain and range"
+          "description": "PGA gain and range (shunt voltage only)"
         },
         {
           "name": "badc",
@@ -76,8 +88,8 @@
       "width_bits": 16,
       "access": "RO",
       "reset_value": null,
-      "source_page": 21,
-      "description": "Shunt voltage measurement data",
+      "source_page": 20,
+      "description": "Shunt voltage measurement data; bit layout (sign extension) depends on PGA setting",
       "fields": []
     },
     {
@@ -94,7 +106,7 @@
           "msb": 15,
           "lsb": 3,
           "access": "RO",
-          "description": "Bus voltage"
+          "description": "Bus voltage data BD12..BD0, LSB = 4 mV"
         },
         {
           "name": "cnvr",
@@ -120,7 +132,15 @@
       "reset_value": "0x0000",
       "source_page": 23,
       "description": "Power measurement data",
-      "fields": []
+      "fields": [
+        {
+          "name": "pd",
+          "msb": 15,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Power data PD15..PD0"
+        }
+      ]
     },
     {
       "name": "CURRENT",
@@ -129,8 +149,23 @@
       "access": "RO",
       "reset_value": "0x0000",
       "source_page": 23,
-      "description": "Current flowing through the shunt resistor",
-      "fields": []
+      "description": "Current flowing through the shunt resistor (2's complement)",
+      "fields": [
+        {
+          "name": "csign",
+          "msb": 15,
+          "lsb": 15,
+          "access": "RO",
+          "description": "Current sign bit"
+        },
+        {
+          "name": "cd",
+          "msb": 14,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Current data CD14..CD0"
+        }
+      ]
     },
     {
       "name": "CALIBRATION",
@@ -138,15 +173,15 @@
       "width_bits": 16,
       "access": "RW",
       "reset_value": "0x0000",
-      "source_page": 24,
-      "description": "Sets full-scale range and LSB of current and power measurements",
+      "source_page": 23,
+      "description": "Sets full-scale range and LSB of current and power measurements; FS0 is a void bit, always 0",
       "fields": [
         {
           "name": "fs",
           "msb": 15,
           "lsb": 1,
           "access": "RW",
-          "description": "Calibration value"
+          "description": "Calibration value FS15..FS1"
         }
       ]
     }
@@ -155,14 +190,14 @@
     {
       "op": "write",
       "register_address": "0x00",
-      "value": "0x399F",
-      "source_page": 19
+      "value": "0x019F",
+      "source_page": 26
     },
     {
       "op": "write",
       "register_address": "0x05",
-      "value": "0x1000",
-      "source_page": 24
+      "value": "0x5000",
+      "source_page": 26
     }
   ]
 }
