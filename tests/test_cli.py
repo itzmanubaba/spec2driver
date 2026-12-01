@@ -57,10 +57,16 @@ def test_help_lists_all_commands(runner: CliRunner) -> None:
         assert cmd in res.output
 
 
-def test_ablation_is_registered_stub(runner: CliRunner, tmp_root: Path) -> None:
+def test_ablation_requires_api_key_for_live_run(runner: CliRunner, tmp_root: Path) -> None:
     res = _invoke(runner, tmp_root, "ablation")
     assert res.exit_code != 0
-    assert "Wave 5" in res.output
+
+
+def test_ablation_summarize_only_is_offline(runner: CliRunner, tmp_root: Path) -> None:
+    res = _invoke(runner, tmp_root, "ablation", "--summarize-only", "--chips", "bme280")
+    assert res.exit_code == 0, res.output
+    report = json.loads((tmp_root / "traces" / "benchmark_report.json").read_text())
+    assert report["ablation"]["chips"] == ["bme280"]
 
 
 # --------------------------------------------------------------------------- budget

@@ -817,10 +817,90 @@ def bench(ctx: typer.Context) -> None:
 # --------------------------------------------------------------------------- ablation
 
 
+ABLATION_CHIPS = ("bme280", "ina219", "ads1115", "mpu6050", "mcp23017")
+
+
 @app.command()
-def ablation(ctx: typer.Context) -> None:
-    """Cascade vs All-xhigh cost/accuracy ablation (5 chips). Not implemented yet."""
-    raise _fail("ablation runner lands in Wave 5 (not implemented yet); no API calls were made", code=2)
+def ablation(
+    ctx: typer.Context,
+    manifest: Annotated[Path, typer.Option("--manifest")] = DEFAULT_MANIFEST,
+    chips: str = typer.Option(",".join(ABLATION_CHIPS), "--chips", help="Comma-separated chip_ids (3-5 Tier-1)."),
+    estimate_only: bool = typer.Option(False, "--estimate-only", help="Only price the baseline (free pre-flight)."),
+    summarize_only: bool = typer.Option(False, "--summarize-only",
+                                        help="Offline: score existing artifacts, make no API calls."),
+    concurrency: int = typer.Option(4, "--concurrency", min=1, max=12),
+    force: bool = typer.Option(False, "--force", help="Re-pay baseline chips that already have a checkpoint."),
+) -> None:
+    """Cascade vs All-xhigh cost/accuracy ablation (baseline capped at $1.50; cascade reuses production runs)."""
+    from spec2driver import ablation as abl
+    from spec2driver import benchmark
+
+    root = _root(ctx)
+    settings = _load_settings_or_exit(root)
+    chip_list = [c.strip() for c in chips.split(",") if c.strip()]
+    if not chip_list:
+        raise _fail("no chips selected")
+
+    if not summarize_only:
+        _require_api_key(settings)
+        sel = select_chips(root, _load_manifest(_resolve_manifest(root, manifest)), chips=chip_list)
+        for chip_id, why in sel.skipped:
+            err_console.print(f"[yellow]skipping {chip_id}[/yellow]: {why}")
+        if not sel.jobs:
+            raise _fail("no runnable chips selected")
+
+        async def _go() -> Any:
+            from spec2driver.ember_client import EmberClient
+            from spec2driver.ledger import BudgetLedger
+
+            ledger = BudgetLedger(settings.ledger_db, settings.trace_jsonl, settings.hard_cap_usd)
+            async with EmberClient(settings, ledger) as client:
+                est = await abl.estimate_baseline(client, sel.jobs, mode=settings.ingest_mode)
+                console.print_json(data=est.as_dict())
+                if estimate_only:
+                    return None
+                return await abl.run_baseline(client, sel.jobs, work_dir=settings.work_dir,
+                                              mode=settings.ingest_mode, ledger=ledger, force=force,
+                                              concurrency=concurrency)
+
+        try:
+            result = asyncio.run(_go())
+        except abl.AblationBudgetError as exc:
+            raise _fail(f"ablation refused: {exc}") from exc
+        if result is None:
+            raise typer.Exit(0)
+        for c in result.chips:
+            console.print(f"baseline {c.chip_id}: {c.status} ({c.chunks_done}/{c.chunks_total} chunks, "
+                          f"{c.wall_s:.1f}s){' - ' + c.error if c.error else ''}")
+        if result.stopped_for_cap:
+            err_console.print("[yellow]baseline stopped at the ablation spend cap; partial results scored[/yellow]")
+
+    try:
+        records = benchmark.read_trace(settings.trace_jsonl)
+        abl_model, extras = abl.summarize_ablation(root=root, chips=chip_list, trace_records=records,
+                                                   ground_truth_dir=root / "ground_truth")
+    except (ValidationError, ValueError) as exc:
+        raise _fail(f"invalid artifact: {str(exc).splitlines()[0]}") from exc
+
+    out_path = settings.traces_dir / "benchmark_report.json"
+    existing = _read_json(out_path)
+    report = existing if isinstance(existing, dict) else {}
+    report["ablation"] = abl_model.model_dump()
+    benchmark.dump_json(out_path, report)
+    benchmark.dump_json(settings.traces_dir / "ablation_details.json", extras)
+
+    a = abl_model
+    table = Table(title="Cascade vs All-xhigh ablation")
+    for col in ("Arm", "Cost $", "Register F1", "Bitfield F1", "Wall s"):
+        table.add_column(col, justify="left" if col == "Arm" else "right")
+    table.add_row("All-xhigh baseline", f"{a.baseline_cost_usd:.4f}", f"{a.baseline_register_f1:.3f}",
+                  f"{a.baseline_bitfield_f1:.3f}", f"{a.baseline_wall_s:.1f}")
+    table.add_row("Cascade", f"{a.cascade_cost_usd:.4f}", f"{a.cascade_register_f1:.3f}",
+                  f"{a.cascade_bitfield_f1:.3f}", f"{a.cascade_wall_s:.1f}")
+    console.print(table)
+    console.print(f"cost reduction: {a.cost_reduction_x:.2f}x · wrote {out_path}")
+    for note in extras.get("notes", []):
+        err_console.print(f"[dim]note: {note}[/dim]")
 
 
 # --------------------------------------------------------------------------- budget
