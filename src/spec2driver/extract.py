@@ -647,7 +647,9 @@ async def extract_chip(
         atomic_write_json(cache_path, {"pages": pages, "payload": payload})
         return [(pages, has_bus, payload)]
 
-    results = await gather_all(*(run_chunk(pages) for pages, _ in plan))
+    # Warm the provider's automatic prefix cache with one call before fanning out the rest.
+    results = [await run_chunk(plan[0][0])] if plan else []
+    results += await gather_all(*(run_chunk(pages) for pages, _ in plan[1:]))
     chunks = [c for r in results for c in r]
     ir, conflicts = merge_chunk_irs(chip_id, part_number, vendor, chunks, expected_protocol=expected_protocol)
     atomic_write_json(chip_dir / "merge_conflicts.json", conflicts)

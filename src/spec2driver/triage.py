@@ -224,7 +224,9 @@ async def triage_chip(
         return normalize_window_pages(response_payload(response), window)
 
     windows = partition_windows(info.page_count, window_size)
-    results = await gather_all(*(run_window(w) for w in windows))
+    # Warm the provider's automatic prefix cache with one call before fanning out the rest.
+    results = [await run_window(windows[0])] if windows else []
+    results += await gather_all(*(run_window(w) for w in windows[1:]))
     pages = sorted((p for r in results for p in r), key=lambda p: p.page_number)
     kept = [p.page_number for p in pages if is_kept(p)]
     fallback_used = False

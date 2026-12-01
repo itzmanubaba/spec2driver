@@ -106,8 +106,10 @@ REGISTER RULES
 - A register that is read or written as one 16-bit or 32-bit word at a single address (common for ADCs, power monitors
   and some temperature sensors) is emitted ONCE with width_bits 16 or 32, and bus.register_width_bits set to match.
   Set bus.byte_order to "big" when the most significant byte is transferred first, "little" otherwise.
-- Calibration/trim blocks documented only as an address range without per-register names may be emitted as individual
-  8-bit RO registers with names like "CALIB_00", "CALIB_01" only if their addresses are explicitly listed.
+- Calibration/trim/data blocks that the register map documents as a named address range (for example
+  "calib00..calib25" at 0x88..0xA1) are expanded into one 8-bit register PER ADDRESS in that range, numbered
+  sequentially from the first name (CALIB00 at 0x88, CALIB01 at 0x89, ... CALIB25 at 0xA1), access as documented
+  (usually RO), reset_value null unless a value is given. Do this only when both range ends are explicitly listed.
 - Only emit registers that are visible on the attached pages. Do not invent registers from memory of similar parts.
 - description: one short plain-English sentence from the datasheet (no line breaks, at most about 120 characters).
 """
