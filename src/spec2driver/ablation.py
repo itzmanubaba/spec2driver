@@ -33,6 +33,7 @@ import logging
 import time
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -375,6 +376,33 @@ def _token_totals(records: Sequence[TraceRecord], chips: set[str], stages: set[s
     }
 
 
+TRACE_RUN_GAP_S = 300.0
+
+
+def _trace_wall(records: Sequence[TraceRecord], chip: str, stages: set[str]) -> float | None:
+    """API wall span of the chip's most recent run, from trace timestamps (call end) and latencies.
+
+    Calls are merged into clusters separated by > TRACE_RUN_GAP_S of idle time; the last cluster is the run that
+    produced the current artifacts (earlier superseded runs are excluded).
+    """
+    spans = []
+    for r in records:
+        if r.chip_id != chip or r.stage not in stages:
+            continue
+        end = datetime.fromisoformat(r.timestamp_utc.replace("Z", "+00:00")).timestamp()
+        spans.append((end - r.latency_ms / 1000.0, end))
+    if not spans:
+        return None
+    spans.sort()
+    start, stop = spans[0]
+    for a, b in spans[1:]:
+        if a - stop > TRACE_RUN_GAP_S:
+            start, stop = a, b
+        else:
+            stop = max(stop, b)
+    return round(stop - start, 3)
+
+
 def _wall_from(path: Path) -> float | None:
     data = load_json(path)
     if isinstance(data, dict) and isinstance(data.get("wall_s"), (int, float)):
@@ -439,9 +467,12 @@ def summarize_ablation(
     for chip in chip_list:
         w = _wall_from(work / chip / "timing.json")
         if w is None:
-            notes.append(f"{chip}: no cascade work/{chip}/timing.json (wall time counted as 0)")
-        else:
-            casc_wall += w
+            w = _trace_wall(trace_records, chip, set(CASCADE_STAGES))
+            if w is None:
+                notes.append(f"{chip}: no cascade timing.json or trace records (wall time counted as 0)")
+                continue
+            notes.append(f"{chip}: cascade wall time derived from trace.jsonl API call span ({w:.1f}s)")
+        casc_wall += w
 
     records = list(trace_records)
     ablation = benchmark.build_ablation(

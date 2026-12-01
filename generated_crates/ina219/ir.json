@@ -1,0 +1,160 @@
+{
+  "chip_id": "ina219",
+  "part_number": "INA219",
+  "vendor": "Texas Instruments",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x40",
+      "0x41",
+      "0x42",
+      "0x43",
+      "0x44",
+      "0x45",
+      "0x46",
+      "0x47",
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B",
+      "0x4C",
+      "0x4D",
+      "0x4E",
+      "0x4F"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 16,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "CONFIGURATION",
+      "address": "0x00",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x399F",
+      "source_page": 19,
+      "description": "All-register reset, bus voltage range, PGA gain, ADC resolution and averaging settings.",
+      "fields": [
+        {
+          "name": "rst",
+          "msb": 15,
+          "lsb": 15,
+          "access": "RW",
+          "description": "Reset bit, setting to 1 generates a system reset and self-clears."
+        },
+        {
+          "name": "brng",
+          "msb": 13,
+          "lsb": 13,
+          "access": "RW",
+          "description": "Bus voltage range selection."
+        },
+        {
+          "name": "pg",
+          "msb": 12,
+          "lsb": 11,
+          "access": "RW",
+          "description": "PGA gain and shunt voltage range selection."
+        },
+        {
+          "name": "badc",
+          "msb": 10,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Bus ADC resolution or averaging configuration."
+        },
+        {
+          "name": "sadc",
+          "msb": 6,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Shunt ADC resolution or averaging configuration."
+        },
+        {
+          "name": "mode",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Operating mode selection."
+        }
+      ]
+    },
+    {
+      "name": "SHUNT_VOLTAGE",
+      "address": "0x01",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 21,
+      "description": "Current shunt voltage reading in two's complement format.",
+      "fields": []
+    },
+    {
+      "name": "BUS_VOLTAGE",
+      "address": "0x02",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 23,
+      "description": "Most recent bus voltage reading with conversion and overflow flags.",
+      "fields": [
+        {
+          "name": "cnvr",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Conversion Ready flag."
+        },
+        {
+          "name": "ovf",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Math Overflow Flag."
+        }
+      ]
+    },
+    {
+      "name": "POWER",
+      "address": "0x03",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 23,
+      "description": "Calculated power from current and bus voltage.",
+      "fields": []
+    },
+    {
+      "name": "CURRENT",
+      "address": "0x04",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 23,
+      "description": "Calculated current from shunt voltage and calibration value.",
+      "fields": []
+    },
+    {
+      "name": "CALIBRATION",
+      "address": "0x05",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x0000",
+      "source_page": 24,
+      "description": "Current and power calibration value for full-scale shunt drop.",
+      "fields": [
+        {
+          "name": "calibration",
+          "msb": 15,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Calibration value stored in FS15:FS1."
+        }
+      ]
+    }
+  ],
+  "init_sequence": []
+}

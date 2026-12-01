@@ -1,0 +1,154 @@
+{
+  "chip_id": "tmp102",
+  "part_number": "TMP102",
+  "vendor": "Texas Instruments",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 16,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "TEMPERATURE",
+      "address": "0x00",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 8,
+      "description": "Read-only digital temperature output, MSB first, two's complement.",
+      "fields": []
+    },
+    {
+      "name": "CONFIGURATION_REGISTER",
+      "address": "0x01",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x6040",
+      "source_page": 17,
+      "description": "Configuration and operational mode control register.",
+      "fields": [
+        {
+          "name": "os",
+          "msb": 15,
+          "lsb": 15,
+          "access": "RW",
+          "description": "One-shot conversion control."
+        },
+        {
+          "name": "r1",
+          "msb": 14,
+          "lsb": 14,
+          "access": "RO",
+          "description": "Converter resolution bit."
+        },
+        {
+          "name": "r0",
+          "msb": 13,
+          "lsb": 13,
+          "access": "RO",
+          "description": "Converter resolution bit."
+        },
+        {
+          "name": "f1",
+          "msb": 12,
+          "lsb": 12,
+          "access": "RW",
+          "description": "Fault queue setting."
+        },
+        {
+          "name": "f0",
+          "msb": 11,
+          "lsb": 11,
+          "access": "RW",
+          "description": "Fault queue setting."
+        },
+        {
+          "name": "pol",
+          "msb": 10,
+          "lsb": 10,
+          "access": "RW",
+          "description": "ALERT pin output polarity."
+        },
+        {
+          "name": "tm",
+          "msb": 9,
+          "lsb": 9,
+          "access": "RW",
+          "description": "Thermostat mode selection."
+        },
+        {
+          "name": "sd",
+          "msb": 8,
+          "lsb": 8,
+          "access": "RW",
+          "description": "Shutdown mode enable."
+        },
+        {
+          "name": "cr1",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Conversion rate selection."
+        },
+        {
+          "name": "cr0",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Conversion rate selection."
+        },
+        {
+          "name": "al",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Alert status read-only bit."
+        },
+        {
+          "name": "em",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Extended mode enable."
+        }
+      ]
+    },
+    {
+      "name": "TLOW_REGISTER",
+      "address": "0x02",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 20,
+      "description": "Low temperature limit register, most significant byte first.",
+      "fields": []
+    },
+    {
+      "name": "THIGH_REGISTER",
+      "address": "0x03",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 19,
+      "description": "High temperature limit register, most significant byte first.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x01",
+      "value": "0x6040",
+      "source_page": 17
+    }
+  ]
+}

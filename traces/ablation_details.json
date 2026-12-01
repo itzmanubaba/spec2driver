@@ -1,0 +1,44 @@
+{
+  "tokens": {
+    "baseline": {
+      "calls": 32,
+      "input_tokens": 842902,
+      "cached_tokens": 7516,
+      "output_tokens": 112753,
+      "reasoning_tokens": 79384,
+      "cost_usd": 0.139945
+    },
+    "cascade": {
+      "calls": 46,
+      "input_tokens": 889128,
+      "cached_tokens": 40132,
+      "output_tokens": 55006,
+      "reasoning_tokens": 21478,
+      "cost_usd": 0.112563
+    }
+  },
+  "baseline_total_wall_s": 89.992,
+  "ir_paths": {
+    "baseline": {
+      "bme280": "/root/spec2driver/work/ablation_baseline/bme280/ir_raw.json",
+      "ina219": "/root/spec2driver/work/ablation_baseline/ina219/ir_raw.json",
+      "ads1115": "/root/spec2driver/work/ablation_baseline/ads1115/ir_raw.json",
+      "mpu6050": "/root/spec2driver/work/ablation_baseline/mpu6050/ir_raw.json",
+      "mcp23017": "/root/spec2driver/work/ablation_baseline/mcp23017/ir_raw.json"
+    },
+    "cascade": {
+      "bme280": "/root/spec2driver/generated_crates/bme280/ir.json",
+      "ina219": "/root/spec2driver/generated_crates/ina219/ir.json",
+      "ads1115": "/root/spec2driver/generated_crates/ads1115/ir.json",
+      "mpu6050": "/root/spec2driver/generated_crates/mpu6050/ir.json",
+      "mcp23017": "/root/spec2driver/generated_crates/mcp23017/ir.json"
+    }
+  },
+  "notes": [
+    "bme280: cascade wall time derived from trace.jsonl API call span (86.9s)",
+    "ina219: cascade wall time derived from trace.jsonl API call span (81.2s)",
+    "ads1115: cascade wall time derived from trace.jsonl API call span (83.4s)",
+    "mpu6050: cascade wall time derived from trace.jsonl API call span (156.4s)",
+    "mcp23017: cascade wall time derived from trace.jsonl API call span (84.9s)"
+  ]
+}

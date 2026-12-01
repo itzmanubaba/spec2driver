@@ -1,0 +1,1004 @@
+{
+  "chip_id": "bmp388",
+  "part_number": "BMP388",
+  "vendor": "Bosch Sensortec",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x76",
+      "0x77"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0x00",
+    "expected_value": "0x50",
+    "source_page": 31
+  },
+  "registers": [
+    {
+      "name": "CHIP_ID",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x50",
+      "source_page": 31,
+      "description": "Chip identification code.",
+      "fields": []
+    },
+    {
+      "name": "ERR_REG",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 31,
+      "description": "Sensor error conditions.",
+      "fields": [
+        {
+          "name": "fatal_err",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Fatal error."
+        },
+        {
+          "name": "cmd_err",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Command execution failed. Cleared on read."
+        },
+        {
+          "name": "conf_err",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Sensor configuration error detected. Cleared on read."
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Sensor status flags.",
+      "fields": [
+        {
+          "name": "cmd_rdy",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "CMD decoder status."
+        },
+        {
+          "name": "drdy_press",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Data ready for pressure."
+        },
+        {
+          "name": "drdy_temp",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Data ready for temperature sensor."
+        }
+      ]
+    },
+    {
+      "name": "DATA_0",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Pressure data lowest byte.",
+      "fields": []
+    },
+    {
+      "name": "DATA_1",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Pressure data middle byte.",
+      "fields": []
+    },
+    {
+      "name": "DATA_2",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x80",
+      "source_page": 32,
+      "description": "Pressure data highest byte.",
+      "fields": []
+    },
+    {
+      "name": "DATA_3",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Temperature data lowest byte.",
+      "fields": []
+    },
+    {
+      "name": "DATA_4",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Temperature data middle byte.",
+      "fields": []
+    },
+    {
+      "name": "DATA_5",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x80",
+      "source_page": 32,
+      "description": "Temperature data highest byte.",
+      "fields": []
+    },
+    {
+      "name": "SENSORTIME_0",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Sensor time lowest byte.",
+      "fields": []
+    },
+    {
+      "name": "SENSORTIME_1",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Sensor time middle byte.",
+      "fields": []
+    },
+    {
+      "name": "SENSORTIME_2",
+      "address": "0x0E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Sensor time highest byte.",
+      "fields": []
+    },
+    {
+      "name": "EVENT",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x01",
+      "source_page": 33,
+      "description": "Sensor status flags.",
+      "fields": [
+        {
+          "name": "por_detected",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "1 after device power up or soft reset. Clear-on-read."
+        }
+      ]
+    },
+    {
+      "name": "INT_STATUS",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Interrupt status, cleared after reading.",
+      "fields": [
+        {
+          "name": "fwm_int",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "FIFO Watermark Interrupt."
+        },
+        {
+          "name": "ffull_int",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "FIFO Full Interrupt."
+        },
+        {
+          "name": "drdy",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Data ready interrupt."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_LENGTH_0",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "FIFO byte counter low byte.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_LENGTH_1",
+      "address": "0x13",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "FIFO byte counter high bit.",
+      "fields": [
+        {
+          "name": "fifo_byte_counter_8",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "FIFO byte counter bit 8."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_DATA",
+      "address": "0x14",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "FIFO data output register.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_WTM_0",
+      "address": "0x15",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x01",
+      "source_page": 34,
+      "description": "FIFO watermark low byte.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_WTM_1",
+      "address": "0x16",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "FIFO watermark high bit.",
+      "fields": [
+        {
+          "name": "fifo_water_mark_8",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FIFO watermark bit 8."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CONFIG_1",
+      "address": "0x17",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x02",
+      "source_page": 34,
+      "description": "FIFO frame content configuration.",
+      "fields": [
+        {
+          "name": "fifo_mode",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Enables or disables the FIFO."
+        },
+        {
+          "name": "fifo_stop_on_full",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Stop writing samples into FIFO when FIFO is full."
+        },
+        {
+          "name": "fifo_time_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Return sensortime frame after the last valid data frame."
+        },
+        {
+          "name": "fifo_press_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Store pressure data in FIFO."
+        },
+        {
+          "name": "fifo_temp_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Store temperature data in FIFO."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CONFIG_2",
+      "address": "0x18",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x02",
+      "source_page": 35,
+      "description": "Extends the FIFO_CONFIG_1 register.",
+      "fields": [
+        {
+          "name": "fifo_subsampling",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FIFO downsampling selection."
+        },
+        {
+          "name": "data_select",
+          "msb": 4,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Select data source for pressure and temperature."
+        }
+      ]
+    },
+    {
+      "name": "INT_CTRL",
+      "address": "0x19",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x02",
+      "source_page": 35,
+      "description": "Interrupt configuration.",
+      "fields": [
+        {
+          "name": "int_od",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Configure output: open-drain or push-pull."
+        },
+        {
+          "name": "int_level",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Level of INT pin."
+        },
+        {
+          "name": "int_latch",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Latching of interrupts for INT pin."
+        },
+        {
+          "name": "fwtm_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Enable FIFO watermark reached interrupt."
+        },
+        {
+          "name": "ffull_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Enable FIFO full interrupt."
+        },
+        {
+          "name": "drdy_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Enable temperature and pressure data ready interrupt."
+        }
+      ]
+    },
+    {
+      "name": "IF_CONF",
+      "address": "0x1A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 36,
+      "description": "Serial interface settings.",
+      "fields": [
+        {
+          "name": "spi3",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Configure SPI Interface Mode."
+        },
+        {
+          "name": "i2c_wdt_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Enable for the I2C Watchdog timer."
+        },
+        {
+          "name": "i2c_wdt_sel",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Select timer period for I2C Watchdog."
+        }
+      ]
+    },
+    {
+      "name": "PWR_CTRL",
+      "address": "0x1B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 36,
+      "description": "Enables pressure and temperature measurement and sets mode.",
+      "fields": [
+        {
+          "name": "press_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Enables the pressure sensor."
+        },
+        {
+          "name": "temp_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Enables the temperature sensor."
+        },
+        {
+          "name": "mode",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Measurement mode selection."
+        }
+      ]
+    },
+    {
+      "name": "OSR",
+      "address": "0x1C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x02",
+      "source_page": 30,
+      "description": "Oversampling configuration.",
+      "fields": [
+        {
+          "name": "osr_t",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Temperature oversampling."
+        },
+        {
+          "name": "osr_p",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Pressure oversampling."
+        }
+      ]
+    },
+    {
+      "name": "ODR",
+      "address": "0x1D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 30,
+      "description": "Output data rate selection.",
+      "fields": [
+        {
+          "name": "odr_sel",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Output data rate selection."
+        }
+      ]
+    },
+    {
+      "name": "CONFIG",
+      "address": "0x1F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 30,
+      "description": "Configuration register.",
+      "fields": [
+        {
+          "name": "iir_filter",
+          "msb": 3,
+          "lsb": 1,
+          "access": "RW",
+          "description": "IIR filter configuration."
+        }
+      ]
+    },
+    {
+      "name": "CALIB00",
+      "address": "0x30",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_T1_LO",
+      "address": "0x31",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_T1 low byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_T1_HI",
+      "address": "0x32",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_T1 high byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_T2_LO",
+      "address": "0x33",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_T2 low byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_T2_HI",
+      "address": "0x34",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_T2 high byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_T3",
+      "address": "0x35",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_T3.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P1_LO",
+      "address": "0x36",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P1 low byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P1_HI",
+      "address": "0x37",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P1 high byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P2_LO",
+      "address": "0x38",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P2 low byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P2_HI",
+      "address": "0x39",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P2 high byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P3",
+      "address": "0x3A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P3.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P4",
+      "address": "0x3B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P4.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P5_LO",
+      "address": "0x3C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P5 low byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P5_HI",
+      "address": "0x3D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P5 high byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P6_LO",
+      "address": "0x3E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P6 low byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P6_HI",
+      "address": "0x3F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P6 high byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P7",
+      "address": "0x40",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P7.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P8",
+      "address": "0x41",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P8.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P9_LO",
+      "address": "0x42",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P9 low byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P9_HI",
+      "address": "0x43",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P9 high byte.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P10",
+      "address": "0x44",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P10.",
+      "fields": []
+    },
+    {
+      "name": "NVM_PAR_P11",
+      "address": "0x45",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 28,
+      "description": "Trimming coefficient NVM_PAR_P11.",
+      "fields": []
+    },
+    {
+      "name": "CALIB22",
+      "address": "0x46",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB23",
+      "address": "0x47",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB24",
+      "address": "0x48",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB25",
+      "address": "0x49",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB26",
+      "address": "0x4A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB27",
+      "address": "0x4B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB28",
+      "address": "0x4C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB29",
+      "address": "0x4D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB30",
+      "address": "0x4E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB31",
+      "address": "0x4F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB32",
+      "address": "0x50",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB33",
+      "address": "0x51",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB34",
+      "address": "0x52",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB35",
+      "address": "0x53",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB36",
+      "address": "0x54",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB37",
+      "address": "0x55",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB38",
+      "address": "0x56",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CALIB39",
+      "address": "0x57",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 39,
+      "description": "Calibration data.",
+      "fields": []
+    },
+    {
+      "name": "CMD",
+      "address": "0x7E",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": "0x00",
+      "source_page": 39,
+      "description": "Device commands, register always reads as 0x00.",
+      "fields": [
+        {
+          "name": "cmd",
+          "msb": 7,
+          "lsb": 0,
+          "access": "WO",
+          "description": "All available commands."
+        }
+      ]
+    },
+    {
+      "name": "REG_F6",
+      "address": "0xF6",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 41,
+      "description": "Register read as first byte in the I2C multiple-byte read example.",
+      "fields": []
+    },
+    {
+      "name": "REG_F7",
+      "address": "0xF7",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 41,
+      "description": "Register read as second byte in the I2C multiple-byte read example.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x00",
+      "value": "0x50",
+      "source_page": 31
+    },
+    {
+      "op": "write",
+      "register_address": "0x1B",
+      "value": "0x33",
+      "source_page": 36
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "chip_id": "mcp23017",
+  "part_number": "MCP23017",
+  "vendor": "Microchip",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x20",
+      "0x21",
+      "0x22",
+      "0x23",
+      "0x24",
+      "0x25",
+      "0x26",
+      "0x27"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "IODIRA",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0xFF",
+      "source_page": 17,
+      "description": "I/O direction register for port A, 1 selects input and 0 selects output.",
+      "fields": [
+        {
+          "name": "io",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Controls the direction of data I/O pins."
+        }
+      ]
+    },
+    {
+      "name": "IODIRB",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0xFF",
+      "source_page": 17,
+      "description": "I/O direction register for port B, 1 selects input and 0 selects output.",
+      "fields": [
+        {
+          "name": "io",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Controls the direction of data I/O pins."
+        }
+      ]
+    },
+    {
+      "name": "GPINTEN",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Interrupt-on-change enable for each GPIO pin.",
+      "fields": [
+        {
+          "name": "gpint",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "General purpose I/O interrupt-on-change bits."
+        }
+      ]
+    },
+    {
+      "name": "DEFVAL",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 19,
+      "description": "Default comparison value for interrupt-on-change.",
+      "fields": [
+        {
+          "name": "def",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Compare value for pins configured for interrupt-on-change from defaults."
+        }
+      ]
+    },
+    {
+      "name": "GPINTENA",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 17,
+      "description": "Interrupt on change enable register for port A.",
+      "fields": [
+        {
+          "name": "gpint",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Interrupt on change enable for pins."
+        }
+      ]
+    },
+    {
+      "name": "IOCON",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "I/O expander configuration register.",
+      "fields": [
+        {
+          "name": "bank",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Controls how the registers are addressed."
+        },
+        {
+          "name": "mirror",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "INT pins mirror bit."
+        },
+        {
+          "name": "seqop",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Sequential operation mode bit."
+        },
+        {
+          "name": "disslw",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Slew rate control bit for SDA output."
+        },
+        {
+          "name": "haen",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Hardware address enable bit."
+        },
+        {
+          "name": "odr",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Configures the INT pin as an open-drain output."
+        },
+        {
+          "name": "intpol",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Sets the polarity of the INT output pin."
+        }
+      ]
+    },
+    {
+      "name": "DEFVALA",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 17,
+      "description": "Default value register for port A interrupt comparison.",
+      "fields": [
+        {
+          "name": "def",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Default value for interrupt comparison."
+        }
+      ]
+    },
+    {
+      "name": "INTF",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "Interrupt flag register reflecting interrupt condition on port pins.",
+      "fields": [
+        {
+          "name": "int",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Reflects the interrupt condition on the port."
+        }
+      ]
+    },
+    {
+      "name": "INTCONA",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 17,
+      "description": "Interrupt control register for port A.",
+      "fields": [
+        {
+          "name": "ioc",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Interrupt control for pins."
+        }
+      ]
+    },
+    {
+      "name": "GPIO",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "General purpose I/O port register reflecting the value on the port.",
+      "fields": [
+        {
+          "name": "gp",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Reflects the logic level on the pins."
+        }
+      ]
+    },
+    {
+      "name": "IOCON_2",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 17,
+      "description": "Device configuration register.",
+      "fields": [
+        {
+          "name": "bank",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Register bank selection."
+        },
+        {
+          "name": "mirror",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Interrupt mirroring."
+        },
+        {
+          "name": "seqop",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Sequential operation mode."
+        },
+        {
+          "name": "disslw",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Slew rate control."
+        },
+        {
+          "name": "haen",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Hardware address enable."
+        },
+        {
+          "name": "odr",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Open drain interrupt output."
+        },
+        {
+          "name": "intpol",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Interrupt polarity."
+        }
+      ]
+    },
+    {
+      "name": "GPPUA",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 17,
+      "description": "Pull-up resistor enable register for port A.",
+      "fields": [
+        {
+          "name": "pu",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Weak pull-up enable for pins."
+        }
+      ]
+    },
+    {
+      "name": "GPPUB",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 17,
+      "description": "Pull-up resistor enable register for port B.",
+      "fields": [
+        {
+          "name": "pu",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Weak pull-up enable for pins."
+        }
+      ]
+    },
+    {
+      "name": "INTFA",
+      "address": "0x0E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 18,
+      "description": "Interrupt flag register for port A.",
+      "fields": [
+        {
+          "name": "int",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Interrupt flag for pins."
+        }
+      ]
+    },
+    {
+      "name": "INTFB",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 18,
+      "description": "Interrupt flag register for port B.",
+      "fields": [
+        {
+          "name": "int",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Interrupt flag for pins."
+        }
+      ]
+    },
+    {
+      "name": "INTCAPA",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 18,
+      "description": "Interrupt capture register for port A.",
+      "fields": [
+        {
+          "name": "icp",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Captured port value at interrupt."
+        }
+      ]
+    },
+    {
+      "name": "INTCAPB",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 18,
+      "description": "Interrupt capture register for port B.",
+      "fields": [
+        {
+          "name": "icp",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Captured port value at interrupt."
+        }
+      ]
+    },
+    {
+      "name": "GPIOA",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 18,
+      "description": "General purpose I/O port register for port A.",
+      "fields": [
+        {
+          "name": "gp",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Port pin values."
+        }
+      ]
+    },
+    {
+      "name": "GPIOB",
+      "address": "0x13",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 18,
+      "description": "General purpose I/O port register for port B.",
+      "fields": [
+        {
+          "name": "gp",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Port pin values."
+        }
+      ]
+    },
+    {
+      "name": "OLATA",
+      "address": "0x14",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 18,
+      "description": "Output latch register for port A.",
+      "fields": [
+        {
+          "name": "ol",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Output latch values."
+        }
+      ]
+    },
+    {
+      "name": "OLATB",
+      "address": "0x15",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 18,
+      "description": "Output latch register for port B.",
+      "fields": [
+        {
+          "name": "ol",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Output latch values."
+        }
+      ]
+    }
+  ],
+  "init_sequence": []
+}

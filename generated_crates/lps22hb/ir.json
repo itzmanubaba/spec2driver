@@ -1,0 +1,579 @@
+{
+  "chip_id": "lps22hb",
+  "part_number": "LPS22HB",
+  "vendor": "STMicroelectronics",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x5C",
+      "0x5D"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "little"
+  },
+  "chip_id_check": {
+    "register_address": "0x0F",
+    "expected_value": "0xB1",
+    "source_page": 36
+  },
+  "registers": [
+    {
+      "name": "INTERRUPT_CFG",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Interrupt mode for pressure acquisition configuration.",
+      "fields": [
+        {
+          "name": "autorifp",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Enable AUTORIFP function."
+        },
+        {
+          "name": "reset_arp",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Reset AutoRifP function."
+        },
+        {
+          "name": "autozero",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Enable Autozero function."
+        },
+        {
+          "name": "reset_az",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Reset Autozero function."
+        },
+        {
+          "name": "diff_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Enable interrupt generation."
+        },
+        {
+          "name": "lir",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Latch interrupt request to INT_SOURCE register."
+        },
+        {
+          "name": "ple",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Enable interrupt generation on pressure low event."
+        },
+        {
+          "name": "phe",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Enable interrupt generation on pressure high event."
+        }
+      ]
+    },
+    {
+      "name": "THS_P_L",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 36,
+      "description": "Low part of threshold value for pressure interrupt generation.",
+      "fields": [
+        {
+          "name": "ths",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Low part of threshold value for pressure interrupt generation."
+        }
+      ]
+    },
+    {
+      "name": "THS_P_H",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 36,
+      "description": "High part of threshold value for pressure interrupt generation.",
+      "fields": [
+        {
+          "name": "ths",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "High part of threshold value for pressure interrupt generation."
+        }
+      ]
+    },
+    {
+      "name": "WHO_AM_I",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0xB1",
+      "source_page": 36,
+      "description": "Device Who am I.",
+      "fields": []
+    },
+    {
+      "name": "CTRL_REG1",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 37,
+      "description": "Control register 1.",
+      "fields": [
+        {
+          "name": "odr",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Output data rate selection."
+        },
+        {
+          "name": "en_lpfp",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Enable low-pass filter on pressure data when Continuous mode is used."
+        },
+        {
+          "name": "lpfp_cfg",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Low-pass filter configuration."
+        },
+        {
+          "name": "bdu",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Block data update."
+        },
+        {
+          "name": "sim",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "SPI serial interface mode selection."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG2",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 38,
+      "description": "Control register 2.",
+      "fields": [
+        {
+          "name": "boot",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Reboot memory content."
+        },
+        {
+          "name": "fifo_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "FIFO enable."
+        },
+        {
+          "name": "stop_on_fth",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Stop on FIFO watermark."
+        },
+        {
+          "name": "if_add_inc",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Register address automatically incremented during multiple byte access."
+        },
+        {
+          "name": "i2c_dis",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Disable I2C interface."
+        },
+        {
+          "name": "swreset",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Software reset."
+        },
+        {
+          "name": "one_shot",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "One-shot enable."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG3",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 39,
+      "description": "INT_DRDY pin control register.",
+      "fields": [
+        {
+          "name": "int_h_l",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Interrupt active-high/low."
+        },
+        {
+          "name": "pp_od",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Push-pull/open drain selection on interrupt pads."
+        },
+        {
+          "name": "f_fss5",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "FIFO full flag on INT_DRDY pin."
+        },
+        {
+          "name": "f_fth",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "FIFO watermark status on INT_DRDY pin."
+        },
+        {
+          "name": "f_ovr",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "FIFO overrun interrupt on INT_DRDY pin."
+        },
+        {
+          "name": "drdy",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Data-ready signal on INT_DRDY pin."
+        },
+        {
+          "name": "int_s",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Data signal on INT_DRDY pin control bits."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL",
+      "address": "0x14",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 17,
+      "description": "FIFO mode selection and programmable FIFO threshold level.",
+      "fields": [
+        {
+          "name": "wtm",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FIFO threshold watermark level."
+        },
+        {
+          "name": "fmode",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "FIFO operating mode selection."
+        }
+      ]
+    },
+    {
+      "name": "REF_P_XL",
+      "address": "0x15",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Reference pressure extra low register.",
+      "fields": []
+    },
+    {
+      "name": "REF_P_L",
+      "address": "0x16",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Reference pressure low register.",
+      "fields": []
+    },
+    {
+      "name": "REF_P_H",
+      "address": "0x17",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Reference pressure high register.",
+      "fields": []
+    },
+    {
+      "name": "RPDS_L",
+      "address": "0x18",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Pressure offset low register.",
+      "fields": []
+    },
+    {
+      "name": "RPDS_H",
+      "address": "0x19",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Pressure offset high register.",
+      "fields": []
+    },
+    {
+      "name": "RES_CONF",
+      "address": "0x1A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 43,
+      "description": "Low-power mode configuration.",
+      "fields": [
+        {
+          "name": "lc_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Low current mode enable."
+        }
+      ]
+    },
+    {
+      "name": "INT_SOURCE",
+      "address": "0x25",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 43,
+      "description": "Interrupt source register.",
+      "fields": [
+        {
+          "name": "boot_status",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Boot phase is running."
+        },
+        {
+          "name": "ia",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Interrupt active."
+        },
+        {
+          "name": "pl",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Differential pressure low event."
+        },
+        {
+          "name": "ph",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Differential pressure high event."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_STATUS",
+      "address": "0x26",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 44,
+      "description": "FIFO status register.",
+      "fields": [
+        {
+          "name": "fth_fifo",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "FIFO watermark status."
+        },
+        {
+          "name": "ovr",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "FIFO overrun status."
+        },
+        {
+          "name": "fss",
+          "msb": 5,
+          "lsb": 0,
+          "access": "RO",
+          "description": "FIFO stored data level."
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "address": "0x27",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 45,
+      "description": "Status register updated every ODR cycle.",
+      "fields": [
+        {
+          "name": "t_or",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Temperature data overrun."
+        },
+        {
+          "name": "p_or",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Pressure data overrun."
+        },
+        {
+          "name": "t_da",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Temperature data available."
+        },
+        {
+          "name": "p_da",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Pressure data available."
+        }
+      ]
+    },
+    {
+      "name": "PRESS_OUT_XL",
+      "address": "0x28",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Pressure output extra-low byte of the pressure value.",
+      "fields": []
+    },
+    {
+      "name": "PRESS_OUT_L",
+      "address": "0x29",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Pressure output low byte of the pressure value.",
+      "fields": []
+    },
+    {
+      "name": "PRESS_OUT_H",
+      "address": "0x2A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 16,
+      "description": "Pressure output high byte of the pressure value.",
+      "fields": []
+    },
+    {
+      "name": "TEMP_OUT_L",
+      "address": "0x2B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 18,
+      "description": "Temperature output low byte of the temperature value.",
+      "fields": []
+    },
+    {
+      "name": "TEMP_OUT_H",
+      "address": "0x2C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 18,
+      "description": "Temperature output high byte of the temperature value.",
+      "fields": []
+    },
+    {
+      "name": "LPFP_RES",
+      "address": "0x33",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 46,
+      "description": "Low-pass filter reset register, reset by reading it.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x0F",
+      "value": "0xB1",
+      "source_page": 36
+    },
+    {
+      "op": "write",
+      "register_address": "0x10",
+      "value": "0x10",
+      "source_page": 37
+    }
+  ]
+}

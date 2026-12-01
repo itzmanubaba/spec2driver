@@ -12,6 +12,7 @@ Per chip: triage -> extract -> codegen+verify -> (heal if failing) -> promote.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import inspect
 import json
 import logging
@@ -122,6 +123,7 @@ class ChipOutcome:
     pages_kept: int | None = None
     pages_total: int | None = None
     skipped_checkpoint: bool = False
+    api_t0: float | None = None
     crate_path: Path | None = None
 
     @property
@@ -236,6 +238,7 @@ async def run_pipeline(
         crate_dir = deps.crates_dir / job.chip_id
         try:
             async with api_sem:
+                out.api_t0 = time.perf_counter()
                 if budget_stop.is_set():
                     out.error = BUDGET_CAP_MSG
                     await set_stage(st, "failed", error=BUDGET_CAP_MSG)
@@ -293,6 +296,11 @@ async def run_pipeline(
             return out
         finally:
             out.wall_s = time.perf_counter() - t0
+            if out.api_t0 is not None and not out.skipped_checkpoint:
+                with contextlib.suppress(OSError):
+                    atomic_write_json(deps.work_dir / job.chip_id / "timing.json",
+                                      {"wall_s": round(time.perf_counter() - out.api_t0, 3),
+                                       "queued_wall_s": round(out.wall_s, 3)})
 
     for st in statuses.values():
         await _emit(on_event, st)

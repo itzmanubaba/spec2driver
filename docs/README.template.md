@@ -75,7 +75,9 @@ Per-chip cost counts only the production stages (`triage`, `extract`, `repair`).
 
 ### Gate 3 — ground-truth differential benchmark
 
-Predicted register maps are compared against hand-verified `ground_truth/*.json` references.
+Predicted register maps are compared against `ground_truth/*.json` references transcribed from the same
+manufacturer PDFs (every addressable register in the datasheet's map) and cross-checked against established
+open-source Rust driver crates (`scripts/crosscheck_ground_truth.py`).
 Registers are matched by integer address, so a naming difference never counts as an error.
 
 {{table:gate3}}
@@ -88,6 +90,12 @@ The baseline sends every page (no triage) to extraction at `reasoning.effort="xh
 numbers are the production run for the same chips, so no tokens were spent twice.
 
 {{table:ablation}}
+
+Caveats, read before quoting these numbers: with Muse Ember's flat per-token price, `xhigh` costs more only
+through extra reasoning/output tokens, so the cost gap is modest on these mid-sized datasheets. Cascade wall
+clock is each chip's API-call span inside the 32-chip, concurrency-6 production run (taken from
+`traces/trace.jsonl`, including any repair pass), whereas the baseline ran these 5 chips alone, so the wall-clock
+row is not a like-for-like latency comparison.
 
 ### Spend by stage
 
@@ -121,7 +129,7 @@ numbers are the production run for the same chips, so no tokens were spent twice
 | **1a** | Static IR invariants: unique addresses, bitfields inside the register width with no overlaps, valid reset values, consistent bus config | `invariants.py` |
 | **1b** | Generated crate compiles and its unit tests pass (register consts, masks, reset values) | `cargo test --lib` |
 | **2** | Bus-simulation tests: chip-ID check, init sequence and accessors emit the exact expected I2C/SPI transactions | `cargo test --test bus_sim` + `embedded-hal-mock` |
-| **3** | Differential F1 against hand-verified ground-truth register maps | `spec2driver bench` |
+| **3** | Differential F1 against datasheet-transcribed, crate-cross-checked ground-truth register maps | `spec2driver bench` |
 
 If any of Gates 1a, 1b or 2 fails, the healer finds the failing register's `source_page`, crops that
 page at 200 DPI, and asks for a `RepairPatch` at `xhigh`. It then re-renders and re-verifies, with at
@@ -169,8 +177,11 @@ Chips that did not pass every gate:
 
 {{corpus.failed_chips_list}}
 
-- Gate 3 covers only the {{gate3.chip_count}} Tier-1 chips that have hand-verified ground truth. Other chips are checked only by Gates 1a/1b/2.
+- Gate 3 covers only the {{gate3.chip_count}} Tier-1 chips that have ground truth. Other chips are checked only by Gates 1a/1b/2.
   Those gates show a driver is internally consistent and behaves correctly on a simulated bus, but not that every value matches the datasheet.
+- The ground-truth files were transcribed from the datasheet PDFs with model assistance and cross-checked against
+  Rust crates, not independently reviewed by a human; datasheet self-contradictions were resolved literally and are
+  noted in the commit history.
 - Gate 2 runs against a mocked bus (`embedded-hal-mock`), not real silicon.
 - Command-stream devices (for example, OLED controllers that use command sets) are out of scope; only memory-mapped register chips are supported.
 - Extraction is non-deterministic across model runs. The committed artifacts record one measured run.

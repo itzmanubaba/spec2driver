@@ -1,0 +1,655 @@
+{
+  "chip_id": "ds3231",
+  "part_number": "DS3231",
+  "vendor": "Analog Devices / Maxim",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x68"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "SECONDS",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Seconds timekeeping register in binary-coded decimal.",
+      "fields": [
+        {
+          "name": "ten_seconds",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-seconds digit."
+        },
+        {
+          "name": "seconds",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Seconds units digit."
+        }
+      ]
+    },
+    {
+      "name": "MINUTES",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Minutes timekeeping register in binary-coded decimal.",
+      "fields": [
+        {
+          "name": "ten_minutes",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-minutes digit."
+        },
+        {
+          "name": "minutes",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Minutes units digit."
+        }
+      ]
+    },
+    {
+      "name": "HOURS",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Hours timekeeping register in binary-coded decimal.",
+      "fields": [
+        {
+          "name": "hour_mode",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "12-hour or 24-hour mode select."
+        },
+        {
+          "name": "am_pm",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "AM/PM indicator in 12-hour mode or 20-hour bit in 24-hour mode."
+        },
+        {
+          "name": "ten_hour",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-hour bit."
+        },
+        {
+          "name": "hour",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Hours units digit."
+        }
+      ]
+    },
+    {
+      "name": "DAY",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Day-of-week timekeeping register.",
+      "fields": [
+        {
+          "name": "day",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Day of week value."
+        }
+      ]
+    },
+    {
+      "name": "DATE",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Date timekeeping register in binary-coded decimal.",
+      "fields": [
+        {
+          "name": "ten_date",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-date digit."
+        },
+        {
+          "name": "date",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Date units digit."
+        }
+      ]
+    },
+    {
+      "name": "MONTH",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Month and century timekeeping register in binary-coded decimal.",
+      "fields": [
+        {
+          "name": "century",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Century bit toggled when year overflows from 99 to 00."
+        },
+        {
+          "name": "ten_month",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-month bit."
+        },
+        {
+          "name": "month",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Month units digit."
+        }
+      ]
+    },
+    {
+      "name": "YEAR",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Year timekeeping register in binary-coded decimal.",
+      "fields": [
+        {
+          "name": "ten_year",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-year digit."
+        },
+        {
+          "name": "year",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Year units digit."
+        }
+      ]
+    },
+    {
+      "name": "ALARM1_SECONDS",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 1 seconds register with seconds mask bit.",
+      "fields": [
+        {
+          "name": "a1m1",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Alarm 1 seconds mask bit."
+        },
+        {
+          "name": "ten_seconds",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-seconds digit."
+        },
+        {
+          "name": "seconds",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Seconds units digit."
+        }
+      ]
+    },
+    {
+      "name": "ALARM1_MINUTES",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 1 minutes register with minutes mask bit.",
+      "fields": [
+        {
+          "name": "a1m2",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Alarm 1 minutes mask bit."
+        },
+        {
+          "name": "ten_minutes",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-minutes digit."
+        },
+        {
+          "name": "minutes",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Minutes units digit."
+        }
+      ]
+    },
+    {
+      "name": "ALARM1_HOURS",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 1 hours register with hours mask bit.",
+      "fields": [
+        {
+          "name": "a1m3",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Alarm 1 hours mask bit."
+        },
+        {
+          "name": "hour_mode",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "12-hour or 24-hour mode select."
+        },
+        {
+          "name": "am_pm",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "AM/PM indicator in 12-hour mode or 20-hour bit in 24-hour mode."
+        },
+        {
+          "name": "ten_hour",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-hour bit."
+        },
+        {
+          "name": "hour",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Hours units digit."
+        }
+      ]
+    },
+    {
+      "name": "ALARM1_DATE",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 1 day or date register with day/date mask bit.",
+      "fields": [
+        {
+          "name": "a1m4",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Alarm 1 day/date mask bit."
+        },
+        {
+          "name": "dy_dt",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Day-of-week or date selection bit."
+        },
+        {
+          "name": "ten_date",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-date digit."
+        },
+        {
+          "name": "date",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Day or date units digit."
+        }
+      ]
+    },
+    {
+      "name": "ALARM2_MINUTES",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 2 minutes register with minutes mask bit.",
+      "fields": [
+        {
+          "name": "a2m2",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Alarm 2 minutes mask bit."
+        },
+        {
+          "name": "ten_minutes",
+          "msb": 6,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-minutes digit."
+        },
+        {
+          "name": "minutes",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Minutes units digit."
+        }
+      ]
+    },
+    {
+      "name": "ALARM2_HOURS",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 2 hours register with hours mask bit.",
+      "fields": [
+        {
+          "name": "a2m3",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Alarm 2 hours mask bit."
+        },
+        {
+          "name": "hour_mode",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "12-hour or 24-hour mode select."
+        },
+        {
+          "name": "am_pm",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "AM/PM indicator in 12-hour mode or 20-hour bit in 24-hour mode."
+        },
+        {
+          "name": "ten_hour",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-hour bit."
+        },
+        {
+          "name": "hour",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Hours units digit."
+        }
+      ]
+    },
+    {
+      "name": "ALARM2_DATE",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 11,
+      "description": "Alarm 2 day or date register with day/date mask bit.",
+      "fields": [
+        {
+          "name": "a2m4",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Alarm 2 day/date mask bit."
+        },
+        {
+          "name": "dy_dt",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Day-of-week or date selection bit."
+        },
+        {
+          "name": "ten_date",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "10-date digit."
+        },
+        {
+          "name": "date",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Day or date units digit."
+        }
+      ]
+    },
+    {
+      "name": "CONTROL",
+      "address": "0x0E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x1C",
+      "source_page": 13,
+      "description": "Controls oscillator, square-wave output, temperature conversion and alarm interrupts.",
+      "fields": [
+        {
+          "name": "eosc",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Enable oscillator, active low."
+        },
+        {
+          "name": "bbsqw",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Battery-backed square-wave enable."
+        },
+        {
+          "name": "conv",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Convert temperature command."
+        },
+        {
+          "name": "rs2",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Square-wave rate select bit 2."
+        },
+        {
+          "name": "rs1",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Square-wave rate select bit 1."
+        },
+        {
+          "name": "intcn",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Interrupt control for INT/SQW output."
+        },
+        {
+          "name": "a2ie",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Alarm 2 interrupt enable."
+        },
+        {
+          "name": "a1ie",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Alarm 1 interrupt enable."
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 14,
+      "description": "Oscillator, 32kHz output, busy and alarm flag status register.",
+      "fields": [
+        {
+          "name": "osf",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Oscillator stop flag."
+        },
+        {
+          "name": "en32khz",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Enable 32kHz output."
+        },
+        {
+          "name": "bsy",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Device busy executing TCXO functions."
+        },
+        {
+          "name": "a2f",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Alarm 2 flag."
+        },
+        {
+          "name": "a1f",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Alarm 1 flag."
+        }
+      ]
+    },
+    {
+      "name": "AGING_OFFSET",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "User-provided aging offset for the capacitance array.",
+      "fields": [
+        {
+          "name": "sign",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Sign bit of two's complement aging offset."
+        },
+        {
+          "name": "data",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Aging offset data bits."
+        }
+      ]
+    },
+    {
+      "name": "TEMP_UPPER",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 15,
+      "description": "Upper byte of the 10-bit temperature register.",
+      "fields": [
+        {
+          "name": "sign",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Sign bit of temperature code."
+        },
+        {
+          "name": "data",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Upper temperature data bits."
+        }
+      ]
+    },
+    {
+      "name": "TEMP_LOWER",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 15,
+      "description": "Lower byte of the 10-bit temperature register.",
+      "fields": [
+        {
+          "name": "data",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Fractional temperature data bits."
+        }
+      ]
+    }
+  ],
+  "init_sequence": []
+}

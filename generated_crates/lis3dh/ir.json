@@ -1,0 +1,1262 @@
+{
+  "chip_id": "lis3dh",
+  "part_number": "LIS3DH",
+  "vendor": "STMicroelectronics",
+  "bus": {
+    "protocol": "spi",
+    "i2c_addresses": [],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0x0F",
+    "expected_value": "0x33",
+    "source_page": 34
+  },
+  "registers": [
+    {
+      "name": "STATUS_REG_AUX",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 33,
+      "description": "Auxiliary status: overrun and new data flags.",
+      "fields": [
+        {
+          "name": "overrun_321",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "1, 2 and 3-axis data overrun."
+        },
+        {
+          "name": "overrun_3",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "3-axis data overrun."
+        },
+        {
+          "name": "overrun_2",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "2-axis data overrun."
+        },
+        {
+          "name": "overrun_1",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "1-axis data overrun."
+        },
+        {
+          "name": "data_available_321",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "1, 2 and 3-axis new data available."
+        },
+        {
+          "name": "data_available_3",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "3-axis new data available."
+        },
+        {
+          "name": "data_available_2",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "2-axis new data available."
+        },
+        {
+          "name": "data_available_1",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "1-axis new data available."
+        }
+      ]
+    },
+    {
+      "name": "OUT_ADC1_L",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary ADC channel 1 conversion low byte.",
+      "fields": []
+    },
+    {
+      "name": "OUT_ADC1_H",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary ADC channel 1 conversion high byte.",
+      "fields": []
+    },
+    {
+      "name": "OUT_ADC2_L",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary ADC channel 2 conversion low byte.",
+      "fields": []
+    },
+    {
+      "name": "OUT_ADC2_H",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary ADC channel 2 conversion high byte.",
+      "fields": []
+    },
+    {
+      "name": "OUT_ADC3_L",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary ADC channel 3 conversion low byte.",
+      "fields": []
+    },
+    {
+      "name": "OUT_ADC3_H",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 33,
+      "description": "Auxiliary ADC channel 3 conversion high byte.",
+      "fields": []
+    },
+    {
+      "name": "WHO_AM_I",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x33",
+      "source_page": 34,
+      "description": "Device identification register.",
+      "fields": []
+    },
+    {
+      "name": "CTRL_REG0",
+      "address": "0x1E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 34,
+      "description": "SDO pull-up disconnect control.",
+      "fields": [
+        {
+          "name": "sdo_pu_disc",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Disconnect SDO pull-up."
+        }
+      ]
+    },
+    {
+      "name": "TEMP_CFG_REG",
+      "address": "0x1F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 34,
+      "description": "Temperature and ADC enable configuration.",
+      "fields": [
+        {
+          "name": "adc_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "ADC enable."
+        },
+        {
+          "name": "temp_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Temperature sensor enable."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG1",
+      "address": "0x20",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x07",
+      "source_page": 35,
+      "description": "Data rate, power mode and axis enables.",
+      "fields": [
+        {
+          "name": "odr",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Data rate selection."
+        },
+        {
+          "name": "lpen",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Low-power mode enable."
+        },
+        {
+          "name": "zen",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Z-axis enable."
+        },
+        {
+          "name": "yen",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Y-axis enable."
+        },
+        {
+          "name": "xen",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "X-axis enable."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG2",
+      "address": "0x21",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 36,
+      "description": "High-pass filter configuration.",
+      "fields": [
+        {
+          "name": "hpm",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "High-pass filter mode selection."
+        },
+        {
+          "name": "hpcf",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "High-pass filter cutoff frequency selection."
+        },
+        {
+          "name": "fds",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Filtered data selection."
+        },
+        {
+          "name": "hpclck",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "High-pass filter enabled for CLICK function."
+        },
+        {
+          "name": "hp_ia2",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "High-pass filter enabled for AOI on interrupt 2."
+        },
+        {
+          "name": "hp_ia1",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "High-pass filter enabled for AOI on interrupt 1."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG3",
+      "address": "0x22",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 36,
+      "description": "Interrupt 1 routing configuration.",
+      "fields": [
+        {
+          "name": "i1_click",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Click interrupt on INT1."
+        },
+        {
+          "name": "i1_ia1",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "IA1 interrupt on INT1."
+        },
+        {
+          "name": "i1_ia2",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "IA2 interrupt on INT1."
+        },
+        {
+          "name": "i1_zyxda",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ZYXDA interrupt on INT1."
+        },
+        {
+          "name": "i1_321da",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "321DA interrupt on INT1."
+        },
+        {
+          "name": "i1_wtm",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "FIFO watermark interrupt on INT1."
+        },
+        {
+          "name": "i1_overrun",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "FIFO overrun interrupt on INT1."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG4",
+      "address": "0x23",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 37,
+      "description": "Data update, endian, full scale and interface mode.",
+      "fields": [
+        {
+          "name": "bdu",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Block data update."
+        },
+        {
+          "name": "ble",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Big or little endian data selection."
+        },
+        {
+          "name": "fs",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Full-scale selection."
+        },
+        {
+          "name": "hr",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "High-resolution output mode."
+        },
+        {
+          "name": "st",
+          "msb": 2,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Self-test enable."
+        },
+        {
+          "name": "sim",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "SPI serial interface mode selection."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG5",
+      "address": "0x24",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 38,
+      "description": "Boot, FIFO and interrupt latch configuration.",
+      "fields": [
+        {
+          "name": "boot",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Reboot memory content."
+        },
+        {
+          "name": "fifo_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "FIFO enable."
+        },
+        {
+          "name": "lir_int1",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Latch interrupt request on INT1."
+        },
+        {
+          "name": "d4d_int1",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "4D detection enable on INT1."
+        },
+        {
+          "name": "lir_int2",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Latch interrupt request on INT2."
+        },
+        {
+          "name": "d4d_int2",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "4D detection enable on INT2."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG6",
+      "address": "0x25",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 38,
+      "description": "Interrupt 2 routing and polarity configuration.",
+      "fields": [
+        {
+          "name": "i2_click",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Click interrupt on INT2."
+        },
+        {
+          "name": "i2_ia1",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "IA1 interrupt on INT2."
+        },
+        {
+          "name": "i2_ia2",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "IA2 interrupt on INT2."
+        },
+        {
+          "name": "i2_boot",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Boot interrupt on INT2."
+        },
+        {
+          "name": "i2_act",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Activity interrupt on INT2."
+        },
+        {
+          "name": "int_polarity",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "INT1 and INT2 pin polarity."
+        }
+      ]
+    },
+    {
+      "name": "REFERENCE",
+      "address": "0x26",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 39,
+      "description": "Reference value for Interrupt generation.",
+      "fields": []
+    },
+    {
+      "name": "STATUS_REG",
+      "address": "0x27",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 39,
+      "description": "Status register for data overrun and new data available.",
+      "fields": [
+        {
+          "name": "zyxor",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "X, Y and Z-axis data overrun."
+        },
+        {
+          "name": "zor",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Z-axis data overrun."
+        },
+        {
+          "name": "yor",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Y-axis data overrun."
+        },
+        {
+          "name": "xor",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "X-axis data overrun."
+        },
+        {
+          "name": "zyxda",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "X, Y and Z-axis new data available."
+        },
+        {
+          "name": "zda",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Z-axis new data available."
+        },
+        {
+          "name": "yda",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Y-axis new data available."
+        },
+        {
+          "name": "xda",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "X-axis new data available."
+        }
+      ]
+    },
+    {
+      "name": "OUT_X_L",
+      "address": "0x28",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "X-axis acceleration data low byte, two's complement left-justified.",
+      "fields": []
+    },
+    {
+      "name": "OUT_X_H",
+      "address": "0x29",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "X-axis acceleration data high byte, two's complement left-justified.",
+      "fields": []
+    },
+    {
+      "name": "OUT_Y_L",
+      "address": "0x2A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "Y-axis acceleration data low byte, two's complement left-justified.",
+      "fields": []
+    },
+    {
+      "name": "OUT_Y_H",
+      "address": "0x2B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "Y-axis acceleration data high byte, two's complement left-justified.",
+      "fields": []
+    },
+    {
+      "name": "OUT_Z_L",
+      "address": "0x2C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "Z-axis acceleration data low byte, two's complement left-justified.",
+      "fields": []
+    },
+    {
+      "name": "OUT_Z_H",
+      "address": "0x2D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 40,
+      "description": "Z-axis acceleration data high byte, two's complement left-justified.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_CTRL_REG",
+      "address": "0x2E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 40,
+      "description": "FIFO mode, trigger selection and watermark threshold control.",
+      "fields": [
+        {
+          "name": "fm",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "FIFO mode selection."
+        },
+        {
+          "name": "tr",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Trigger selection."
+        },
+        {
+          "name": "fth",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FIFO watermark threshold."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_SRC_REG",
+      "address": "0x2F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 41,
+      "description": "FIFO status including watermark, overrun, empty and sample count.",
+      "fields": [
+        {
+          "name": "wtm",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "FIFO content exceeds watermark level."
+        },
+        {
+          "name": "ovrn_fifo",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "FIFO buffer is full."
+        },
+        {
+          "name": "empty",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "FIFO is empty."
+        },
+        {
+          "name": "fss",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Number of unread samples stored in FIFO buffer."
+        }
+      ]
+    },
+    {
+      "name": "INT1_CFG",
+      "address": "0x30",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 41,
+      "description": "Interrupt 1 configuration for event enables and mode.",
+      "fields": [
+        {
+          "name": "aoi",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "And/Or combination of Interrupt events."
+        },
+        {
+          "name": "en_6d",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "6 direction detection function enabled."
+        },
+        {
+          "name": "zhie",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Enable interrupt generation on Z high event."
+        },
+        {
+          "name": "zlie",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Enable interrupt generation on Z low event."
+        },
+        {
+          "name": "yhie",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Enable interrupt generation on Y high event."
+        },
+        {
+          "name": "ylie",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Enable interrupt generation on Y low event."
+        },
+        {
+          "name": "xhie",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Enable interrupt generation on X high event."
+        },
+        {
+          "name": "xlie",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Enable interrupt generation on X low event."
+        }
+      ]
+    },
+    {
+      "name": "INT1_SRC",
+      "address": "0x31",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 42,
+      "description": "Interrupt 1 source register.",
+      "fields": [
+        {
+          "name": "ia",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Interrupt active."
+        },
+        {
+          "name": "zh",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Z high event has occurred."
+        },
+        {
+          "name": "zl",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Z low event has occurred."
+        },
+        {
+          "name": "yh",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Y high event has occurred."
+        },
+        {
+          "name": "yl",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Y low event has occurred."
+        },
+        {
+          "name": "xh",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "X high event has occurred."
+        },
+        {
+          "name": "xl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "X low event has occurred."
+        }
+      ]
+    },
+    {
+      "name": "INT1_THS",
+      "address": "0x32",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Interrupt 1 threshold.",
+      "fields": []
+    },
+    {
+      "name": "INT1_DURATION",
+      "address": "0x33",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 43,
+      "description": "Interrupt 1 duration value.",
+      "fields": []
+    },
+    {
+      "name": "INT2_CFG",
+      "address": "0x34",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 44,
+      "description": "Interrupt 2 configuration for event enables and mode.",
+      "fields": [
+        {
+          "name": "aoi",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "And/Or combination of interrupt events."
+        },
+        {
+          "name": "en_6d",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "6 direction detection function enabled."
+        },
+        {
+          "name": "zhie",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Enable interrupt generation on Z high event."
+        },
+        {
+          "name": "zlie",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Enable interrupt generation on Z low event."
+        },
+        {
+          "name": "yhie",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Enable interrupt generation on Y high event."
+        },
+        {
+          "name": "ylie",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Enable interrupt generation on Y low event."
+        },
+        {
+          "name": "xhie",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Enable interrupt generation on X high event."
+        },
+        {
+          "name": "xlie",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Enable interrupt generation on X low event."
+        }
+      ]
+    },
+    {
+      "name": "INT2_SRC",
+      "address": "0x35",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 45,
+      "description": "Interrupt 2 source register.",
+      "fields": [
+        {
+          "name": "ia",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Interrupt active."
+        },
+        {
+          "name": "zh",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Z high event has occurred."
+        },
+        {
+          "name": "zl",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Z low event has occurred."
+        },
+        {
+          "name": "yh",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Y high event has occurred."
+        },
+        {
+          "name": "yl",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Y low event has occurred."
+        },
+        {
+          "name": "xh",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "X high event has occurred."
+        },
+        {
+          "name": "xl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "X low event has occurred."
+        }
+      ]
+    },
+    {
+      "name": "INT2_THS",
+      "address": "0x36",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 32,
+      "description": "Interrupt 2 threshold.",
+      "fields": []
+    },
+    {
+      "name": "INT2_DURATION",
+      "address": "0x37",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 46,
+      "description": "Interrupt 2 duration value.",
+      "fields": []
+    },
+    {
+      "name": "CLICK_CFG",
+      "address": "0x38",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 46,
+      "description": "Click interrupt configuration for single and double click enables.",
+      "fields": [
+        {
+          "name": "zd",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Enable interrupt double click on Z-axis."
+        },
+        {
+          "name": "zs",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Enable interrupt single click on Z-axis."
+        },
+        {
+          "name": "yd",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Enable interrupt double click on Y-axis."
+        },
+        {
+          "name": "ys",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Enable interrupt single click on Y-axis."
+        },
+        {
+          "name": "xd",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Enable interrupt double click on X-axis."
+        },
+        {
+          "name": "xs",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Enable interrupt single click on X-axis."
+        }
+      ]
+    },
+    {
+      "name": "CLICK_SRC",
+      "address": "0x39",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 47,
+      "description": "Click interrupt source and detection status.",
+      "fields": [
+        {
+          "name": "ia",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Interrupt active."
+        },
+        {
+          "name": "dclick",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Double-click detection enabled."
+        },
+        {
+          "name": "sclick",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Single-click detection enabled."
+        },
+        {
+          "name": "sign",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Click sign."
+        },
+        {
+          "name": "z",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Z click detection."
+        },
+        {
+          "name": "y",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Y click detection."
+        },
+        {
+          "name": "x",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "X click detection."
+        }
+      ]
+    },
+    {
+      "name": "CLICK_THS",
+      "address": "0x3A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 47,
+      "description": "Click interrupt latch and threshold configuration.",
+      "fields": [
+        {
+          "name": "lir_click",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Interrupt latch control."
+        },
+        {
+          "name": "ths",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Click threshold."
+        }
+      ]
+    },
+    {
+      "name": "TIME_LIMIT",
+      "address": "0x3B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 47,
+      "description": "Click time limit configuration.",
+      "fields": [
+        {
+          "name": "tli",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Click time limit."
+        }
+      ]
+    },
+    {
+      "name": "TIME_LATENCY",
+      "address": "0x3C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 48,
+      "description": "Click time latency configuration.",
+      "fields": [
+        {
+          "name": "tla",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Click time latency."
+        }
+      ]
+    },
+    {
+      "name": "TIME_WINDOW",
+      "address": "0x3D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 48,
+      "description": "Click time window configuration.",
+      "fields": [
+        {
+          "name": "tw",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Click time window."
+        }
+      ]
+    },
+    {
+      "name": "ACT_THS",
+      "address": "0x3E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 48,
+      "description": "Sleep-to-wake activation threshold in low-power mode.",
+      "fields": [
+        {
+          "name": "acth",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Sleep-to-wake activation threshold."
+        }
+      ]
+    },
+    {
+      "name": "ACT_DUR",
+      "address": "0x3F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 48,
+      "description": "Sleep-to-wake and return-to-sleep duration.",
+      "fields": [
+        {
+          "name": "actd",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Sleep-to-wake duration."
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x0F",
+      "value": "0x33",
+      "source_page": 34
+    },
+    {
+      "op": "write",
+      "register_address": "0x20",
+      "value": "0x47",
+      "source_page": 35
+    }
+  ]
+}

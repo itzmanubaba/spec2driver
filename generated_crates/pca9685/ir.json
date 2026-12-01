@@ -1,0 +1,1471 @@
+{
+  "chip_id": "pca9685",
+  "part_number": "PCA9685",
+  "vendor": "NXP",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x40",
+      "0x41",
+      "0x42",
+      "0x43",
+      "0x44",
+      "0x45",
+      "0x46",
+      "0x47",
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B",
+      "0x4C",
+      "0x4D",
+      "0x4E",
+      "0x4F",
+      "0x50",
+      "0x51",
+      "0x52",
+      "0x53",
+      "0x54",
+      "0x55",
+      "0x56",
+      "0x57",
+      "0x58",
+      "0x59",
+      "0x5A",
+      "0x5B",
+      "0x5C",
+      "0x5D",
+      "0x5E",
+      "0x5F",
+      "0x60",
+      "0x61",
+      "0x62",
+      "0x63",
+      "0x64",
+      "0x65",
+      "0x66",
+      "0x67",
+      "0x68",
+      "0x69",
+      "0x6A",
+      "0x6B",
+      "0x6C",
+      "0x6D",
+      "0x6E",
+      "0x6F",
+      "0x70",
+      "0x71",
+      "0x72",
+      "0x73",
+      "0x74",
+      "0x75",
+      "0x76",
+      "0x77"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "MODE1",
+      "address": "0x00",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x11",
+      "source_page": 14,
+      "description": "Mode register 1.",
+      "fields": [
+        {
+          "name": "restart",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Restart logic state."
+        },
+        {
+          "name": "extclk",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Use external clock pin."
+        },
+        {
+          "name": "ai",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Register auto-increment enable."
+        },
+        {
+          "name": "sleep",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Low power mode, oscillator off."
+        },
+        {
+          "name": "sub1",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Respond to subaddress 1."
+        },
+        {
+          "name": "sub2",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Respond to subaddress 2."
+        },
+        {
+          "name": "sub3",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Respond to subaddress 3."
+        },
+        {
+          "name": "allcall",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Respond to LED All Call address."
+        }
+      ]
+    },
+    {
+      "name": "MODE2",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x04",
+      "source_page": 16,
+      "description": "Mode register 2 output configuration.",
+      "fields": [
+        {
+          "name": "invrt",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Output logic state inverted when 1."
+        },
+        {
+          "name": "och",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Outputs change on STOP when 0, on ACK when 1."
+        },
+        {
+          "name": "outdrv",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Output driver structure, 1 for totem pole."
+        },
+        {
+          "name": "outne",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Output enable behavior when OE is active."
+        }
+      ]
+    },
+    {
+      "name": "SUBADR1",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0xE2",
+      "source_page": 26,
+      "description": "I2C-bus subaddress 1.",
+      "fields": [
+        {
+          "name": "a1",
+          "msb": 7,
+          "lsb": 1,
+          "access": "RW",
+          "description": "I2C-bus subaddress 1."
+        }
+      ]
+    },
+    {
+      "name": "SUBADR2",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0xE4",
+      "source_page": 26,
+      "description": "I2C-bus subaddress 2.",
+      "fields": [
+        {
+          "name": "a2",
+          "msb": 7,
+          "lsb": 1,
+          "access": "RW",
+          "description": "I2C-bus subaddress 2."
+        }
+      ]
+    },
+    {
+      "name": "SUBADR3",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0xE8",
+      "source_page": 26,
+      "description": "I2C-bus subaddress 3.",
+      "fields": [
+        {
+          "name": "a3",
+          "msb": 7,
+          "lsb": 1,
+          "access": "RW",
+          "description": "I2C-bus subaddress 3."
+        }
+      ]
+    },
+    {
+      "name": "ALLCALLADR",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0xE0",
+      "source_page": 26,
+      "description": "ALLCALL I2C-bus address register.",
+      "fields": [
+        {
+          "name": "ac",
+          "msb": 7,
+          "lsb": 1,
+          "access": "RW",
+          "description": "ALLCALL I2C-bus address."
+        }
+      ]
+    },
+    {
+      "name": "LED0_ON_L",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED0 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED0_ON_H",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED0 ON count MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "full_on",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED0 full ON."
+        },
+        {
+          "name": "on_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED0 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED0_OFF_L",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED0 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED0_OFF_H",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 21,
+      "description": "LED0 OFF count MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "full_off",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED0 full OFF."
+        },
+        {
+          "name": "off_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED0 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED1_ON_L",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED1 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED1_ON_H",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED1 ON count MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "full_on",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED1 full ON."
+        },
+        {
+          "name": "on_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED1 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED1_OFF_L",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED1 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED1_OFF_H",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 21,
+      "description": "LED1 OFF count MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "full_off",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED1 full OFF."
+        },
+        {
+          "name": "off_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED1 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED2_ON_L",
+      "address": "0x0E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED2 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED2_ON_H",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED2 ON count MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "full_on",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED2 full ON."
+        },
+        {
+          "name": "on_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED2 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED2_OFF_L",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED2 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED2_OFF_H",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 21,
+      "description": "LED2 OFF count MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "full_off",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED2 full OFF."
+        },
+        {
+          "name": "off_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED2 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED3_ON_L",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED3 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED3_ON_H",
+      "address": "0x13",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED3 ON count MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "full_on",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED3 full ON."
+        },
+        {
+          "name": "on_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED3 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED3_OFF_L",
+      "address": "0x14",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED3 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED3_OFF_H",
+      "address": "0x15",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 21,
+      "description": "LED3 OFF count MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "full_off",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED3 full OFF."
+        },
+        {
+          "name": "off_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED3 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED4_ON_L",
+      "address": "0x16",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED4 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED4_ON_H",
+      "address": "0x17",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 21,
+      "description": "LED4 ON count MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "full_on",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED4 full ON."
+        },
+        {
+          "name": "on_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED4 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED4_OFF_L",
+      "address": "0x18",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED4 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED4_OFF_H",
+      "address": "0x19",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 22,
+      "description": "LED4 OFF count MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "full_off",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED4 full OFF."
+        },
+        {
+          "name": "off_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED4 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED5_ON_L",
+      "address": "0x1A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED5 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED5_ON_H",
+      "address": "0x1B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED5 ON count MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "full_on",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED5 full ON."
+        },
+        {
+          "name": "on_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED5 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED5_OFF_L",
+      "address": "0x1C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED5 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED5_OFF_H",
+      "address": "0x1D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 22,
+      "description": "LED5 OFF count MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "full_off",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED5 full OFF."
+        },
+        {
+          "name": "off_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED5 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED6_ON_L",
+      "address": "0x1E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED6 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED6_ON_H",
+      "address": "0x1F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED6 ON count MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "full_on",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED6 full ON."
+        },
+        {
+          "name": "on_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED6 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED6_OFF_L",
+      "address": "0x20",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED6 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED6_OFF_H",
+      "address": "0x21",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 22,
+      "description": "LED6 OFF count MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "full_off",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED6 full OFF."
+        },
+        {
+          "name": "off_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED6 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED7_ON_L",
+      "address": "0x22",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED7 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED7_ON_H",
+      "address": "0x23",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED7 ON count MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "full_on",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED7 full ON."
+        },
+        {
+          "name": "on_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED7 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED7_OFF_L",
+      "address": "0x24",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED7 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED7_OFF_H",
+      "address": "0x25",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 22,
+      "description": "LED7 OFF count MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "full_off",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED7 full OFF."
+        },
+        {
+          "name": "off_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED7 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED8_ON_L",
+      "address": "0x26",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED8 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED8_ON_H",
+      "address": "0x27",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED8 ON count MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "full_on",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED8 full ON."
+        },
+        {
+          "name": "on_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED8 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED8_OFF_L",
+      "address": "0x28",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "LED8 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED8_OFF_H",
+      "address": "0x29",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 22,
+      "description": "LED8 OFF count MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "full_off",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED8 full OFF."
+        },
+        {
+          "name": "off_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED8 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED9_ON_L",
+      "address": "0x2A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED9 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED9_ON_H",
+      "address": "0x2B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED9 ON count, 4 MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "led9_on_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED9 full ON."
+        },
+        {
+          "name": "led9_on_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED9 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED9_OFF_L",
+      "address": "0x2C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED9 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED9_OFF_H",
+      "address": "0x2D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 23,
+      "description": "LED9 OFF count, 4 MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "led9_off_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED9 full OFF."
+        },
+        {
+          "name": "led9_off_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED9 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED10_ON_L",
+      "address": "0x2E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED10 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED10_ON_H",
+      "address": "0x2F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED10 ON count, 4 MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "led10_on_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED10 full ON."
+        },
+        {
+          "name": "led10_on_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED10 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED10_OFF_L",
+      "address": "0x30",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED10 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED10_OFF_H",
+      "address": "0x31",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 23,
+      "description": "LED10 OFF count, 4 MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "led10_off_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED10 full OFF."
+        },
+        {
+          "name": "led10_off_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED10 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED11_ON_L",
+      "address": "0x32",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED11 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED11_ON_H",
+      "address": "0x33",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED11 ON count, 4 MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "led11_on_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED11 full ON."
+        },
+        {
+          "name": "led11_on_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED11 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED11_OFF_L",
+      "address": "0x34",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED11 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED11_OFF_H",
+      "address": "0x35",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 23,
+      "description": "LED11 OFF count, 4 MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "led11_off_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED11 full OFF."
+        },
+        {
+          "name": "led11_off_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED11 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED12_ON_L",
+      "address": "0x36",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED12 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED12_ON_H",
+      "address": "0x37",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED12 ON count, 4 MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "led12_on_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED12 full ON."
+        },
+        {
+          "name": "led12_on_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED12 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED12_OFF_L",
+      "address": "0x38",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED12 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED12_OFF_H",
+      "address": "0x39",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 23,
+      "description": "LED12 OFF count, 4 MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "led12_off_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED12 full OFF."
+        },
+        {
+          "name": "led12_off_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED12 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED13_ON_L",
+      "address": "0x3A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED13 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED13_ON_H",
+      "address": "0x3B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "LED13 ON count, 4 MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "led13_on_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED13 full ON."
+        },
+        {
+          "name": "led13_on_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED13 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED13_OFF_L",
+      "address": "0x3C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "LED13 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED13_OFF_H",
+      "address": "0x3D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 24,
+      "description": "LED13 OFF count, 4 MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "led13_off_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED13 full OFF."
+        },
+        {
+          "name": "led13_off_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED13 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED14_ON_L",
+      "address": "0x3E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "LED14 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED14_ON_H",
+      "address": "0x3F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "LED14 ON count, 4 MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "led14_on_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED14 full ON."
+        },
+        {
+          "name": "led14_on_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED14 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED14_OFF_L",
+      "address": "0x40",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "LED14 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED14_OFF_H",
+      "address": "0x41",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 24,
+      "description": "LED14 OFF count, 4 MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "led14_off_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED14 full OFF."
+        },
+        {
+          "name": "led14_off_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED14 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED15_ON_L",
+      "address": "0x42",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "LED15 ON count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED15_ON_H",
+      "address": "0x43",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "LED15 ON count, 4 MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "led15_on_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED15 full ON."
+        },
+        {
+          "name": "led15_on_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED15 ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "LED15_OFF_L",
+      "address": "0x44",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "LED15 OFF count, 8 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "LED15_OFF_H",
+      "address": "0x45",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 24,
+      "description": "LED15 OFF count, 4 MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "led15_off_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "LED15 full OFF."
+        },
+        {
+          "name": "led15_off_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LED15 OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "ALL_LED_ON_L",
+      "address": "0xFA",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": "0x00",
+      "source_page": 25,
+      "description": "ALL_LED ON count, 8 MSBs.",
+      "fields": []
+    },
+    {
+      "name": "ALL_LED_ON_H",
+      "address": "0xFB",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": "0x10",
+      "source_page": 25,
+      "description": "ALL_LED ON count, 4 MSBs and full ON control.",
+      "fields": [
+        {
+          "name": "all_led_on_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "WO",
+          "description": "ALL_LED full ON."
+        },
+        {
+          "name": "all_led_on_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "WO",
+          "description": "ALL_LED ON count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "ALL_LED_OFF_L",
+      "address": "0xFC",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": "0x00",
+      "source_page": 25,
+      "description": "ALL_LED OFF count, 8 MSBs.",
+      "fields": []
+    },
+    {
+      "name": "ALL_LED_OFF_H",
+      "address": "0xFD",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": "0x10",
+      "source_page": 25,
+      "description": "ALL_LED OFF count, 4 MSBs and full OFF control.",
+      "fields": [
+        {
+          "name": "all_led_off_h",
+          "msb": 4,
+          "lsb": 4,
+          "access": "WO",
+          "description": "ALL_LED full OFF."
+        },
+        {
+          "name": "all_led_off_h_count",
+          "msb": 3,
+          "lsb": 0,
+          "access": "WO",
+          "description": "ALL_LED OFF count, 4 MSBs."
+        }
+      ]
+    },
+    {
+      "name": "PRE_SCALE",
+      "address": "0xFE",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x1E",
+      "source_page": 25,
+      "description": "Prescaler to program the PWM output frequency.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x00",
+      "value": "0x01",
+      "source_page": 14
+    },
+    {
+      "op": "write",
+      "register_address": "0x00",
+      "value": "0x27",
+      "source_page": 34
+    },
+    {
+      "op": "write",
+      "register_address": "0xFD",
+      "value": "0x10",
+      "source_page": 33
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "chip_id": "hts221",
+  "part_number": "HTS221",
+  "vendor": "STMicroelectronics",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x5F"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0x0F",
+    "expected_value": "0xBC",
+    "source_page": 21
+  },
+  "registers": [
+    {
+      "name": "WHO_AM_I",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0xBC",
+      "source_page": 21,
+      "description": "Device identification register.",
+      "fields": []
+    },
+    {
+      "name": "AV_CONF",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x1B",
+      "source_page": 21,
+      "description": "Humidity and temperature resolution mode averaging configuration.",
+      "fields": [
+        {
+          "name": "avgt",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Number of averaged temperature samples."
+        },
+        {
+          "name": "avgh",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Number of averaged humidity samples."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG1",
+      "address": "0x20",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 22,
+      "description": "Power-down, block data update and output data rate control.",
+      "fields": [
+        {
+          "name": "pd",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Power-down control, 1 activates the device."
+        },
+        {
+          "name": "bdu",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Block data update control."
+        },
+        {
+          "name": "odr",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Output data rate selection."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG2",
+      "address": "0x21",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 23,
+      "description": "Boot, heater and one-shot control.",
+      "fields": [
+        {
+          "name": "boot",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Reboot memory content."
+        },
+        {
+          "name": "heater",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Internal heater enable."
+        },
+        {
+          "name": "one_shot",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Start a new one-shot conversion."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_REG3",
+      "address": "0x22",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Data ready output signal control.",
+      "fields": [
+        {
+          "name": "drdy_h_l",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Data ready output polarity, high or low."
+        },
+        {
+          "name": "pp_od",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Push-pull or open-drain selection for data ready pin."
+        },
+        {
+          "name": "drdy_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Data ready signal enable."
+        }
+      ]
+    },
+    {
+      "name": "STATUS_REG",
+      "address": "0x27",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 24,
+      "description": "Humidity and temperature data available status.",
+      "fields": [
+        {
+          "name": "h_da",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "New humidity data available."
+        },
+        {
+          "name": "t_da",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "New temperature data available."
+        }
+      ]
+    },
+    {
+      "name": "HUMIDITY_OUT_L",
+      "address": "0x28",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 25,
+      "description": "Relative humidity data LSB.",
+      "fields": []
+    },
+    {
+      "name": "HUMIDITY_OUT_H",
+      "address": "0x29",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 25,
+      "description": "Relative humidity data MSB.",
+      "fields": []
+    },
+    {
+      "name": "TEMP_OUT_L",
+      "address": "0x2A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 25,
+      "description": "Temperature data LSB.",
+      "fields": []
+    },
+    {
+      "name": "TEMP_OUT_H",
+      "address": "0x2B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 25,
+      "description": "Temperature data MSB.",
+      "fields": []
+    },
+    {
+      "name": "H0_RH_X2",
+      "address": "0x30",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Humidity calibration coefficient H0.",
+      "fields": []
+    },
+    {
+      "name": "H1_RH_X2",
+      "address": "0x31",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Humidity calibration coefficient H1.",
+      "fields": []
+    },
+    {
+      "name": "T0_DEGC_X8",
+      "address": "0x32",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Temperature calibration coefficient T0 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "T1_DEGC_X8",
+      "address": "0x33",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Temperature calibration coefficient T1 LSBs.",
+      "fields": []
+    },
+    {
+      "name": "T1_T0_MSB",
+      "address": "0x35",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Calibration temperature T0 and T1 most significant bits.",
+      "fields": []
+    },
+    {
+      "name": "H0_T0_OUT_L",
+      "address": "0x36",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Humidity calibration output H0 at T0, LSB.",
+      "fields": []
+    },
+    {
+      "name": "H0_T0_OUT_H",
+      "address": "0x37",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Humidity calibration output H0 at T0, MSB.",
+      "fields": []
+    },
+    {
+      "name": "H1_T0_OUT_L",
+      "address": "0x3A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Humidity calibration output H1 at T0, LSB.",
+      "fields": []
+    },
+    {
+      "name": "H1_T0_OUT_H",
+      "address": "0x3B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Humidity calibration output H1 at T0, MSB.",
+      "fields": []
+    },
+    {
+      "name": "T0_OUT_L",
+      "address": "0x3C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Temperature calibration output T0, LSB.",
+      "fields": []
+    },
+    {
+      "name": "T0_OUT_H",
+      "address": "0x3D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Temperature calibration output T0, MSB.",
+      "fields": []
+    },
+    {
+      "name": "T1_OUT_L",
+      "address": "0x3E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Temperature calibration output T1, LSB.",
+      "fields": []
+    },
+    {
+      "name": "T1_OUT_H",
+      "address": "0x3F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 26,
+      "description": "Temperature calibration output T1, MSB.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x0F",
+      "value": "0xBC",
+      "source_page": 21
+    },
+    {
+      "op": "write",
+      "register_address": "0x20",
+      "value": "0x81",
+      "source_page": 22
+    }
+  ]
+}

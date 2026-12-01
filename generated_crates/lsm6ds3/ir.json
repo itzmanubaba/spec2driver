@@ -1,0 +1,2409 @@
+{
+  "chip_id": "lsm6ds3",
+  "part_number": "LSM6DS3TR-C",
+  "vendor": "STMicroelectronics",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x6A",
+      "0x6B"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0x0F",
+    "expected_value": "0x6A",
+    "source_page": 49
+  },
+  "registers": [
+    {
+      "name": "FUNC_CFG_ACCESS",
+      "address": "0x01",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 53,
+      "description": "Embedded functions configuration register.",
+      "fields": [
+        {
+          "name": "func_cfg_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Enable access to the embedded functions configuration registers bank A and B."
+        },
+        {
+          "name": "func_cfg_en_b",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Enable access to the embedded functions configuration register bank B."
+        }
+      ]
+    },
+    {
+      "name": "SLV0_ADD",
+      "address": "0x02",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 99,
+      "description": "I2C slave address of the first external sensor (Sensor1) register (r/w).",
+      "fields": [
+        {
+          "name": "slave0_add",
+          "msb": 7,
+          "lsb": 1,
+          "access": "RW",
+          "description": "I2C slave address of Sensor1 that can be read by sensor hub."
+        },
+        {
+          "name": "rw_0",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Read/write operation on Sensor1. (0: write operation; 1: read operation)"
+        }
+      ]
+    },
+    {
+      "name": "SLV0_SUBADD",
+      "address": "0x03",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 99,
+      "description": "Register address on the first external sensor.",
+      "fields": []
+    },
+    {
+      "name": "SLAVE0_CONFIG",
+      "address": "0x04",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 100,
+      "description": "First external sensor configuration and sensor hub settings.",
+      "fields": [
+        {
+          "name": "slave0_rate",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Decimation of read operation on Sensor1."
+        },
+        {
+          "name": "aux_sens_on",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Number of external sensors to be read by sensor hub."
+        },
+        {
+          "name": "src_mode",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Source mode conditioned read enable."
+        },
+        {
+          "name": "slave0_numop",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Number of read operations on Sensor1."
+        }
+      ]
+    },
+    {
+      "name": "SLV1_ADD",
+      "address": "0x05",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 100,
+      "description": "I2C slave address of the second external sensor (Sensor2) register (r/w).",
+      "fields": [
+        {
+          "name": "slave1_add",
+          "msb": 7,
+          "lsb": 1,
+          "access": "RW",
+          "description": "I2C slave address of Sensor2 that can be read by sensor hub."
+        },
+        {
+          "name": "r_1",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Read operation on Sensor2 enable. (0: read operation disabled; 1: read operation enabled)"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL1",
+      "address": "0x06",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 54,
+      "description": "FIFO configuration register.",
+      "fields": [
+        {
+          "name": "fth",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FIFO threshold level setting."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL2",
+      "address": "0x07",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 55,
+      "description": "FIFO control register.",
+      "fields": [
+        {
+          "name": "timer_pedo_fifo_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Enable pedometer step counter and timestamp as 4th FIFO data set."
+        },
+        {
+          "name": "timer_pedo_fifo_drdy",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "FIFO write mode based on data-ready or step detection."
+        },
+        {
+          "name": "fifo_temp_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Enable temperature data storage in FIFO."
+        },
+        {
+          "name": "fth",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "FIFO threshold level setting bits 10 to 8."
+        }
+      ]
+    },
+    {
+      "name": "SLV2_ADD",
+      "address": "0x08",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 101,
+      "description": "I2C slave address of the third external sensor (Sensor3) register (r/w).",
+      "fields": [
+        {
+          "name": "slave2_add",
+          "msb": 7,
+          "lsb": 1,
+          "access": "RW",
+          "description": "I2C slave address of Sensor3 that can be read by sensor hub."
+        },
+        {
+          "name": "r_2",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Read operation on Sensor3 enable. (0: read operation disabled; 1: read operation enabled)"
+        }
+      ]
+    },
+    {
+      "name": "FIFO_CTRL4",
+      "address": "0x09",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 57,
+      "description": "FIFO control register.",
+      "fields": [
+        {
+          "name": "stop_on_fth",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Enable FIFO threshold level use."
+        },
+        {
+          "name": "only_high_data",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "8-bit data storage in FIFO."
+        },
+        {
+          "name": "dec_ds4_fifo",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Fourth FIFO data set decimation setting."
+        },
+        {
+          "name": "dec_ds3_fifo",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Third FIFO data set decimation setting."
+        }
+      ]
+    },
+    {
+      "name": "SLAVE2_CONFIG",
+      "address": "0x0A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 102,
+      "description": "Third external sensor configuration register.",
+      "fields": [
+        {
+          "name": "slave2_rate",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Decimation of read operation on Sensor3."
+        },
+        {
+          "name": "slave2_numop",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Number of read operations on Sensor3."
+        }
+      ]
+    },
+    {
+      "name": "SLV3_ADD",
+      "address": "0x0B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 102,
+      "description": "I2C slave address of the fourth external sensor (Sensor4) register (r/w).",
+      "fields": [
+        {
+          "name": "slave3_add",
+          "msb": 7,
+          "lsb": 1,
+          "access": "RW",
+          "description": "I2C slave address of Sensor4 that can be read by sensor hub."
+        },
+        {
+          "name": "r_3",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Read operation on Sensor4 enable. (0: read operation disabled; 1: read operation enabled)"
+        }
+      ]
+    },
+    {
+      "name": "SLV3_SUBADD",
+      "address": "0x0C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 102,
+      "description": "Register address on the fourth external sensor.",
+      "fields": []
+    },
+    {
+      "name": "INT1_CTRL",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 59,
+      "description": "INT1 pad control register.",
+      "fields": [
+        {
+          "name": "int1_step_detector",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Pedometer step recognition interrupt enable on INT1 pad."
+        },
+        {
+          "name": "int1_sign_mot",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Significant motion interrupt enable on INT1 pad."
+        },
+        {
+          "name": "int1_full_flag",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "FIFO full flag interrupt enable on INT1 pad."
+        },
+        {
+          "name": "int1_fifo_ovr",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "FIFO overrun interrupt on INT1 pad."
+        },
+        {
+          "name": "int1_fth",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "FIFO threshold interrupt on INT1 pad."
+        },
+        {
+          "name": "int1_boot",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Boot status available on INT1 pad."
+        },
+        {
+          "name": "int1_drdy_g",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Gyroscope Data Ready on INT1 pad."
+        },
+        {
+          "name": "int1_drdy_xl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Accelerometer Data Ready on INT1 pad."
+        }
+      ]
+    },
+    {
+      "name": "INT2_CTRL",
+      "address": "0x0E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 60,
+      "description": "INT2 pad control register.",
+      "fields": [
+        {
+          "name": "int2_step_delta",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Pedometer step recognition interrupt on delta time enable on INT2 pad."
+        },
+        {
+          "name": "int2_step_count_ov",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Step counter overflow interrupt enable on INT2 pad."
+        },
+        {
+          "name": "int2_full_flag",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "FIFO full flag interrupt enable on INT2 pad."
+        },
+        {
+          "name": "int2_fifo_ovr",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "FIFO overrun interrupt on INT2 pad."
+        },
+        {
+          "name": "int2_fth",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "FIFO threshold interrupt on INT2 pad."
+        },
+        {
+          "name": "int2_drdy_temp",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Temperature Data Ready on INT2 pad."
+        },
+        {
+          "name": "int2_drdy_g",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Gyroscope Data Ready on INT2 pad."
+        },
+        {
+          "name": "int2_drdy_xl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Accelerometer Data Ready on INT2 pad."
+        }
+      ]
+    },
+    {
+      "name": "CONFIG_PEDO_THS_MIN",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x10",
+      "source_page": 103,
+      "description": "Pedometer configuration and minimum peak threshold.",
+      "fields": [
+        {
+          "name": "pedo_fs",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Pedometer data elaboration at 4 g."
+        },
+        {
+          "name": "ths_min",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Minimum threshold to detect a peak."
+        }
+      ]
+    },
+    {
+      "name": "CTRL1_XL",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 61,
+      "description": "Linear acceleration sensor control register 1.",
+      "fields": [
+        {
+          "name": "odr_xl",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Output data rate and power mode selection."
+        },
+        {
+          "name": "fs_xl",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Accelerometer full-scale selection."
+        },
+        {
+          "name": "lpf1_bw_sel",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Accelerometer digital LPF bandwidth selection."
+        },
+        {
+          "name": "bw0_xl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Accelerometer analog chain bandwidth selection."
+        }
+      ]
+    },
+    {
+      "name": "CTRL2_G",
+      "address": "0x11",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 62,
+      "description": "Angular rate sensor control register 2.",
+      "fields": [
+        {
+          "name": "odr_g",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Gyroscope output data rate selection."
+        },
+        {
+          "name": "fs_g",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Gyroscope full-scale selection."
+        },
+        {
+          "name": "fs_125",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Gyroscope full-scale at 125 dps enable."
+        }
+      ]
+    },
+    {
+      "name": "CTRL3_C",
+      "address": "0x12",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x04",
+      "source_page": 63,
+      "description": "Control register 3.",
+      "fields": [
+        {
+          "name": "boot",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Reboot memory content."
+        },
+        {
+          "name": "bdu",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Block data update."
+        },
+        {
+          "name": "h_lactive",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Interrupt activation level."
+        },
+        {
+          "name": "pp_od",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Push-pull/open-drain selection on INT1 and INT2 pads."
+        },
+        {
+          "name": "sim",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "SPI serial interface mode selection."
+        },
+        {
+          "name": "if_inc",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Register address auto-increment during multiple byte access."
+        },
+        {
+          "name": "ble",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Big/little endian data selection."
+        },
+        {
+          "name": "sw_reset",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Software reset, automatically cleared."
+        }
+      ]
+    },
+    {
+      "name": "CTRL4_C",
+      "address": "0x13",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 64,
+      "description": "Control register 4.",
+      "fields": [
+        {
+          "name": "den_xl_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Extend DEN functionality to accelerometer sensor."
+        },
+        {
+          "name": "sleep",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Gyroscope sleep mode enable."
+        },
+        {
+          "name": "int2_on_int1",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "All interrupt signals available on INT1 pad enable."
+        },
+        {
+          "name": "den_drdy_int1",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "DEN DRDY signal on INT1 pad."
+        },
+        {
+          "name": "drdy_mask",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Configuration 1 data available enable bit."
+        },
+        {
+          "name": "i2c_disable",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Disable I2C interface."
+        },
+        {
+          "name": "lpf1_sel_g",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Enable gyroscope digital LPF1."
+        }
+      ]
+    },
+    {
+      "name": "CTRL5_C",
+      "address": "0x14",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 64,
+      "description": "Control register 5.",
+      "fields": [
+        {
+          "name": "rounding",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Circular burst-mode rounding read from output registers."
+        },
+        {
+          "name": "den_lh",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "DEN active level configuration."
+        },
+        {
+          "name": "st_g",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Angular rate sensor self-test enable."
+        },
+        {
+          "name": "st_xl",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Linear acceleration sensor self-test enable."
+        }
+      ]
+    },
+    {
+      "name": "CTRL6_C",
+      "address": "0x15",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 66,
+      "description": "Angular rate sensor control register 6.",
+      "fields": [
+        {
+          "name": "trig_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "DEN data edge-sensitive trigger enable."
+        },
+        {
+          "name": "lvl_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "DEN data level-sensitive trigger enable."
+        },
+        {
+          "name": "lvl2_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "DEN level-sensitive latched enable."
+        },
+        {
+          "name": "xl_hm_mode",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "High-performance operating mode disable for accelerometer."
+        },
+        {
+          "name": "usr_off_w",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Weight of XL user offset bits."
+        },
+        {
+          "name": "ftype",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Gyroscope low-pass filter LPF1 bandwidth selection."
+        }
+      ]
+    },
+    {
+      "name": "CTRL7_G",
+      "address": "0x16",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 67,
+      "description": "Angular rate sensor control register 7.",
+      "fields": [
+        {
+          "name": "g_hm_mode",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "High-performance operating mode disable for gyroscope."
+        },
+        {
+          "name": "hp_en_g",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Gyroscope digital high-pass filter enable."
+        },
+        {
+          "name": "hpm_g",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Gyroscope digital HP filter cutoff selection."
+        },
+        {
+          "name": "rounding_status",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Source register rounding function enable."
+        }
+      ]
+    },
+    {
+      "name": "CTRL8_XL",
+      "address": "0x17",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 67,
+      "description": "Linear acceleration sensor control register 8.",
+      "fields": [
+        {
+          "name": "lpf2_xl_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Accelerometer low-pass filter LPF2 selection."
+        },
+        {
+          "name": "hpcf_xl",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Accelerometer LPF2 and high-pass filter configuration and cutoff setting."
+        },
+        {
+          "name": "hp_ref_mode",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Enable HP filter reference mode."
+        },
+        {
+          "name": "input_composite",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Composite filter input selection."
+        },
+        {
+          "name": "hp_slope_xl_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Accelerometer slope filter / high-pass filter selection."
+        },
+        {
+          "name": "low_pass_on_6d",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "LPF2 on 6D function selection."
+        }
+      ]
+    },
+    {
+      "name": "CTRL9_XL",
+      "address": "0x18",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0xE0",
+      "source_page": 68,
+      "description": "Linear acceleration sensor control register 9.",
+      "fields": [
+        {
+          "name": "den_x",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "DEN value stored in LSB of X-axis."
+        },
+        {
+          "name": "den_y",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "DEN value stored in LSB of Y-axis."
+        },
+        {
+          "name": "den_z",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "DEN value stored in LSB of Z-axis."
+        },
+        {
+          "name": "den_xl_g",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "DEN stamping sensor selection."
+        },
+        {
+          "name": "soft_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Enable soft-iron correction algorithm for magnetometer."
+        }
+      ]
+    },
+    {
+      "name": "CTRL10_C",
+      "address": "0x19",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 69,
+      "description": "Control register 10.",
+      "fields": [
+        {
+          "name": "wrist_tilt_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Enable wrist tilt algorithm."
+        },
+        {
+          "name": "timer_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Enable timestamp count."
+        },
+        {
+          "name": "pedo_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Enable pedometer algorithm."
+        },
+        {
+          "name": "tilt_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Enable tilt calculation."
+        },
+        {
+          "name": "func_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Enable embedded functionalities."
+        },
+        {
+          "name": "pedo_rst_step",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Reset pedometer step counter."
+        },
+        {
+          "name": "sign_motion_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Enable significant motion detection function."
+        }
+      ]
+    },
+    {
+      "name": "MASTER_CONFIG",
+      "address": "0x1A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 70,
+      "description": "Master configuration register.",
+      "fields": [
+        {
+          "name": "drdy_on_int1",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Manage the Master DRDY signal on INT1 pad."
+        },
+        {
+          "name": "data_valid_sel_fifo",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Selection of FIFO data-valid signal."
+        },
+        {
+          "name": "start_config",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Sensor Hub trigger signal selection."
+        },
+        {
+          "name": "pull_up_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Auxiliary I2C pull-up."
+        },
+        {
+          "name": "pass_through_mode",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "I2C interface pass-through."
+        },
+        {
+          "name": "iron_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Enable hard-iron correction algorithm for magnetometer."
+        },
+        {
+          "name": "master_on",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Sensor hub I2C master enable."
+        }
+      ]
+    },
+    {
+      "name": "WAKE_UP_SRC",
+      "address": "0x1B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 70,
+      "description": "Wake up interrupt source register.",
+      "fields": [
+        {
+          "name": "ff_ia",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Free-fall event detection status."
+        },
+        {
+          "name": "sleep_state_ia",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Sleep event status."
+        },
+        {
+          "name": "wu_ia",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Wakeup event detection status."
+        },
+        {
+          "name": "x_wu",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Wakeup event detection status on X-axis."
+        },
+        {
+          "name": "y_wu",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Wakeup event detection status on Y-axis."
+        },
+        {
+          "name": "z_wu",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Wakeup event detection status on Z-axis."
+        }
+      ]
+    },
+    {
+      "name": "TAP_SRC",
+      "address": "0x1C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 71,
+      "description": "Tap source register.",
+      "fields": [
+        {
+          "name": "tap_ia",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Tap event detection status."
+        },
+        {
+          "name": "single_tap",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Single-tap event status."
+        },
+        {
+          "name": "double_tap",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Double-tap event detection status."
+        },
+        {
+          "name": "tap_sign",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Sign of acceleration detected by tap event."
+        },
+        {
+          "name": "x_tap",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Tap event detection status on X-axis."
+        },
+        {
+          "name": "y_tap",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Tap event detection status on Y-axis."
+        },
+        {
+          "name": "z_tap",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Tap event detection status on Z-axis."
+        }
+      ]
+    },
+    {
+      "name": "D6D_SRC",
+      "address": "0x1D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 72,
+      "description": "Portrait, landscape, face-up and face-down source register.",
+      "fields": [
+        {
+          "name": "den_drdy",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "DEN data-ready signal."
+        },
+        {
+          "name": "d6d_ia",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Interrupt active for change position portrait, landscape, face-up, face-down."
+        },
+        {
+          "name": "zh",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Z-axis high event (over threshold)."
+        },
+        {
+          "name": "zl",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Z-axis low event (under threshold)."
+        },
+        {
+          "name": "yh",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Y-axis high event (over threshold)."
+        },
+        {
+          "name": "yl",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Y-axis low event (under threshold)."
+        },
+        {
+          "name": "xh",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "X-axis high event (over threshold)."
+        },
+        {
+          "name": "xl",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "X-axis low event (under threshold)."
+        }
+      ]
+    },
+    {
+      "name": "STATUS_REG",
+      "address": "0x1E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 72,
+      "description": "Status register for new data availability.",
+      "fields": [
+        {
+          "name": "tda",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Temperature new data available."
+        },
+        {
+          "name": "gda",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Gyroscope new data available."
+        },
+        {
+          "name": "xlda",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Accelerometer new data available."
+        }
+      ]
+    },
+    {
+      "name": "OUT_TEMP_L",
+      "address": "0x20",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 50,
+      "description": "Temperature output data register low byte.",
+      "fields": []
+    },
+    {
+      "name": "OUT_TEMP_H",
+      "address": "0x21",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 50,
+      "description": "Temperature output data register high byte.",
+      "fields": []
+    },
+    {
+      "name": "OUTX_L_G",
+      "address": "0x22",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 50,
+      "description": "Gyroscope output register for user interface, X low byte.",
+      "fields": []
+    },
+    {
+      "name": "OUTX_H_G",
+      "address": "0x23",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 50,
+      "description": "Gyroscope output register for user interface, X high byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_SI_XX",
+      "address": "0x24",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x08",
+      "source_page": 97,
+      "description": "Magnetometer soft-iron correction XX.",
+      "fields": []
+    },
+    {
+      "name": "MAG_SI_XY",
+      "address": "0x25",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 97,
+      "description": "Magnetometer soft-iron correction XY.",
+      "fields": []
+    },
+    {
+      "name": "MAG_SI_XZ",
+      "address": "0x26",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 97,
+      "description": "Magnetometer soft-iron correction XZ.",
+      "fields": []
+    },
+    {
+      "name": "MAG_SI_YX",
+      "address": "0x27",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 97,
+      "description": "Magnetometer soft-iron correction YX.",
+      "fields": []
+    },
+    {
+      "name": "MAG_SI_YY",
+      "address": "0x28",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x08",
+      "source_page": 97,
+      "description": "Magnetometer soft-iron correction YY.",
+      "fields": []
+    },
+    {
+      "name": "MAG_SI_YZ",
+      "address": "0x29",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 98,
+      "description": "Magnetometer soft-iron correction YZ.",
+      "fields": []
+    },
+    {
+      "name": "MAG_SI_ZX",
+      "address": "0x2A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 98,
+      "description": "Magnetometer soft-iron correction ZX.",
+      "fields": []
+    },
+    {
+      "name": "MAG_SI_ZY",
+      "address": "0x2B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 98,
+      "description": "Magnetometer soft-iron correction ZY.",
+      "fields": []
+    },
+    {
+      "name": "MAG_SI_ZZ",
+      "address": "0x2C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x08",
+      "source_page": 98,
+      "description": "Magnetometer soft-iron correction ZZ.",
+      "fields": []
+    },
+    {
+      "name": "MAG_OFFX_L",
+      "address": "0x2D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 107,
+      "description": "X-axis hard-iron compensation offset low byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_OFFX_H",
+      "address": "0x2E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 107,
+      "description": "X-axis hard-iron compensation offset high byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_OFFY_L",
+      "address": "0x2F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 107,
+      "description": "Y-axis hard-iron compensation offset low byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_OFFY_H",
+      "address": "0x30",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 108,
+      "description": "Y-axis hard-iron compensation offset high byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_OFFZ_L",
+      "address": "0x31",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 108,
+      "description": "Z-axis hard-iron compensation offset low byte.",
+      "fields": []
+    },
+    {
+      "name": "MAG_OFFZ_H",
+      "address": "0x32",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 108,
+      "description": "Z-axis hard-iron compensation offset high byte.",
+      "fields": []
+    },
+    {
+      "name": "SENSORHUB6_REG",
+      "address": "0x33",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 78,
+      "description": "Sixth byte associated to external sensors.",
+      "fields": []
+    },
+    {
+      "name": "SENSORHUB7_REG",
+      "address": "0x34",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 78,
+      "description": "Seventh byte associated to external sensors.",
+      "fields": []
+    },
+    {
+      "name": "SENSORHUB8_REG",
+      "address": "0x35",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 78,
+      "description": "Eighth byte associated to external sensors.",
+      "fields": []
+    },
+    {
+      "name": "SENSORHUB9_REG",
+      "address": "0x36",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 78,
+      "description": "Ninth byte associated to external sensors.",
+      "fields": []
+    },
+    {
+      "name": "SENSORHUB10_REG",
+      "address": "0x37",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 79,
+      "description": "Tenth byte associated to external sensors.",
+      "fields": []
+    },
+    {
+      "name": "SENSORHUB11_REG",
+      "address": "0x38",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 79,
+      "description": "Eleventh byte associated to external sensors.",
+      "fields": []
+    },
+    {
+      "name": "SENSORHUB12_REG",
+      "address": "0x39",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 79,
+      "description": "Twelfth byte associated to external sensors.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_STATUS1",
+      "address": "0x3A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 35,
+      "description": "FIFO status register 1, including unread sample count.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_STATUS2",
+      "address": "0x3B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 80,
+      "description": "FIFO status control register with watermark and overrun flags.",
+      "fields": [
+        {
+          "name": "waterm",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "FIFO watermark status."
+        },
+        {
+          "name": "over_run",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "FIFO overrun status."
+        },
+        {
+          "name": "fifo_full_smart",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Smart FIFO full status."
+        },
+        {
+          "name": "fifo_empty",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "FIFO empty bit."
+        },
+        {
+          "name": "diff_fifo",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Number of unread words (16-bit axes) stored in FIFO."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_STATUS3",
+      "address": "0x3C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 80,
+      "description": "FIFO status control register, word of recursive pattern.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_STATUS4",
+      "address": "0x3D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 81,
+      "description": "FIFO status control register, word of recursive pattern.",
+      "fields": [
+        {
+          "name": "fifo_pattern",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Word of recursive pattern read at the next reading."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_DATA_OUT_L",
+      "address": "0x3E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 81,
+      "description": "FIFO data output register, first byte.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_DATA_OUT_H",
+      "address": "0x3F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 81,
+      "description": "FIFO data output register, second byte.",
+      "fields": []
+    },
+    {
+      "name": "TIMESTAMP0_REG",
+      "address": "0x40",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 82,
+      "description": "Timestamp first (least significant) byte data output.",
+      "fields": []
+    },
+    {
+      "name": "TIMESTAMP1_REG",
+      "address": "0x41",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 82,
+      "description": "Timestamp second byte data output.",
+      "fields": []
+    },
+    {
+      "name": "TIMESTAMP2_REG",
+      "address": "0x42",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": null,
+      "source_page": 82,
+      "description": "Timestamp third (most significant) byte data output.",
+      "fields": []
+    },
+    {
+      "name": "STEP_TIMESTAMP_L",
+      "address": "0x49",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 83,
+      "description": "Step counter timestamp information register.",
+      "fields": []
+    },
+    {
+      "name": "STEP_TIMESTAMP_H",
+      "address": "0x4A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 83,
+      "description": "Step counter timestamp information register.",
+      "fields": []
+    },
+    {
+      "name": "STEP_COUNTER_L",
+      "address": "0x4B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 51,
+      "description": "Step counter output register low byte.",
+      "fields": []
+    },
+    {
+      "name": "STEP_COUNTER_H",
+      "address": "0x4C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 51,
+      "description": "Step counter output register high byte.",
+      "fields": []
+    },
+    {
+      "name": "SENSORHUB13_REG",
+      "address": "0x4D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 84,
+      "description": "Thirteenth byte associated to external sensors.",
+      "fields": []
+    },
+    {
+      "name": "SENSORHUB14_REG",
+      "address": "0x4E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 84,
+      "description": "Fourteenth byte associated to external sensors.",
+      "fields": []
+    },
+    {
+      "name": "SENSORHUB15_REG",
+      "address": "0x4F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 84,
+      "description": "Fifteenth byte associated to external sensors.",
+      "fields": []
+    },
+    {
+      "name": "A_WRIST_TILT_LAT",
+      "address": "0x50",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x0F",
+      "source_page": 109,
+      "description": "Absolute wrist tilt latency register.",
+      "fields": []
+    },
+    {
+      "name": "SENSORHUB17_REG",
+      "address": "0x51",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 85,
+      "description": "Seventeenth byte associated to external sensors.",
+      "fields": []
+    },
+    {
+      "name": "SENSORHUB18_REG",
+      "address": "0x52",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 85,
+      "description": "Eighteenth byte associated to external sensors.",
+      "fields": []
+    },
+    {
+      "name": "FUNC_SRC1",
+      "address": "0x53",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 86,
+      "description": "Significant motion, tilt, step detector and sensor hub interrupt source.",
+      "fields": [
+        {
+          "name": "step_count_delta_ia",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Pedometer step recognition on delta time status."
+        },
+        {
+          "name": "sign_motion_ia",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Significant motion event detection status."
+        },
+        {
+          "name": "tilt_ia",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Tilt event detection status."
+        },
+        {
+          "name": "step_detected",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Step detector event detection status."
+        },
+        {
+          "name": "step_overflow",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Step counter overflow status."
+        },
+        {
+          "name": "hi_fail",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Fail in hard/soft-iron algorithm."
+        },
+        {
+          "name": "si_end_op",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Hard/soft-iron calculation status."
+        },
+        {
+          "name": "sensorhub_end_op",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Sensor hub communication status."
+        }
+      ]
+    },
+    {
+      "name": "FUNC_SRC2",
+      "address": "0x54",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 86,
+      "description": "Wrist tilt interrupt source register.",
+      "fields": [
+        {
+          "name": "slave3_nack",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Not acknowledge occurs on slave 3 communication."
+        },
+        {
+          "name": "slave2_nack",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Not acknowledge occurs on slave 2 communication."
+        },
+        {
+          "name": "slave1_nack",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Not acknowledge occurs on slave 1 communication."
+        },
+        {
+          "name": "slave0_nack",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Not acknowledge occurs on slave 0 communication."
+        },
+        {
+          "name": "wrist_tilt_ia",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Wrist tilt event detection status."
+        }
+      ]
+    },
+    {
+      "name": "WRIST_TILT_IA",
+      "address": "0x55",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 87,
+      "description": "Wrist tilt interrupt source register.",
+      "fields": [
+        {
+          "name": "wrist_tilt_ia_xpos",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "Absolute Wrist Tilt event detection status on X-positive axis."
+        },
+        {
+          "name": "wrist_tilt_ia_xneg",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "Absolute Wrist Tilt event detection status on X-negative axis."
+        },
+        {
+          "name": "wrist_tilt_ia_ypos",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "Absolute Wrist Tilt event detection status on Y-positive axis."
+        },
+        {
+          "name": "wrist_tilt_ia_yneg",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "Absolute Wrist Tilt event detection status on Y-negative axis."
+        },
+        {
+          "name": "wrist_tilt_ia_zpos",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Absolute Wrist Tilt event detection status on Z-positive axis."
+        },
+        {
+          "name": "wrist_tilt_ia_zneg",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "Absolute Wrist Tilt event detection status on Z-negative axis."
+        }
+      ]
+    },
+    {
+      "name": "TAP_CFG",
+      "address": "0x58",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 88,
+      "description": "Enables interrupt and inactivity functions, filtering and tap recognition.",
+      "fields": [
+        {
+          "name": "interrupts_enable",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Enable basic interrupts."
+        },
+        {
+          "name": "inact_en",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Enable inactivity function."
+        },
+        {
+          "name": "slope_fds",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "HPF or SLOPE filter selection on wake-up and Activity/Inactivity functions."
+        },
+        {
+          "name": "tap_x_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Enable X direction in tap recognition."
+        },
+        {
+          "name": "tap_y_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Enable Y direction in tap recognition."
+        },
+        {
+          "name": "tap_z_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Enable Z direction in tap recognition."
+        },
+        {
+          "name": "lir",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Latched Interrupt."
+        }
+      ]
+    },
+    {
+      "name": "A_WRIST_TILT_MASK",
+      "address": "0x59",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0xC0",
+      "source_page": 109,
+      "description": "Absolute wrist tilt mask register.",
+      "fields": [
+        {
+          "name": "wrist_tilt_mask_xpos",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Absolute wrist tilt positive X-axis enable."
+        },
+        {
+          "name": "wrist_tilt_mask_xneg",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Absolute wrist tilt negative X-axis enable."
+        },
+        {
+          "name": "wrist_tilt_mask_ypos",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Absolute wrist tilt positive Y-axis enable."
+        },
+        {
+          "name": "wrist_tilt_mask_yneg",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Absolute wrist tilt negative Y-axis enable."
+        },
+        {
+          "name": "wrist_tilt_mask_zpos",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Absolute wrist tilt positive Z-axis enable."
+        },
+        {
+          "name": "wrist_tilt_mask_zneg",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Absolute wrist tilt negative Z-axis enable."
+        }
+      ]
+    },
+    {
+      "name": "INT_DUR2",
+      "address": "0x5A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 89,
+      "description": "Tap recognition function setting register.",
+      "fields": [
+        {
+          "name": "dur",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Duration of maximum time gap for double tap recognition."
+        },
+        {
+          "name": "quiet",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Expected quiet time after a tap detection."
+        },
+        {
+          "name": "shock",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Maximum duration of overthreshold event."
+        }
+      ]
+    },
+    {
+      "name": "WAKE_UP_THS",
+      "address": "0x5B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 90,
+      "description": "Single and double-tap function threshold register.",
+      "fields": [
+        {
+          "name": "single_double_tap",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Single/double-tap event enable."
+        },
+        {
+          "name": "wk_ths",
+          "msb": 5,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Threshold for wakeup."
+        }
+      ]
+    },
+    {
+      "name": "WAKE_UP_DUR",
+      "address": "0x5C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 90,
+      "description": "Free-fall, wakeup, timestamp and sleep mode duration setting register.",
+      "fields": [
+        {
+          "name": "ff_dur5",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Free fall duration event."
+        },
+        {
+          "name": "wake_dur",
+          "msb": 6,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Wake up duration event."
+        },
+        {
+          "name": "timer_hr",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Timestamp register resolution setting."
+        },
+        {
+          "name": "sleep_dur",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Duration to go in sleep mode."
+        }
+      ]
+    },
+    {
+      "name": "FREE_FALL",
+      "address": "0x5D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 91,
+      "description": "Free-fall function duration setting register.",
+      "fields": [
+        {
+          "name": "ff_dur",
+          "msb": 7,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Free-fall duration event."
+        },
+        {
+          "name": "ff_ths",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Free fall threshold setting."
+        }
+      ]
+    },
+    {
+      "name": "MD1_CFG",
+      "address": "0x5E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 92,
+      "description": "Functions routing on INT1 register.",
+      "fields": [
+        {
+          "name": "int1_inact_state",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Routing on INT1 of inactivity mode."
+        },
+        {
+          "name": "int1_single_tap",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Single-tap recognition routing on INT1."
+        },
+        {
+          "name": "int1_wu",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Routing of wakeup event on INT1."
+        },
+        {
+          "name": "int1_ff",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Routing of free-fall event on INT1."
+        },
+        {
+          "name": "int1_double_tap",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Routing of double-tap event on INT1."
+        },
+        {
+          "name": "int1_6d",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Routing of 6D event on INT1."
+        },
+        {
+          "name": "int1_tilt",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Routing of tilt event on INT1."
+        },
+        {
+          "name": "int1_timer",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Routing of end counter event of timer on INT1."
+        }
+      ]
+    },
+    {
+      "name": "MD2_CFG",
+      "address": "0x5F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 93,
+      "description": "Functions routing on INT2 register.",
+      "fields": [
+        {
+          "name": "int2_inact_state",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Routing on INT2 of inactivity mode."
+        },
+        {
+          "name": "int2_single_tap",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Single-tap recognition routing on INT2."
+        },
+        {
+          "name": "int2_wu",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Routing of wakeup event on INT2."
+        },
+        {
+          "name": "int2_ff",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Routing of free-fall event on INT2."
+        },
+        {
+          "name": "int2_double_tap",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Routing of double-tap event on INT2."
+        },
+        {
+          "name": "int2_6d",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Routing of 6D event on INT2."
+        },
+        {
+          "name": "int2_tilt",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "Routing of tilt event on INT2."
+        },
+        {
+          "name": "int2_iron",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Routing of soft-iron/hard-iron algorithm end event on INT2."
+        }
+      ]
+    },
+    {
+      "name": "MASTER_CMD_CODE",
+      "address": "0x60",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 94,
+      "description": "Master command code used for stamping for sensor sync.",
+      "fields": [
+        {
+          "name": "master_cmd_code",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Master command code used for stamping for sensor sync."
+        }
+      ]
+    },
+    {
+      "name": "SENS_SYNC_SPI_ERROR_CODE",
+      "address": "0x61",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 94,
+      "description": "Error code used for sensor synchronization.",
+      "fields": [
+        {
+          "name": "error_code",
+          "msb": 7,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Error code used for sensor synchronization."
+        }
+      ]
+    },
+    {
+      "name": "OUT_MAG_RAW_X_L",
+      "address": "0x66",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 52,
+      "description": "External magnetometer raw data output register, X low byte.",
+      "fields": []
+    },
+    {
+      "name": "OUT_MAG_RAW_X_H",
+      "address": "0x67",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 52,
+      "description": "External magnetometer raw data output register, X high byte.",
+      "fields": []
+    },
+    {
+      "name": "OUT_MAG_RAW_Y_L",
+      "address": "0x68",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 52,
+      "description": "External magnetometer raw data output register, Y low byte.",
+      "fields": []
+    },
+    {
+      "name": "OUT_MAG_RAW_Y_H",
+      "address": "0x69",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 52,
+      "description": "External magnetometer raw data output register, Y high byte.",
+      "fields": []
+    },
+    {
+      "name": "OUT_MAG_RAW_Z_L",
+      "address": "0x6A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 52,
+      "description": "External magnetometer raw data output register, Z low byte.",
+      "fields": []
+    },
+    {
+      "name": "OUT_MAG_RAW_Z_H",
+      "address": "0x6B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 52,
+      "description": "External magnetometer raw data output register, Z high byte.",
+      "fields": []
+    },
+    {
+      "name": "X_OFS_USR",
+      "address": "0x73",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Accelerometer user offset correction register.",
+      "fields": []
+    },
+    {
+      "name": "Y_OFS_USR",
+      "address": "0x74",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Accelerometer user offset correction register.",
+      "fields": []
+    },
+    {
+      "name": "Z_OFS_USR",
+      "address": "0x75",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 52,
+      "description": "Accelerometer user offset correction register.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x0F",
+      "value": "0x6A",
+      "source_page": 49
+    }
+  ]
+}

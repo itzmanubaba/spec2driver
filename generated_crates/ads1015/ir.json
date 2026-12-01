@@ -1,0 +1,157 @@
+{
+  "chip_id": "ads1015",
+  "part_number": "ADS1015",
+  "vendor": "Texas Instruments",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 16,
+    "byte_order": "big"
+  },
+  "chip_id_check": null,
+  "registers": [
+    {
+      "name": "CONVERSION",
+      "address": "0x00",
+      "width_bits": 16,
+      "access": "RO",
+      "reset_value": "0x0000",
+      "source_page": 20,
+      "description": "16-bit Conversion register containing the result of the last conversion.",
+      "fields": [
+        {
+          "name": "d",
+          "msb": 15,
+          "lsb": 4,
+          "access": "RO",
+          "description": "12-bit conversion result."
+        }
+      ]
+    },
+    {
+      "name": "CONFIG",
+      "address": "0x01",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x8583",
+      "source_page": 21,
+      "description": "Config register for operating mode, input selection, data rate, gain and comparator.",
+      "fields": [
+        {
+          "name": "os",
+          "msb": 15,
+          "lsb": 15,
+          "access": "RW",
+          "description": "Operational status or single-shot conversion start."
+        },
+        {
+          "name": "mux",
+          "msb": 14,
+          "lsb": 12,
+          "access": "RW",
+          "description": "Input multiplexer configuration."
+        },
+        {
+          "name": "pga",
+          "msb": 11,
+          "lsb": 9,
+          "access": "RW",
+          "description": "Programmable gain amplifier configuration."
+        },
+        {
+          "name": "mode",
+          "msb": 8,
+          "lsb": 8,
+          "access": "RW",
+          "description": "Device operating mode."
+        },
+        {
+          "name": "dr",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Data rate."
+        },
+        {
+          "name": "comp_mode",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Comparator mode."
+        },
+        {
+          "name": "comp_pol",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Comparator polarity."
+        },
+        {
+          "name": "comp_lat",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Latching comparator enable."
+        },
+        {
+          "name": "comp_que",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Comparator queue and disable."
+        }
+      ]
+    },
+    {
+      "name": "LO_THRESH",
+      "address": "0x02",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x8000",
+      "source_page": 23,
+      "description": "Low threshold value for the comparator.",
+      "fields": [
+        {
+          "name": "lo_thresh",
+          "msb": 15,
+          "lsb": 4,
+          "access": "RW",
+          "description": "Low threshold value."
+        }
+      ]
+    },
+    {
+      "name": "HI_THRESH",
+      "address": "0x03",
+      "width_bits": 16,
+      "access": "RW",
+      "reset_value": "0x7FF0",
+      "source_page": 23,
+      "description": "High threshold value for the comparator.",
+      "fields": [
+        {
+          "name": "hi_thresh",
+          "msb": 15,
+          "lsb": 4,
+          "access": "RW",
+          "description": "High threshold value."
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "write",
+      "register_address": "0x01",
+      "value": "0x8483",
+      "source_page": 28
+    }
+  ]
+}

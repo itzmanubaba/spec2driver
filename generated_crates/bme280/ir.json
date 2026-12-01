@@ -1,0 +1,696 @@
+{
+  "chip_id": "bme280",
+  "part_number": "BME280",
+  "vendor": "Bosch Sensortec",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x76",
+      "0x77"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0xD0",
+    "expected_value": "0x60",
+    "source_page": 27
+  },
+  "registers": [
+    {
+      "name": "CALIB00",
+      "address": "0x88",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB01",
+      "address": "0x89",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB02",
+      "address": "0x8A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB03",
+      "address": "0x8B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB04",
+      "address": "0x8C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB05",
+      "address": "0x8D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB06",
+      "address": "0x8E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB07",
+      "address": "0x8F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB08",
+      "address": "0x90",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB09",
+      "address": "0x91",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB10",
+      "address": "0x92",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB11",
+      "address": "0x93",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB12",
+      "address": "0x94",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB13",
+      "address": "0x95",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB14",
+      "address": "0x96",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB15",
+      "address": "0x97",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB16",
+      "address": "0x98",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB17",
+      "address": "0x99",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB18",
+      "address": "0x9A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB19",
+      "address": "0x9B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB20",
+      "address": "0x9C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB21",
+      "address": "0x9D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB22",
+      "address": "0x9E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB23",
+      "address": "0x9F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB24",
+      "address": "0xA0",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB25",
+      "address": "0xA1",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "ID",
+      "address": "0xD0",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x60",
+      "source_page": 27,
+      "description": "Chip identification register.",
+      "fields": []
+    },
+    {
+      "name": "RESET",
+      "address": "0xE0",
+      "width_bits": 8,
+      "access": "WO",
+      "reset_value": "0x00",
+      "source_page": 27,
+      "description": "Soft reset register, write 0xB6 to reset.",
+      "fields": []
+    },
+    {
+      "name": "CALIB26",
+      "address": "0xE1",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB27",
+      "address": "0xE2",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB28",
+      "address": "0xE3",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB29",
+      "address": "0xE4",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB30",
+      "address": "0xE5",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB31",
+      "address": "0xE6",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB32",
+      "address": "0xE7",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB33",
+      "address": "0xE8",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB34",
+      "address": "0xE9",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB35",
+      "address": "0xEA",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB36",
+      "address": "0xEB",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB37",
+      "address": "0xEC",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB38",
+      "address": "0xED",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB39",
+      "address": "0xEE",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB40",
+      "address": "0xEF",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CALIB41",
+      "address": "0xF0",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 27,
+      "description": "Calibration data byte.",
+      "fields": []
+    },
+    {
+      "name": "CTRL_HUM",
+      "address": "0xF2",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 28,
+      "description": "Humidity oversampling control.",
+      "fields": [
+        {
+          "name": "osrs_h",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Controls oversampling of humidity data."
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "address": "0xF3",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 28,
+      "description": "Device status flags.",
+      "fields": [
+        {
+          "name": "measuring",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "Set while a conversion is running."
+        },
+        {
+          "name": "im_update",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "Set while NVM data are copied to image registers."
+        }
+      ]
+    },
+    {
+      "name": "CTRL_MEAS",
+      "address": "0xF4",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 29,
+      "description": "Pressure and temperature data acquisition control.",
+      "fields": [
+        {
+          "name": "osrs_t",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Controls oversampling of temperature data."
+        },
+        {
+          "name": "osrs_p",
+          "msb": 4,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Controls oversampling of pressure data."
+        },
+        {
+          "name": "mode",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Controls the sensor mode of the device."
+        }
+      ]
+    },
+    {
+      "name": "CONFIG",
+      "address": "0xF5",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 30,
+      "description": "Rate, filter and interface options control.",
+      "fields": [
+        {
+          "name": "t_sb",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Controls inactive duration in normal mode."
+        },
+        {
+          "name": "filter",
+          "msb": 4,
+          "lsb": 2,
+          "access": "RW",
+          "description": "Controls the time constant of the IIR filter."
+        },
+        {
+          "name": "spi3w_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "Enables 3-wire SPI interface when set to 1."
+        }
+      ]
+    },
+    {
+      "name": "REG_F6",
+      "address": "0xF6",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": null,
+      "source_page": 35,
+      "description": "Data register read via SPI at address F6h.",
+      "fields": []
+    },
+    {
+      "name": "PRESS_MSB",
+      "address": "0xF7",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x80",
+      "source_page": 31,
+      "description": "Raw pressure measurement output MSB.",
+      "fields": []
+    },
+    {
+      "name": "PRESS_LSB",
+      "address": "0xF8",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 31,
+      "description": "Raw pressure measurement output LSB.",
+      "fields": []
+    },
+    {
+      "name": "PRESS_XLSB",
+      "address": "0xF9",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 31,
+      "description": "Raw pressure measurement output XLSB.",
+      "fields": [
+        {
+          "name": "press_xlsb",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RO",
+          "description": "XLSB part of the raw pressure measurement output data."
+        }
+      ]
+    },
+    {
+      "name": "TEMP_MSB",
+      "address": "0xFA",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x80",
+      "source_page": 31,
+      "description": "Raw temperature measurement output MSB.",
+      "fields": []
+    },
+    {
+      "name": "TEMP_LSB",
+      "address": "0xFB",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 31,
+      "description": "Raw temperature measurement output LSB.",
+      "fields": []
+    },
+    {
+      "name": "TEMP_XLSB",
+      "address": "0xFC",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 31,
+      "description": "Raw temperature measurement output XLSB.",
+      "fields": [
+        {
+          "name": "temp_xlsb",
+          "msb": 7,
+          "lsb": 4,
+          "access": "RO",
+          "description": "XLSB part of the raw temperature measurement output data."
+        }
+      ]
+    },
+    {
+      "name": "HUM_MSB",
+      "address": "0xFD",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x80",
+      "source_page": 31,
+      "description": "Raw humidity measurement output MSB.",
+      "fields": []
+    },
+    {
+      "name": "HUM_LSB",
+      "address": "0xFE",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 31,
+      "description": "Raw humidity measurement output LSB.",
+      "fields": []
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0xD0",
+      "value": "0x60",
+      "source_page": 27
+    },
+    {
+      "op": "write",
+      "register_address": "0xF2",
+      "value": "0x01",
+      "source_page": 28
+    },
+    {
+      "op": "write",
+      "register_address": "0xF4",
+      "value": "0x25",
+      "source_page": 29
+    }
+  ]
+}

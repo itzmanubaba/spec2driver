@@ -1,0 +1,1739 @@
+{
+  "chip_id": "mpu6050",
+  "part_number": "MPU-6050",
+  "vendor": "TDK InvenSense",
+  "bus": {
+    "protocol": "i2c",
+    "i2c_addresses": [
+      "0x68",
+      "0x69"
+    ],
+    "spi_read_mask": null,
+    "address_bits": 8,
+    "register_width_bits": 8,
+    "byte_order": "big"
+  },
+  "chip_id_check": {
+    "register_address": "0x75",
+    "expected_value": "0x68",
+    "source_page": 8
+  },
+  "registers": [
+    {
+      "name": "SELF_TEST_X",
+      "address": "0x0D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 9,
+      "description": "Gyroscope and accelerometer X self-test values.",
+      "fields": [
+        {
+          "name": "xa_test",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "XA_TEST field."
+        },
+        {
+          "name": "xg_test",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "XG_TEST field."
+        }
+      ]
+    },
+    {
+      "name": "SELF_TEST_Y",
+      "address": "0x0E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 9,
+      "description": "Gyroscope and accelerometer Y self-test values.",
+      "fields": [
+        {
+          "name": "ya_test",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "YA_TEST field."
+        },
+        {
+          "name": "yg_test",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "YG_TEST field."
+        }
+      ]
+    },
+    {
+      "name": "SELF_TEST_Z",
+      "address": "0x0F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 9,
+      "description": "Gyroscope and accelerometer Z self-test values.",
+      "fields": [
+        {
+          "name": "za_test",
+          "msb": 7,
+          "lsb": 5,
+          "access": "RW",
+          "description": "ZA_TEST field."
+        },
+        {
+          "name": "zg_test",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "ZG_TEST field."
+        }
+      ]
+    },
+    {
+      "name": "SELF_TEST_A",
+      "address": "0x10",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 9,
+      "description": "Accelerometer self-test values.",
+      "fields": [
+        {
+          "name": "xa_test",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "XA_TEST field."
+        },
+        {
+          "name": "ya_test",
+          "msb": 3,
+          "lsb": 2,
+          "access": "RW",
+          "description": "YA_TEST field."
+        },
+        {
+          "name": "za_test",
+          "msb": 1,
+          "lsb": 0,
+          "access": "RW",
+          "description": "ZA_TEST field."
+        }
+      ]
+    },
+    {
+      "name": "SMPLRT_DIV",
+      "address": "0x19",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "Sample rate divider register.",
+      "fields": []
+    },
+    {
+      "name": "CONFIG",
+      "address": "0x1A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "External synchronization and digital low-pass filter configuration.",
+      "fields": [
+        {
+          "name": "ext_sync_set",
+          "msb": 5,
+          "lsb": 3,
+          "access": "RW",
+          "description": "EXT_SYNC_SET field."
+        },
+        {
+          "name": "dlpf_cfg",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "DLPF_CFG field."
+        }
+      ]
+    },
+    {
+      "name": "GYRO_CONFIG",
+      "address": "0x1B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 14,
+      "description": "Triggers gyroscope self-test and configures gyroscope full scale range.",
+      "fields": [
+        {
+          "name": "xg_st",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "Setting this bit causes the X axis gyroscope to perform self test."
+        },
+        {
+          "name": "yg_st",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "Setting this bit causes the Y axis gyroscope to perform self test."
+        },
+        {
+          "name": "zg_st",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "Setting this bit causes the Z axis gyroscope to perform self test."
+        },
+        {
+          "name": "fs_sel",
+          "msb": 4,
+          "lsb": 3,
+          "access": "RW",
+          "description": "Selects the full scale range of gyroscopes."
+        }
+      ]
+    },
+    {
+      "name": "ACCEL_CONFIG",
+      "address": "0x1C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "Accelerometer self-test and full-scale range configuration.",
+      "fields": [
+        {
+          "name": "xa_st",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "XA_ST field."
+        },
+        {
+          "name": "ya_st",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "YA_ST field."
+        },
+        {
+          "name": "za_st",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "ZA_ST field."
+        },
+        {
+          "name": "afs_sel",
+          "msb": 4,
+          "lsb": 3,
+          "access": "RW",
+          "description": "AFS_SEL field."
+        }
+      ]
+    },
+    {
+      "name": "MOT_THR",
+      "address": "0x1F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "Motion detection threshold register.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_EN",
+      "address": "0x23",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "FIFO enable for temperature, gyroscope, accelerometer and external sensors.",
+      "fields": [
+        {
+          "name": "temp_fifo_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "TEMP_FIFO_EN field."
+        },
+        {
+          "name": "xg_fifo_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "XG_FIFO_EN field."
+        },
+        {
+          "name": "yg_fifo_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "YG_FIFO_EN field."
+        },
+        {
+          "name": "zg_fifo_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ZG_FIFO_EN field."
+        },
+        {
+          "name": "accel_fifo_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "ACCEL_FIFO_EN field."
+        },
+        {
+          "name": "slv2_fifo_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "SLV2_FIFO_EN field."
+        },
+        {
+          "name": "slv1_fifo_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "SLV1_FIFO_EN field."
+        },
+        {
+          "name": "slv0_fifo_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "SLV0_FIFO_EN field."
+        }
+      ]
+    },
+    {
+      "name": "I2C_MST_CTRL",
+      "address": "0x24",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 17,
+      "description": "Auxiliary I2C master control and clock configuration.",
+      "fields": [
+        {
+          "name": "mult_mst_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "MULT_MST_EN field."
+        },
+        {
+          "name": "wait_for_es",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "WAIT_FOR_ES field."
+        },
+        {
+          "name": "slv_3_fifo_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "SLV_3_FIFO_EN field."
+        },
+        {
+          "name": "i2c_mst_p_nsr",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "I2C_MST_P_NSR field."
+        },
+        {
+          "name": "i2c_mst_clk",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "I2C_MST_CLK field."
+        }
+      ]
+    },
+    {
+      "name": "I2C_SLV0_ADDR",
+      "address": "0x25",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 0 address and read/write control.",
+      "fields": [
+        {
+          "name": "i2c_slv0_rw",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "I2C_SLV0_RW field."
+        },
+        {
+          "name": "i2c_slv0_addr",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "I2C_SLV0_ADDR field."
+        }
+      ]
+    },
+    {
+      "name": "I2C_SLV0_REG",
+      "address": "0x26",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 0 register address.",
+      "fields": []
+    },
+    {
+      "name": "I2C_SLV0_CTRL",
+      "address": "0x27",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 0 control and transfer length.",
+      "fields": [
+        {
+          "name": "i2c_slv0_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "I2C_SLV0_EN field."
+        },
+        {
+          "name": "i2c_slv0_byte_sw",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "I2C_SLV0_BYTE_SW field."
+        },
+        {
+          "name": "i2c_slv0_reg_dis",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "I2C_SLV0_REG_DIS field."
+        },
+        {
+          "name": "i2c_slv0_grp",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "I2C_SLV0_GRP field."
+        },
+        {
+          "name": "i2c_slv0_len",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "I2C_SLV0_LEN field."
+        }
+      ]
+    },
+    {
+      "name": "I2C_SLV1_ADDR",
+      "address": "0x28",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 1 address and read/write control.",
+      "fields": [
+        {
+          "name": "i2c_slv1_rw",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "I2C_SLV1_RW field."
+        },
+        {
+          "name": "i2c_slv1_addr",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "I2C_SLV1_ADDR field."
+        }
+      ]
+    },
+    {
+      "name": "I2C_SLV1_REG",
+      "address": "0x29",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 1 register address.",
+      "fields": []
+    },
+    {
+      "name": "I2C_SLV1_CTRL",
+      "address": "0x2A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 1 control and transfer length.",
+      "fields": [
+        {
+          "name": "i2c_slv1_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "I2C_SLV1_EN field."
+        },
+        {
+          "name": "i2c_slv1_byte_sw",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "I2C_SLV1_BYTE_SW field."
+        },
+        {
+          "name": "i2c_slv1_reg_dis",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "I2C_SLV1_REG_DIS field."
+        },
+        {
+          "name": "i2c_slv1_grp",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "I2C_SLV1_GRP field."
+        },
+        {
+          "name": "i2c_slv1_len",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "I2C_SLV1_LEN field."
+        }
+      ]
+    },
+    {
+      "name": "I2C_SLV2_ADDR",
+      "address": "0x2B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 2 address and read/write control.",
+      "fields": [
+        {
+          "name": "i2c_slv2_rw",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "I2C_SLV2_RW field."
+        },
+        {
+          "name": "i2c_slv2_addr",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "I2C_SLV2_ADDR field."
+        }
+      ]
+    },
+    {
+      "name": "I2C_SLV2_REG",
+      "address": "0x2C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 2 register address.",
+      "fields": []
+    },
+    {
+      "name": "I2C_SLV2_CTRL",
+      "address": "0x2D",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 2 control and transfer length.",
+      "fields": [
+        {
+          "name": "i2c_slv2_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "I2C_SLV2_EN field."
+        },
+        {
+          "name": "i2c_slv2_byte_sw",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "I2C_SLV2_BYTE_SW field."
+        },
+        {
+          "name": "i2c_slv2_reg_dis",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "I2C_SLV2_REG_DIS field."
+        },
+        {
+          "name": "i2c_slv2_grp",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "I2C_SLV2_GRP field."
+        },
+        {
+          "name": "i2c_slv2_len",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "I2C_SLV2_LEN field."
+        }
+      ]
+    },
+    {
+      "name": "I2C_SLV3_ADDR",
+      "address": "0x2E",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 3 address and read/write control.",
+      "fields": [
+        {
+          "name": "i2c_slv3_rw",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "I2C_SLV3_RW field."
+        },
+        {
+          "name": "i2c_slv3_addr",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "I2C_SLV3_ADDR field."
+        }
+      ]
+    },
+    {
+      "name": "I2C_SLV3_REG",
+      "address": "0x2F",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 3 register address.",
+      "fields": []
+    },
+    {
+      "name": "I2C_SLV3_CTRL",
+      "address": "0x30",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 3 control and transfer length.",
+      "fields": [
+        {
+          "name": "i2c_slv3_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "I2C_SLV3_EN field."
+        },
+        {
+          "name": "i2c_slv3_byte_sw",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "I2C_SLV3_BYTE_SW field."
+        },
+        {
+          "name": "i2c_slv3_reg_dis",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "I2C_SLV3_REG_DIS field."
+        },
+        {
+          "name": "i2c_slv3_grp",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "I2C_SLV3_GRP field."
+        },
+        {
+          "name": "i2c_slv3_len",
+          "msb": 3,
+          "lsb": 0,
+          "access": "RW",
+          "description": "I2C_SLV3_LEN field."
+        }
+      ]
+    },
+    {
+      "name": "I2C_SLV4_ADDR",
+      "address": "0x31",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 4 address and read/write control.",
+      "fields": [
+        {
+          "name": "i2c_slv4_rw",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "I2C_SLV4_RW field."
+        },
+        {
+          "name": "i2c_slv4_addr",
+          "msb": 6,
+          "lsb": 0,
+          "access": "RW",
+          "description": "I2C_SLV4_ADDR field."
+        }
+      ]
+    },
+    {
+      "name": "I2C_SLV4_REG",
+      "address": "0x32",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 4 register address.",
+      "fields": []
+    },
+    {
+      "name": "I2C_SLV4_DO",
+      "address": "0x33",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 4 data output register.",
+      "fields": []
+    },
+    {
+      "name": "I2C_SLV4_CTRL",
+      "address": "0x34",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 4 control and master delay.",
+      "fields": [
+        {
+          "name": "i2c_slv4_en",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "I2C_SLV4_EN field."
+        },
+        {
+          "name": "i2c_slv4_int_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "I2C_SLV4_INT_EN field."
+        },
+        {
+          "name": "i2c_slv4_reg_dis",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "I2C_SLV4_REG_DIS field."
+        },
+        {
+          "name": "i2c_mst_dly",
+          "msb": 4,
+          "lsb": 0,
+          "access": "RW",
+          "description": "I2C_MST_DLY field."
+        }
+      ]
+    },
+    {
+      "name": "I2C_SLV4_DI",
+      "address": "0x35",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C slave 4 data input register.",
+      "fields": []
+    },
+    {
+      "name": "I2C_MST_STATUS",
+      "address": "0x36",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "I2C master status for slaves and arbitration.",
+      "fields": [
+        {
+          "name": "pass_through",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RO",
+          "description": "PASS_THROUGH field."
+        },
+        {
+          "name": "i2c_slv4_done",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "I2C_SLV4_DONE field."
+        },
+        {
+          "name": "i2c_lost_arb",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RO",
+          "description": "I2C_LOST_ARB field."
+        },
+        {
+          "name": "i2c_slv4_nack",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RO",
+          "description": "I2C_SLV4_NACK field."
+        },
+        {
+          "name": "i2c_slv3_nack",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "I2C_SLV3_NACK field."
+        },
+        {
+          "name": "i2c_slv2_nack",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "I2C_SLV2_NACK field."
+        },
+        {
+          "name": "i2c_slv1_nack",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RO",
+          "description": "I2C_SLV1_NACK field."
+        },
+        {
+          "name": "i2c_slv0_nack",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "I2C_SLV0_NACK field."
+        }
+      ]
+    },
+    {
+      "name": "INT_PIN_CFG",
+      "address": "0x37",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "Interrupt pin and frame synchronization configuration.",
+      "fields": [
+        {
+          "name": "int_level",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "INT_LEVEL field."
+        },
+        {
+          "name": "int_open",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "INT_OPEN field."
+        },
+        {
+          "name": "latch_int_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "LATCH_INT_EN field."
+        },
+        {
+          "name": "int_rd_clear",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "INT_RD_CLEAR field."
+        },
+        {
+          "name": "fsync_int_level",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "FSYNC_INT_LEVEL field."
+        },
+        {
+          "name": "fsync_int_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "FSYNC_INT_EN field."
+        },
+        {
+          "name": "i2c_bypass_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "I2C_BYPASS_EN field."
+        }
+      ]
+    },
+    {
+      "name": "INT_ENABLE",
+      "address": "0x38",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 6,
+      "description": "Interrupt enables for motion, FIFO, I2C master and data ready.",
+      "fields": [
+        {
+          "name": "mot_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "MOT_EN field."
+        },
+        {
+          "name": "fifo_oflow_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "FIFO_OFLOW_EN field."
+        },
+        {
+          "name": "i2c_mst_int_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "I2C_MST_INT_EN field."
+        },
+        {
+          "name": "data_rdy_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "DATA_RDY_EN field."
+        }
+      ]
+    },
+    {
+      "name": "INT_STATUS",
+      "address": "0x3A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Interrupt status flags.",
+      "fields": [
+        {
+          "name": "mot_int",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RO",
+          "description": "MOT_INT field."
+        },
+        {
+          "name": "fifo_oflow_int",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RO",
+          "description": "FIFO_OFLOW_INT field."
+        },
+        {
+          "name": "i2c_mst_int",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RO",
+          "description": "I2C_MST_INT field."
+        },
+        {
+          "name": "data_rdy_int",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RO",
+          "description": "DATA_RDY_INT field."
+        }
+      ]
+    },
+    {
+      "name": "ACCEL_XOUT_H",
+      "address": "0x3B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Accelerometer X measurement high byte.",
+      "fields": []
+    },
+    {
+      "name": "ACCEL_XOUT_L",
+      "address": "0x3C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Accelerometer X measurement low byte.",
+      "fields": []
+    },
+    {
+      "name": "ACCEL_YOUT_H",
+      "address": "0x3D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Accelerometer Y measurement high byte.",
+      "fields": []
+    },
+    {
+      "name": "ACCEL_YOUT_L",
+      "address": "0x3E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Accelerometer Y measurement low byte.",
+      "fields": []
+    },
+    {
+      "name": "ACCEL_ZOUT_H",
+      "address": "0x3F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Accelerometer Z measurement high byte.",
+      "fields": []
+    },
+    {
+      "name": "ACCEL_ZOUT_L",
+      "address": "0x40",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Accelerometer Z measurement low byte.",
+      "fields": []
+    },
+    {
+      "name": "TEMP_OUT_H",
+      "address": "0x41",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Temperature measurement high byte.",
+      "fields": []
+    },
+    {
+      "name": "TEMP_OUT_L",
+      "address": "0x42",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Temperature measurement low byte.",
+      "fields": []
+    },
+    {
+      "name": "GYRO_XOUT_H",
+      "address": "0x43",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Gyroscope X measurement high byte.",
+      "fields": []
+    },
+    {
+      "name": "GYRO_XOUT_L",
+      "address": "0x44",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Gyroscope X measurement low byte.",
+      "fields": []
+    },
+    {
+      "name": "GYRO_YOUT_H",
+      "address": "0x45",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Gyroscope Y measurement high byte.",
+      "fields": []
+    },
+    {
+      "name": "GYRO_YOUT_L",
+      "address": "0x46",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Gyroscope Y measurement low byte.",
+      "fields": []
+    },
+    {
+      "name": "GYRO_ZOUT_H",
+      "address": "0x47",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Gyroscope Z measurement high byte.",
+      "fields": []
+    },
+    {
+      "name": "GYRO_ZOUT_L",
+      "address": "0x48",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "Gyroscope Z measurement low byte.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_00",
+      "address": "0x49",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 00.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_01",
+      "address": "0x4A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 01.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_02",
+      "address": "0x4B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 02.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_03",
+      "address": "0x4C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 03.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_04",
+      "address": "0x4D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 04.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_05",
+      "address": "0x4E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 05.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_06",
+      "address": "0x4F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 06.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_07",
+      "address": "0x50",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 07.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_08",
+      "address": "0x51",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 08.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_09",
+      "address": "0x52",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 09.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_10",
+      "address": "0x53",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 10.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_11",
+      "address": "0x54",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 11.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_12",
+      "address": "0x55",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 12.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_13",
+      "address": "0x56",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 13.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_14",
+      "address": "0x57",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 14.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_15",
+      "address": "0x58",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 15.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_16",
+      "address": "0x59",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 16.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_17",
+      "address": "0x5A",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 17.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_18",
+      "address": "0x5B",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 18.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_19",
+      "address": "0x5C",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 19.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_20",
+      "address": "0x5D",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 20.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_21",
+      "address": "0x5E",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 21.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_22",
+      "address": "0x5F",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 22.",
+      "fields": []
+    },
+    {
+      "name": "EXT_SENS_DATA_23",
+      "address": "0x60",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "External sensor data register 23.",
+      "fields": []
+    },
+    {
+      "name": "I2C_SLV0_DO",
+      "address": "0x63",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "I2C slave 0 data output register.",
+      "fields": []
+    },
+    {
+      "name": "I2C_SLV1_DO",
+      "address": "0x64",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 7,
+      "description": "I2C slave 1 data output register.",
+      "fields": []
+    },
+    {
+      "name": "I2C_SLV2_DO",
+      "address": "0x65",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 8,
+      "description": "I2C slave 2 data output register.",
+      "fields": []
+    },
+    {
+      "name": "I2C_SLV3_DO",
+      "address": "0x66",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 8,
+      "description": "I2C slave 3 data output register.",
+      "fields": []
+    },
+    {
+      "name": "I2C_MST_DELAY_CTRL",
+      "address": "0x67",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 8,
+      "description": "I2C master slave delay control.",
+      "fields": [
+        {
+          "name": "delay_es_shadow",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "DELAY_ES_SHADOW field."
+        },
+        {
+          "name": "i2c_slv4_dly_en",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "I2C_SLV4_DLY_EN field."
+        },
+        {
+          "name": "i2c_slv3_dly_en",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "I2C_SLV3_DLY_EN field."
+        },
+        {
+          "name": "i2c_slv2_dly_en",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "I2C_SLV2_DLY_EN field."
+        },
+        {
+          "name": "i2c_slv1_dly_en",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "I2C_SLV1_DLY_EN field."
+        },
+        {
+          "name": "i2c_slv0_dly_en",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "I2C_SLV0_DLY_EN field."
+        }
+      ]
+    },
+    {
+      "name": "SIGNAL_PATH_RESET",
+      "address": "0x68",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 8,
+      "description": "Signal path reset control.",
+      "fields": [
+        {
+          "name": "gyro_reset",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "GYRO_RESET field."
+        },
+        {
+          "name": "accel_reset",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "ACCEL_RESET field."
+        },
+        {
+          "name": "temp_reset",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "TEMP_RESET field."
+        }
+      ]
+    },
+    {
+      "name": "MOT_DETECT_CTRL",
+      "address": "0x69",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 8,
+      "description": "Motion detection control.",
+      "fields": [
+        {
+          "name": "accel_on_delay",
+          "msb": 5,
+          "lsb": 4,
+          "access": "RW",
+          "description": "ACCEL_ON_DELAY field."
+        }
+      ]
+    },
+    {
+      "name": "USER_CTRL",
+      "address": "0x6A",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 8,
+      "description": "User control for FIFO, I2C master and signal conditioning.",
+      "fields": [
+        {
+          "name": "fifo_en",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "FIFO_EN field."
+        },
+        {
+          "name": "i2c_mst_en",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "I2C_MST_EN field."
+        },
+        {
+          "name": "i2c_if_dis",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "I2C_IF_DIS field."
+        },
+        {
+          "name": "fifo_reset",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "FIFO_RESET field."
+        },
+        {
+          "name": "i2c_mst_reset",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "I2C_MST_RESET field."
+        },
+        {
+          "name": "sig_cond_reset",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "SIG_COND_RESET field."
+        }
+      ]
+    },
+    {
+      "name": "PWR_MGMT_1",
+      "address": "0x6B",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x40",
+      "source_page": 8,
+      "description": "Power management, sleep, cycle and clock source control.",
+      "fields": [
+        {
+          "name": "device_reset",
+          "msb": 7,
+          "lsb": 7,
+          "access": "RW",
+          "description": "DEVICE_RESET field."
+        },
+        {
+          "name": "sleep",
+          "msb": 6,
+          "lsb": 6,
+          "access": "RW",
+          "description": "SLEEP field."
+        },
+        {
+          "name": "cycle",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "CYCLE field."
+        },
+        {
+          "name": "temp_dis",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "TEMP_DIS field."
+        },
+        {
+          "name": "clksel",
+          "msb": 2,
+          "lsb": 0,
+          "access": "RW",
+          "description": "CLKSEL field."
+        }
+      ]
+    },
+    {
+      "name": "PWR_MGMT_2",
+      "address": "0x6C",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 8,
+      "description": "Low-power wake and standby control for accelerometer and gyroscope axes.",
+      "fields": [
+        {
+          "name": "lp_wake_ctrl",
+          "msb": 7,
+          "lsb": 6,
+          "access": "RW",
+          "description": "LP_WAKE_CTRL field."
+        },
+        {
+          "name": "stby_xa",
+          "msb": 5,
+          "lsb": 5,
+          "access": "RW",
+          "description": "STBY_XA field."
+        },
+        {
+          "name": "stby_ya",
+          "msb": 4,
+          "lsb": 4,
+          "access": "RW",
+          "description": "STBY_YA field."
+        },
+        {
+          "name": "stby_za",
+          "msb": 3,
+          "lsb": 3,
+          "access": "RW",
+          "description": "STBY_ZA field."
+        },
+        {
+          "name": "stby_xg",
+          "msb": 2,
+          "lsb": 2,
+          "access": "RW",
+          "description": "STBY_XG field."
+        },
+        {
+          "name": "stby_yg",
+          "msb": 1,
+          "lsb": 1,
+          "access": "RW",
+          "description": "STBY_YG field."
+        },
+        {
+          "name": "stby_zg",
+          "msb": 0,
+          "lsb": 0,
+          "access": "RW",
+          "description": "STBY_ZG field."
+        }
+      ]
+    },
+    {
+      "name": "FIFO_COUNTH",
+      "address": "0x72",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 8,
+      "description": "FIFO byte count high byte.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_COUNTL",
+      "address": "0x73",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 8,
+      "description": "FIFO byte count low byte.",
+      "fields": []
+    },
+    {
+      "name": "FIFO_R_W",
+      "address": "0x74",
+      "width_bits": 8,
+      "access": "RW",
+      "reset_value": "0x00",
+      "source_page": 8,
+      "description": "FIFO read and write register.",
+      "fields": []
+    },
+    {
+      "name": "WHO_AM_I",
+      "address": "0x75",
+      "width_bits": 8,
+      "access": "RO",
+      "reset_value": "0x68",
+      "source_page": 46,
+      "description": "Verify the identity of the device and reflects the I2C address.",
+      "fields": [
+        {
+          "name": "who_am_i",
+          "msb": 6,
+          "lsb": 1,
+          "access": "RO",
+          "description": "Contains the 6-bit I2C address of the MPU-60X0."
+        }
+      ]
+    }
+  ],
+  "init_sequence": [
+    {
+      "op": "read_expect",
+      "register_address": "0x75",
+      "value": "0x68",
+      "source_page": 8
+    },
+    {
+      "op": "write",
+      "register_address": "0x6B",
+      "value": "0x00",
+      "source_page": 8
+    },
+    {
+      "op": "write",
+      "register_address": "0x6B",
+      "value": "0x01",
+      "source_page": 41
+    }
+  ]
+}
