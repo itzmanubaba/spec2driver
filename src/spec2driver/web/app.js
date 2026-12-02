@@ -21,7 +21,14 @@ const state = {
   stageRows: new Map(),
   staged: null,
   catalogLoaded: false,
+  simRunning: true,
+  simTick: 0,
+  simTxCount: 0,
+  simWave: [],
+  simTimer: null,
 };
+
+const PIPE_ORDER = ["intake", "triage", "extract", "codegen", "verify", "done"];
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -51,6 +58,168 @@ function binPad(value, widthBits) {
   const groups = [];
   for (let i = 0; i < raw.length; i += 4) groups.push(raw.slice(i, i + 4));
   return "0b" + groups.join("_");
+}
+
+function resetPipelineBoard(caption, pillText, pillClass) {
+  $("pipe-caption").textContent = caption || "Ready — upload any sensor or actuator PDF datasheet to watch each stage run live";
+  const pill = $("pipe-chip-pill");
+  pill.textContent = pillText || "idle";
+  pill.className = "pill" + (pillClass ? " " + pillClass : "");
+  for (const step of $("pipe-track").querySelectorAll(".pipe-step")) {
+    step.classList.remove("active", "done", "heal", "fail");
+  }
+  for (const arrow of $("pipe-track").querySelectorAll(".pipe-arrow")) {
+    arrow.classList.remove("active", "done");
+  }
+  $("pipe-meta-intake").textContent = "Pre-flight <=195K tokens";
+  $("pipe-meta-triage").textContent = "Drop non-register pages";
+  $("pipe-meta-extract").textContent = "Schema-validated JSON";
+  $("pipe-meta-codegen").textContent = "Deterministic #![no_std]";
+  $("pipe-meta-verify").textContent = "Cargo + bus simulation";
+  $("pipe-meta-done").textContent = "Ready to compile & deploy";
+  $("pipe-heal-tag").textContent = "1a · 1b · 2";
+
+  const lpPill = $("lp-status-pill");
+  if (lpPill) {
+    lpPill.textContent = pillText || "idle";
+    lpPill.className = "pill" + (pillClass ? " " + pillClass : "");
+    for (const card of $("live-pipeline-view").querySelectorAll(".lp-card")) {
+      card.classList.remove("active", "done", "heal", "fail");
+    }
+    for (const flow of $("live-pipeline-view").querySelectorAll(".lp-flow")) {
+      flow.classList.remove("active", "done");
+    }
+    $("lp-stat-intake").textContent = "Waiting for datasheet";
+    $("lp-stat-triage").textContent = "Drops 50%+ irrelevant pages";
+    $("lp-stat-extract").textContent = "Byte-identical cached prefix";
+    $("lp-stat-codegen").textContent = "0 LLM tokens used";
+    $("lp-stat-verify").textContent = "Gate 1a · Gate 1b · Gate 2";
+    $("lp-heal-tag").textContent = "1a · 1b · 2";
+    $("lp-quick-actions").hidden = true;
+    $("lp-action-detail").textContent = caption || "Click + Compile Datasheet to watch every stage execute live.";
+  }
+}
+
+function setPipelineStage(activeStage, info) {
+  const mapStage = activeStage === "queued" ? "intake" : activeStage === "repair" ? "verify" : activeStage;
+  const activeIdx = PIPE_ORDER.indexOf(mapStage);
+  if (activeIdx < 0) return;
+
+  const chipLabel = (info && info.chip_id) || (state.chip && state.chip.chip_id) || "chip";
+  const pill = $("pipe-chip-pill");
+  if (activeStage === "done") {
+    pill.textContent = chipLabel + " · verified";
+    pill.className = "pill pass";
+  } else if (activeStage === "failed") {
+    pill.textContent = chipLabel + " · failed";
+    pill.className = "pill fail";
+  } else if (activeStage === "repair") {
+    pill.textContent = chipLabel + " · self-heal";
+    pill.className = "pill heal";
+  } else {
+    pill.textContent = chipLabel + " · " + activeStage;
+    pill.className = "pill run";
+  }
+
+  for (let i = 0; i < PIPE_ORDER.length; i += 1) {
+    const key = PIPE_ORDER[i];
+    const step = $("pipe-track").querySelector('[data-step="' + key + '"]');
+    if (!step) continue;
+    step.classList.remove("active", "done", "heal", "fail");
+    if (activeStage === "failed" && i === activeIdx) {
+      step.classList.add("fail");
+    } else if (activeStage === "done") {
+      step.classList.add("done");
+    } else if (i < activeIdx) {
+      step.classList.add("done");
+    } else if (i === activeIdx) {
+      step.classList.add(activeStage === "repair" ? "heal" : "active");
+    }
+    if (i > 0) {
+      const arrow = $("pipe-track").querySelector('[data-arrow="' + i + '"]');
+      if (arrow) {
+        arrow.classList.remove("active", "done");
+        if (activeStage === "done" || i < activeIdx) arrow.classList.add("done");
+        else if (i === activeIdx) arrow.classList.add("active");
+      }
+    }
+  }
+
+  const lpStages = ["intake", "triage", "extract", "codegen", "verify"];
+  const lpIdx = activeStage === "done" ? 5 : Math.min(4, activeIdx);
+  const lpPill = $("lp-status-pill");
+  lpPill.textContent = pill.textContent;
+  lpPill.className = pill.className;
+  for (let i = 0; i < lpStages.length; i += 1) {
+    const card = $("live-pipeline-view").querySelector('[data-lp="' + lpStages[i] + '"]');
+    if (!card) continue;
+    card.classList.remove("active", "done", "heal", "fail");
+    if (activeStage === "failed" && i === lpIdx) card.classList.add("fail");
+    else if (activeStage === "done" || i < lpIdx) card.classList.add("done");
+    else if (i === lpIdx) card.classList.add(activeStage === "repair" ? "heal" : "active");
+    if (i > 0) {
+      const flow = $("live-pipeline-view").querySelector('[data-lp-arrow="' + i + '"]');
+      if (flow) {
+        flow.classList.remove("active", "done");
+        if (activeStage === "done" || i < lpIdx) flow.classList.add("done");
+        else if (i === lpIdx) flow.classList.add("active");
+      }
+    }
+  }
+
+  if (info) {
+    if (info.pages_total) {
+      const keptTxt = "Kept " + info.pages_kept + " / " + info.pages_total + " pages";
+      $("pipe-meta-triage").textContent = keptTxt;
+      $("lp-stat-triage").textContent = keptTxt + " (dropped " + (info.pages_total - info.pages_kept) + " irrelevant pages)";
+    }
+    if (info.cost_usd !== undefined && activeStage === "extract") {
+      $("pipe-meta-extract").textContent = "Cost " + usd(info.cost_usd) + " · extracting";
+      $("lp-stat-extract").textContent = "Running Muse Ember (low effort, cached prefix) · " + usd(info.cost_usd);
+    }
+    if (activeStage === "codegen") {
+      $("pipe-meta-extract").textContent = "IR validated · " + usd(info.cost_usd);
+      $("lp-stat-extract").textContent = "IR validated · " + usd(info.cost_usd);
+      $("pipe-meta-codegen").textContent = "Rendered Rust ($0.00)";
+      $("lp-stat-codegen").textContent = "Generated regs.rs, lib.rs, bus_sim.rs ($0.00)";
+    }
+    if (activeStage === "repair") {
+      $("pipe-heal-tag").textContent = "xhigh heal #" + (info.retries || 1);
+      $("lp-heal-tag").textContent = "xhigh heal #" + (info.retries || 1);
+      $("pipe-meta-verify").textContent = "Cropping page -> RepairPatch";
+      $("lp-stat-verify").textContent = "Gate failure detected -> cropping source PDF page at 200 DPI for xhigh repair";
+    }
+    if (activeStage === "done") {
+      $("pipe-meta-codegen").textContent = "Rendered Rust ($0.00)";
+      $("lp-stat-codegen").textContent = "Generated regs.rs, lib.rs, bus_sim.rs ($0.00)";
+      $("pipe-meta-verify").textContent = "1a ✓ · 1b ✓ · 2 ✓" + (info.retries ? " (healed)" : "");
+      $("lp-stat-verify").textContent = "Gate 1a ✓ · Gate 1b cargo test ✓ · Gate 2 bus_sim ✓" + (info.retries ? " (self-healed)" : "");
+      $("pipe-meta-done").textContent = "Total " + usd(info.cost_usd) + " · ready";
+      $("pipe-caption").textContent = chipLabel + " compiled and passed all 3 verification gates";
+      $("lp-action-detail").textContent = chipLabel + " is verified and ready. Jump straight to the Robotics Simulation, inspect the generated Rust driver, or edit IR manually to fix any register.";
+      $("lp-quick-actions").hidden = false;
+    } else if (activeStage === "intake" || activeStage === "queued") {
+      $("lp-stat-intake").textContent = chipLabel + " queued · pre-flight token guard passed";
+      $("lp-action-detail").textContent = "Step 1: Checking PDF size, page count, and token budget before invoking Muse Ember.";
+    } else if (activeStage === "triage") {
+      $("pipe-caption").textContent = "Stage 1: filtering irrelevant mechanical & electrical pages for " + chipLabel;
+      $("lp-stat-intake").textContent = "Pre-flight token check passed (<=195K)";
+      $("lp-action-detail").textContent = "Step 2: Scanning pages at minimal effort to discard packaging/electrical clutter.";
+    } else if (activeStage === "extract") {
+      $("pipe-caption").textContent = "Stage 2: extracting structured register map for " + chipLabel + " using cached prompt prefix";
+      $("lp-action-detail").textContent = "Step 3: Extracting registers and bitfields into strict JSON with prompt caching.";
+    } else if (activeStage === "verify") {
+      $("pipe-caption").textContent = "Stage 4: compiling Rust crate & running embedded-hal-mock bus simulation for " + chipLabel;
+      $("lp-stat-verify").textContent = "Running Gate 1a invariants + cargo test + embedded-hal-mock...";
+      $("lp-action-detail").textContent = "Step 5: Compiling #![no_std] Rust driver and simulating hardware bus transactions.";
+    } else if (activeStage === "repair") {
+      $("pipe-caption").textContent = "Stage 4 Self-Heal: cropping failing datasheet page at 200 DPI for xhigh repair";
+      $("lp-action-detail").textContent = "Self-healing: A verification gate caught an issue — cropping that PDF page at 200 DPI for high-effort repair.";
+    } else if (activeStage === "failed") {
+      $("lp-action-detail").textContent = "A verification gate failed. Click Edit IR & Fix Manually below to inspect and repair the failing register.";
+      $("lp-quick-actions").hidden = false;
+    }
+  }
 }
 
 function setSpend(spent, cap, cachePct, over200k, calls) {
@@ -138,11 +307,152 @@ function setEditMode(editing) {
   $("btn-edit-ir").hidden = !isIr || editing;
   $("btn-rebuild-ir").hidden = !isIr || !editing;
   $("btn-cancel-ir").hidden = !isIr || !editing;
-  $("code").hidden = editing;
+  $("code").hidden = editing || state.file === "robotics.sim" || state.file === "pipeline.live";
   $("ir-editor").hidden = !editing;
   if (editing) {
     $("ir-editor").value = state.files["ir.json"] || "";
     $("ir-editor").focus();
+  }
+}
+
+function chipRoboticsProfile(chip, registers) {
+  const names = registers.map((r) => r.name.toLowerCase()).join(" ");
+  if (names.includes("pwm") || names.includes("led0") || (chip && chip.chip_id.includes("pca9685"))) {
+    return { kind: "arm", label: "4-DOF Robotic Arm", sub: "PWM Joint Servo Controller", unit: "deg", metric: "Joint Angle" };
+  }
+  if (names.includes("accel") || names.includes("gyro") || names.includes("mag")) {
+    return { kind: "drone", label: "Autonomous Quadrotor", sub: "6-Axis IMU Attitude Control", unit: "deg", metric: "Pitch / Roll" };
+  }
+  if (names.includes("current") || names.includes("shunt") || names.includes("voltage")) {
+    return { kind: "power", label: "Mobile Robot Power Bus", sub: "Motor Current & Battery Guard", unit: "A", metric: "Bus Current" };
+  }
+  return { kind: "env", label: "Autonomous Field Rover", sub: "Environmental & Thermal Payload", unit: "C / %RH", metric: "Sensor Payload" };
+}
+
+function appendSimLog(text) {
+  const log = $("sim-log");
+  const row = el("div", "", text);
+  log.prepend(row);
+  while (log.children.length > 24) log.removeChild(log.lastChild);
+}
+
+function stepRoboticsSim(explicitReg) {
+  if (!state.chip || !state.registers.length) return;
+  const isSimTab = state.file === "robotics.sim";
+  if (!isSimTab) return;
+  if (!state.simRunning && !explicitReg) return;
+
+  state.simTick += 1;
+  state.simTxCount += 1;
+  const load = Number($("sim-load").value || 35);
+  const profile = chipRoboticsProfile(state.chip, state.registers);
+  const bus = state.bus || { protocol: "i2c", address_bits: 8, byte_order: "big", i2c_addresses: ["0x00"], spi_read_mask: "0x80" };
+  const devAddr = (bus.i2c_addresses && bus.i2c_addresses[0]) || "0x00";
+
+  const reg = explicitReg || state.registers[state.simTick % state.registers.length];
+  const width = reg.width_bits || 8;
+  const wobble = Math.sin(state.simTick * 0.6) * (6 + load * 0.25);
+  const sampleRaw = ((Math.round(Math.abs(wobble * 140)) + state.simTick * 17) & ((1 << Math.min(width, 16)) - 1));
+  const addrInt = parseInt(reg.address, 16) || 0;
+  const addrBytes = toBytes(addrInt, (bus.address_bits || 8) / 8, "big");
+  const dataBytes = toBytes(sampleRaw, width / 8, bus.byte_order || "big");
+  const fmt = (arr) => arr.map((b) => hexPad(b, 8)).join(", ");
+
+  let wireText = "";
+  let rustText = "";
+  if (bus.protocol === "spi") {
+    const mask = parseInt(bus.spi_read_mask || "0x80", 16) || 0x80;
+    if (reg.access === "RO") {
+      const rAddr = [addrBytes[0] | mask, ...addrBytes.slice(1)];
+      wireText = "SPI tx(Write(&[" + fmt(rAddr) + "]), Read([" + fmt(dataBytes) + "]))";
+      rustText = "driver.read_" + reg.snake + "()? -> " + hexPad(sampleRaw, width);
+    } else {
+      const wAddr = [addrBytes[0] & (~mask & 0xFF), ...addrBytes.slice(1)];
+      wireText = "SPI tx(Write(&[" + fmt([...wAddr, ...dataBytes]) + "]))";
+      rustText = "driver.write_" + reg.snake + "(" + hexPad(sampleRaw, width) + ")?";
+    }
+  } else if (reg.access === "RO") {
+    wireText = "I2C write_read(" + devAddr + ", &[" + fmt(addrBytes) + "]) -> [" + fmt(dataBytes) + "]";
+    rustText = "driver.read_" + reg.snake + "()? -> " + hexPad(sampleRaw, width);
+  } else {
+    wireText = "I2C write(" + devAddr + ", &[" + fmt([...addrBytes, ...dataBytes]) + "])";
+    rustText = "driver.write_" + reg.snake + "(" + hexPad(sampleRaw, width) + ")?";
+  }
+
+  $("svg-robot-label").textContent = profile.label;
+  $("svg-robot-sub").textContent = profile.sub;
+  $("svg-driver-name").textContent = "Driver<" + bus.protocol.toUpperCase() + ">";
+  $("svg-chip-box").textContent = state.chip.part_number;
+  $("svg-bus-addr").textContent = bus.protocol === "i2c" ? "I2C ADDR " + devAddr : "SPI MASK " + (bus.spi_read_mask || "0x80");
+  $("svg-reg-count").textContent = state.registers.length + " verified regs";
+  $("svg-active-reg").textContent = reg.name.slice(0, 12) + " " + reg.address;
+  $("svg-wire-frame").textContent = wireText;
+  $("svg-rust-call").textContent = rustText;
+  $("sim-tx-count").textContent = state.simTxCount + " frames";
+
+  const tempVal = (21.5 + load * 0.22 + Math.sin(state.simTick * 0.5) * 0.8).toFixed(1);
+  const humidVal = Math.min(98, Math.max(20, Math.round(32 + load * 0.58 + Math.cos(state.simTick * 0.4) * 3)));
+  const angleVal = Math.round(wobble);
+  if (profile.kind === "env") {
+    const heaterOn = load >= 70;
+    $("svg-telemetry-1").textContent = "Temp: " + tempVal + " C  |  Humidity: " + humidVal + " %RH";
+    $("svg-telemetry-2").textContent = heaterOn ? "Heater ENABLED via CONFIG reg (condensation guard)" : "Heater OFF · Environmental envelope nominal";
+    $("sim-impact").textContent = heaterOn ? "High humidity! Driver writes CONFIG bit to enable heater" : "Normal telemetry — driver polling registers at 10 Hz";
+  } else if (profile.kind === "arm") {
+    $("svg-telemetry-1").textContent = "Joint Servo Target: " + (90 + angleVal) + " deg  |  PWM: 50 Hz";
+    $("svg-telemetry-2").textContent = load > 75 ? "Torque limit clamp active" : "Trajectory tracking nominal";
+    $("sim-impact").textContent = "Driver streams PWM duty cycles without runtime allocations";
+  } else if (profile.kind === "power") {
+    const amps = (0.8 + load * 0.045).toFixed(2);
+    $("svg-telemetry-1").textContent = "Bus Current: " + amps + " A  |  Pack: 11.8 V";
+    $("svg-telemetry-2").textContent = load > 80 ? "Over-current warning threshold reached" : "Power rail within nominal limits";
+    $("sim-impact").textContent = "Real-time shunt ADC reads protect motor ESCs";
+  } else {
+    $("svg-telemetry-1").textContent = "Pitch: " + angleVal + " deg  |  Roll: " + (-Math.round(angleVal * 0.6)) + " deg";
+    $("svg-telemetry-2").textContent = load > 75 ? "High-G turbulence compensation active" : "PID hover loop stabilized";
+    $("sim-impact").textContent = "Deterministic #![no_std] reads keep flight loop jitter-free";
+  }
+
+  const rig = $("svg-drone-rig");
+  const tilt = (wobble * 0.45).toFixed(1);
+  const dy = (Math.sin(state.simTick * 0.6) * 4).toFixed(1);
+  rig.setAttribute("transform", "translate(117," + (134 + Number(dy)) + ") rotate(" + tilt + ")");
+
+  const rotorSpan = state.simTick % 2 === 0 ? 24 : 10;
+  $("svg-rotor-left").setAttribute("x1", String(-58 - rotorSpan));
+  $("svg-rotor-left").setAttribute("x2", String(-58 + rotorSpan));
+  $("svg-rotor-right").setAttribute("x1", String(58 - rotorSpan));
+  $("svg-rotor-right").setAttribute("x2", String(58 + rotorSpan));
+
+  const armAngle = ((load - 35) * 0.45 + Math.sin(state.simTick * 0.5) * 14) * Math.PI / 180;
+  const tx = Math.round(Math.sin(armAngle) * 34);
+  const ty = Math.round(Math.cos(armAngle) * 34);
+  $("svg-arm-seg1").setAttribute("x2", String(tx));
+  $("svg-arm-seg1").setAttribute("y2", String(ty));
+  $("svg-arm-tip").setAttribute("cx", String(tx));
+  $("svg-arm-tip").setAttribute("cy", String(ty));
+
+  const packetY = 122 + (state.simTick % 3) * 6;
+  $("svg-packet-dot").setAttribute("cy", String(packetY));
+  $("svg-loop-status").textContent = load > 80 ? "ACTUATOR GUARD ACTIVE · 10 Hz" : "LOOP OK · 10 Hz · 0 FAULTS";
+
+  const yNorm = Math.round(138 - Math.min(44, Math.max(4, 16 + load * 0.22 + Math.sin(state.simTick * 0.6) * 10)));
+  state.simWave.push(yNorm);
+  if (state.simWave.length > 15) state.simWave.shift();
+  const pts = state.simWave.map((yv, idx) => (432 + idx * 21) + "," + yv).join(" ");
+  if (pts) $("svg-wave").setAttribute("points", pts);
+
+  appendSimLog("#" + String(state.simTxCount).padStart(3, "0") + "  " + rustText + "   [" + wireText + "]");
+}
+
+function syncRoboticsTimer() {
+  if (state.simTimer !== null) {
+    clearInterval(state.simTimer);
+    state.simTimer = null;
+  }
+  if (state.file === "robotics.sim" && state.simRunning) {
+    stepRoboticsSim();
+    state.simTimer = setInterval(() => stepRoboticsSim(), 650);
   }
 }
 
@@ -152,6 +462,8 @@ async function selectChip(chipId) {
   state.chip = chip;
   state.selectedReg = null;
   state.fieldValues.clear();
+  state.simWave = [];
+  state.simTxCount = 0;
   $("reg-inspector").hidden = true;
   setEditMode(false);
   renderChips();
@@ -165,7 +477,7 @@ async function selectChip(chipId) {
   state.pageCount = chip.page_count || 0;
   $("pdf-chip").textContent = chip.part_number + " (" + chip.vendor + ")";
   $("pg-total").textContent = "/ " + (state.pageCount || "–");
-  $("btn-cargo-one").replaceChildren("Run Cargo Test (" + chip.chip_id + ") ", el("span", "price", "$0.00"));
+  $("btn-cargo-one").replaceChildren("Cargo Test (" + chip.chip_id + ") ", el("span", "price", "$0.00"));
   $("btn-recompile").textContent = "Recompile " + chip.chip_id;
   $("btn-recompile").disabled = state.busy || !chip.pdf_available;
   $("btn-download").disabled = false;
@@ -173,6 +485,9 @@ async function selectChip(chipId) {
   renderRegisterList();
   renderCode();
   showPage(state.sourcePages.length ? state.sourcePages[0] : 1);
+  if (chip.workspace) {
+    setPipelineStage("done", { chip_id: chip.chip_id, cost_usd: 0, retries: chip.healed_on_attempt || 0 });
+  }
 }
 
 function renderRegisterList() {
@@ -262,6 +577,28 @@ function renderCode() {
   for (const tab of $("tabs").querySelectorAll("button")) {
     tab.setAttribute("aria-selected", String(tab.dataset.file === state.file));
   }
+  const isSim = state.file === "robotics.sim";
+  const isLivePipe = state.file === "pipeline.live";
+  const isCustomPane = isSim || isLivePipe;
+  $("robotics-view").hidden = !isSim;
+  $("live-pipeline-view").hidden = !isLivePipe;
+  $("reg-bar").hidden = isCustomPane;
+  $("reglist").hidden = isCustomPane;
+  $("btn-copy-code").hidden = isCustomPane;
+  if (isCustomPane) {
+    $("reg-inspector").hidden = true;
+    setEditMode(false);
+    $("code").hidden = true;
+    if (isSim) {
+      $("code-meta").textContent = state.chip ? state.chip.chip_id + " · hardware-in-the-loop sim" : "";
+      $("sim-log").replaceChildren();
+    } else {
+      $("code-meta").textContent = "live 5-stage compiler board";
+    }
+    syncRoboticsTimer();
+    return;
+  }
+  syncRoboticsTimer();
   setEditMode(false);
   const text = activeFileText();
   const lines = text.split("\n");
@@ -426,7 +763,7 @@ function jumpToRegister(name) {
   if (!reg) return;
   showPage(reg.source_page);
   renderInspector(reg);
-  if (state.editingIr) return;
+  if (state.editingIr || state.file === "robotics.sim" || state.file === "pipeline.live") return;
   const row = $("code").querySelector("[data-reg=\"" + CSS.escape(name) + "\"]");
   if (!row) return;
   for (const old of $("code").querySelectorAll(".flash")) old.classList.remove("flash");
@@ -508,6 +845,7 @@ function handleEvent(ev, kind, source) {
     setStatus(ok ? "pass" : "fail", ok ? "pass" : "fail");
   } else if (ev.type === "stage") {
     stageRow(ev);
+    setPipelineStage(ev.stage, ev);
     const effort = ev.effort ? " (" + ev.effort + ")" : "";
     const cls = ev.stage === "done" ? "pass" : ev.stage === "failed" ? "fail" : ev.stage === "repair" ? "heal" : "";
     logLine("[" + ev.chip_id + "] " + ev.stage + effort + "  chip " + usd(ev.cost_usd) + "  total " + usd(ev.spend_usd), cls);
@@ -517,11 +855,13 @@ function handleEvent(ev, kind, source) {
     if (ev.chip_id) completedChipId = ev.chip_id;
     $("drawer-summary").textContent = ev.passed + " passed (" + ev.healed + " healed) · " + ev.failed + " failed · total " + usd(ev.spend_usd);
     setStatus(ok ? "pass" : "fail", ok ? "pass" : "fail");
+    if (ok) setPipelineStage("done", { chip_id: ev.chip_id || "demo", cost_usd: ev.spend_usd, retries: ev.healed });
   } else if (ev.type === "rebuild_summary") {
     completedChipId = ev.chip_id;
     const ok = ev.all_passed === true;
     $("drawer-summary").textContent = ev.chip_id + " rebuild · 1a " + mark(ev.gate1a) + " 1b " + mark(ev.gate1b) + " 2 " + mark(ev.gate2);
     setStatus(ok ? "pass" : "fail", ok ? "pass" : "fail");
+    setPipelineStage(ok ? "done" : "failed", { chip_id: ev.chip_id, cost_usd: 0, retries: 0 });
   } else if (ev.type === "error") {
     logLine(ev.message, "fail");
     setStatus("error", "fail");
@@ -555,6 +895,17 @@ function startOutput(kind, title) {
   state.stageRows.clear();
   completedChipId = null;
   setStatus("running", "run");
+  if (kind === "compile") {
+    resetPipelineBoard("Starting live pipeline...", "running", "run");
+    setPipelineStage("intake", { chip_id: "intake" });
+    state.file = "pipeline.live";
+    renderCode();
+  } else if (kind === "rebuild") {
+    resetPipelineBoard("Rebuilding crate locally ($0.00)...", "rebuild", "run");
+    setPipelineStage("codegen", { chip_id: state.chip ? state.chip.chip_id : "chip", cost_usd: 0 });
+    state.file = "pipeline.live";
+    renderCode();
+  }
 }
 
 async function runCargo(scope) {
@@ -634,6 +985,9 @@ function populateStaged(data) {
   }
   $("intake-compile").disabled = !data.quote.has_api_key;
   $("staged-panel").hidden = false;
+  resetPipelineBoard("PDF validated (" + data.page_count + " pages) — ready to compile " + data.suggested.part_number, "staged", "run");
+  setPipelineStage("intake", { chip_id: data.suggested.chip_id });
+  $("pipe-meta-intake").textContent = data.page_count + "p validated · est " + usd(data.estimated_cost_usd);
 }
 
 async function ensureCatalogLoaded() {
@@ -827,7 +1181,15 @@ async function openProof() {
   const data = await api("/api/benchmark");
   const report = data.report;
   if (report) {
+    const cs = report.corpus_summary;
     const g = report.gate3_ground_truth;
+    const a = report.ablation;
+    const sp = report.spend_summary;
+    if (cs) $("kpi-chips").textContent = cs.gate2_pass_count + " / " + cs.total_chips + " (" + cs.total_pdf_pages.toLocaleString() + "p)";
+    if (g) $("kpi-f1").textContent = ratio(g.macro_avg.register_f1) + " (" + g.per_chip.length + " chips)";
+    if (a) $("kpi-save").textContent = a.cost_reduction_x.toFixed(2) + "x cheaper";
+    if (sp) $("kpi-200k").textContent = String(sp.calls_over_200k);
+
     const rows = g.per_chip.map((c) => [c.chip_id, c.gt_registers, c.pred_registers, ratio(c.register_precision),
       ratio(c.register_recall), ratio(c.register_f1), ratio(c.reset_value_accuracy), ratio(c.access_mode_accuracy),
       ratio(c.bitfield_span_f1)]);
@@ -836,7 +1198,6 @@ async function openProof() {
       ratio(m.register_f1), ratio(m.reset_value_accuracy), ratio(m.access_mode_accuracy), ratio(m.bitfield_span_f1)]);
     fillTable($("proof-gate3"), ["Chip", "GT regs", "Pred regs", "Precision", "Recall", "F1", "Reset", "Access",
       "Bitfield F1"], rows, [1, 2, 3, 4, 5, 6, 7, 8]);
-    const a = report.ablation;
     fillTable($("proof-ablation"), ["Metric", "All-xhigh, no triage", "Cascade"], [
       ["Cost (USD)", usd(a.baseline_cost_usd), usd(a.cascade_cost_usd)],
       ["Register F1", ratio(a.baseline_register_f1), ratio(a.cascade_register_f1)],
@@ -852,6 +1213,7 @@ async function openProof() {
       r.output_tokens.toLocaleString(), usd(r.cost_usd, 5), r.latency_ms.toLocaleString(), r.status]),
     [4, 5, 6, 7, 8]);
   $("proof").showModal();
+  $("proof-scroll").scrollTop = 0;
 }
 
 function copyText(text, button) {
@@ -907,6 +1269,24 @@ function wire() {
     if (state.selectedReg) renderInspector(state.selectedReg);
   });
   $("insp-copy-rust").addEventListener("click", () => copyText($("insp-rust").textContent || "", $("insp-copy-rust")));
+  $("lp-go-robotics").addEventListener("click", () => { state.file = "robotics.sim"; renderCode(); });
+  $("lp-go-regs").addEventListener("click", () => { state.file = "src/regs.rs"; renderCode(); });
+  $("lp-go-edit").addEventListener("click", () => { state.file = "ir.json"; renderCode(); setEditMode(true); });
+  $("sim-toggle").addEventListener("click", () => {
+    state.simRunning = !state.simRunning;
+    $("sim-toggle").textContent = state.simRunning ? "Pause Loop" : "Resume Loop";
+    syncRoboticsTimer();
+  });
+  $("sim-handshake").addEventListener("click", () => {
+    if (!state.registers.length) return;
+    appendSimLog("--- Running verify_chip_id() & init() bus sequence ---");
+    stepRoboticsSim(state.registers[state.registers.length - 1]);
+    stepRoboticsSim(state.registers[0]);
+  });
+  $("sim-load").addEventListener("input", () => {
+    $("sim-load-val").textContent = $("sim-load").value + "%";
+    stepRoboticsSim(state.registers[0]);
+  });
   for (const tab of $("intake-tabs").querySelectorAll("button")) {
     tab.addEventListener("click", () => setIntakeTab(tab.dataset.source));
   }

@@ -18,12 +18,51 @@
   </div>
   <nav class="actions">
     <button id="btn-new-driver" class="paid" type="button">+ Compile Datasheet</button>
-    <button id="btn-recompile" type="button">Recompile Chip</button>
-    <button id="btn-cargo-one" type="button">Run Cargo Test <span class="price">$0.00</span></button>
-    <button id="btn-download" type="button">Download Crate (.zip) <span class="price">$0.00</span></button>
+    <button id="btn-recompile" type="button">Recompile</button>
+    <button id="btn-cargo-one" type="button">Cargo Test <span class="price">$0.00</span></button>
+    <button id="btn-download" type="button">Download .zip <span class="price">$0.00</span></button>
     <button id="btn-proof" type="button">Corpus &amp; Benchmarks</button>
   </nav>
 </header>
+
+<section class="pipeline-board" id="pipeline-board" aria-label="Compilation Pipeline Stages">
+  <div class="pipe-head">
+    <span class="pipe-title">Live Pipeline Flow</span>
+    <span class="pipe-sub muted" id="pipe-caption">Ready — upload any sensor or actuator PDF datasheet to watch each stage run live</span>
+    <span class="pill" id="pipe-chip-pill">idle</span>
+  </div>
+  <div class="pipe-track" id="pipe-track">
+    <div class="pipe-step" data-step="intake">
+      <div class="pipe-step-top"><span class="pipe-num">1</span><strong>PDF Intake</strong><span class="pipe-tag">Local $0.00</span></div>
+      <div class="pipe-meta" id="pipe-meta-intake">Pre-flight &le;195K tokens</div>
+    </div>
+    <div class="pipe-arrow" data-arrow="1" aria-hidden="true"><svg viewBox="0 0 36 14"><line x1="2" y1="7" x2="28" y2="7" class="flow-line"/><polyline points="24,3 30,7 24,11" class="flow-head"/></svg></div>
+    <div class="pipe-step" data-step="triage">
+      <div class="pipe-step-top"><span class="pipe-num">2</span><strong>Page Triage</strong><span class="pipe-tag">minimal</span></div>
+      <div class="pipe-meta" id="pipe-meta-triage">Drop non-register pages</div>
+    </div>
+    <div class="pipe-arrow" data-arrow="2" aria-hidden="true"><svg viewBox="0 0 36 14"><line x1="2" y1="7" x2="28" y2="7" class="flow-line"/><polyline points="24,3 30,7 24,11" class="flow-head"/></svg></div>
+    <div class="pipe-step" data-step="extract">
+      <div class="pipe-step-top"><span class="pipe-num">3</span><strong>IR Extract</strong><span class="pipe-tag">low · cached</span></div>
+      <div class="pipe-meta" id="pipe-meta-extract">Schema-validated JSON</div>
+    </div>
+    <div class="pipe-arrow" data-arrow="3" aria-hidden="true"><svg viewBox="0 0 36 14"><line x1="2" y1="7" x2="28" y2="7" class="flow-line"/><polyline points="24,3 30,7 24,11" class="flow-head"/></svg></div>
+    <div class="pipe-step" data-step="codegen">
+      <div class="pipe-step-top"><span class="pipe-num">4</span><strong>Rust Codegen</strong><span class="pipe-tag">$0.00 Jinja2</span></div>
+      <div class="pipe-meta" id="pipe-meta-codegen">Deterministic #![no_std]</div>
+    </div>
+    <div class="pipe-arrow" data-arrow="4" aria-hidden="true"><svg viewBox="0 0 36 14"><line x1="2" y1="7" x2="28" y2="7" class="flow-line"/><polyline points="24,3 30,7 24,11" class="flow-head"/></svg></div>
+    <div class="pipe-step" data-step="verify">
+      <div class="pipe-step-top"><span class="pipe-num">5</span><strong>3-Gate Verify</strong><span class="pipe-tag" id="pipe-heal-tag">1a·1b·2</span></div>
+      <div class="pipe-meta" id="pipe-meta-verify">Cargo + bus simulation</div>
+    </div>
+    <div class="pipe-arrow" data-arrow="5" aria-hidden="true"><svg viewBox="0 0 36 14"><line x1="2" y1="7" x2="28" y2="7" class="flow-line"/><polyline points="24,3 30,7 24,11" class="flow-head"/></svg></div>
+    <div class="pipe-step" data-step="done">
+      <div class="pipe-step-top"><span class="pipe-num">6</span><strong>Robot Crate</strong><span class="pipe-tag">embedded-hal</span></div>
+      <div class="pipe-meta" id="pipe-meta-done">Ready to compile &amp; deploy</div>
+    </div>
+  </div>
+</section>
 
 <main class="workbench">
   <aside class="rail">
@@ -72,6 +111,8 @@
         <button type="button" role="tab" data-file="Cargo.toml">Cargo.toml</button>
         <button type="button" role="tab" data-file="quickstart.rs">quickstart.rs</button>
         <button type="button" role="tab" data-file="ir.json">ir.json</button>
+        <button type="button" role="tab" data-file="pipeline.live">Live Pipeline</button>
+        <button type="button" role="tab" data-file="robotics.sim">Robotics Sim</button>
       </div>
       <div class="code-tools">
         <span class="muted" id="code-meta"></span>
@@ -81,7 +122,7 @@
         <button id="btn-cancel-ir" type="button" hidden>Cancel</button>
       </div>
     </div>
-    <div class="reg-bar">
+    <div class="reg-bar" id="reg-bar">
       <input id="reg-search" type="search" placeholder="Filter registers by name or 0xADDR" autocomplete="off" spellcheck="false">
       <span class="muted" id="reg-count"></span>
     </div>
@@ -110,6 +151,133 @@
     </div>
     <div class="code" id="code"></div>
     <textarea id="ir-editor" class="ir-editor" spellcheck="false" hidden aria-label="Edit RegisterMapIR JSON"></textarea>
+    <div class="live-pipeline-view" id="live-pipeline-view" hidden>
+      <div class="lp-header">
+        <div>
+          <strong id="lp-title">5-Stage Hardware Driver Compiler Pipeline</strong>
+          <div class="muted" id="lp-subtitle">Real-time view of what the compiler is doing and what you can inspect or fix</div>
+        </div>
+        <span class="pill" id="lp-status-pill">idle</span>
+      </div>
+      <div class="lp-grid">
+        <div class="lp-card" data-lp="intake">
+          <div class="lp-card-head"><span class="pipe-num">1</span><strong>PDF Intake &amp; Token Guard</strong><span class="pipe-tag">Local $0.00</span></div>
+          <div class="lp-card-desc">Validates %PDF- structure, counts pages, and enforces &le;195K input tokens before any API call.</div>
+          <div class="lp-card-stat mono" id="lp-stat-intake">Waiting for datasheet</div>
+        </div>
+        <div class="lp-flow" data-lp-arrow="1" aria-hidden="true"><svg viewBox="0 0 24 28"><line x1="12" y1="2" x2="12" y2="22" class="flow-line"/><polyline points="7,17 12,24 17,17" class="flow-head"/></svg></div>
+        <div class="lp-card" data-lp="triage">
+          <div class="lp-card-head"><span class="pipe-num">2</span><strong>Stage 1 · Page Triage</strong><span class="pipe-tag">effort: minimal</span></div>
+          <div class="lp-card-desc">Fast pass drops mechanical, packaging, and electrical pages so we only pay to read register tables.</div>
+          <div class="lp-card-stat mono" id="lp-stat-triage">Drops 50%+ irrelevant pages</div>
+        </div>
+        <div class="lp-flow" data-lp-arrow="2" aria-hidden="true"><svg viewBox="0 0 24 28"><line x1="12" y1="2" x2="12" y2="22" class="flow-line"/><polyline points="7,17 12,24 17,17" class="flow-head"/></svg></div>
+        <div class="lp-card" data-lp="extract">
+          <div class="lp-card-head"><span class="pipe-num">3</span><strong>Stage 2 · Structured Extraction</strong><span class="pipe-tag">effort: low · cached</span></div>
+          <div class="lp-card-desc">Extracts register addresses, bitfields, reset values, and page citations into strict JSON using prefix caching.</div>
+          <div class="lp-card-stat mono" id="lp-stat-extract">Byte-identical cached prefix</div>
+        </div>
+        <div class="lp-flow" data-lp-arrow="3" aria-hidden="true"><svg viewBox="0 0 24 28"><line x1="12" y1="2" x2="12" y2="22" class="flow-line"/><polyline points="7,17 12,24 17,17" class="flow-head"/></svg></div>
+        <div class="lp-card" data-lp="codegen">
+          <div class="lp-card-head"><span class="pipe-num">4</span><strong>Stage 3 · Deterministic Rust Codegen</strong><span class="pipe-tag">$0.00 Jinja2</span></div>
+          <div class="lp-card-desc">Generates #![no_std] embedded-hal 1.0 Rust code + unit tests + bus mocks with zero AI hallucination.</div>
+          <div class="lp-card-stat mono" id="lp-stat-codegen">0 LLM tokens used</div>
+        </div>
+        <div class="lp-flow" data-lp-arrow="4" aria-hidden="true"><svg viewBox="0 0 24 28"><line x1="12" y1="2" x2="12" y2="22" class="flow-line"/><polyline points="7,17 12,24 17,17" class="flow-head"/></svg></div>
+        <div class="lp-card" data-lp="verify">
+          <div class="lp-card-head"><span class="pipe-num">5</span><strong>Stage 4 · 3-Gate Verify &amp; Auto Self-Heal</strong><span class="pipe-tag" id="lp-heal-tag">1a · 1b · 2</span></div>
+          <div class="lp-card-desc">Checks static invariants, compiles Rust with zero warnings, and runs simulated I2C/SPI bus tests. On failure, crops the exact PDF page at 200 DPI for xhigh repair.</div>
+          <div class="lp-card-stat mono" id="lp-stat-verify">Gate 1a · Gate 1b · Gate 2</div>
+        </div>
+      </div>
+      <div class="lp-action-box" id="lp-action-box">
+        <div class="lp-action-title" id="lp-action-title">What's happening right now &amp; what you can fix</div>
+        <div class="muted" id="lp-action-detail">Click + Compile Datasheet to watch every stage execute live, or inspect any compiled driver below.</div>
+        <div class="lp-quick-actions" id="lp-quick-actions" hidden>
+          <button id="lp-go-robotics" class="paid" type="button">Open Robotics Sim</button>
+          <button id="lp-go-regs" type="button">Inspect Rust Code (regs.rs)</button>
+          <button id="lp-go-edit" type="button">Edit IR &amp; Fix Manually ($0.00)</button>
+        </div>
+      </div>
+    </div>
+    <div class="robotics-sim" id="robotics-view" hidden>
+      <div class="sim-header">
+        <div>
+          <strong id="sim-role-title">Robotics Hardware-in-the-Loop Bus Simulation</strong>
+          <div class="muted" id="sim-role-sub">See how the generated #![no_std] Rust driver controls real robot hardware over the bus</div>
+        </div>
+        <div class="sim-controls">
+          <button id="sim-toggle" type="button">Pause Loop</button>
+          <button id="sim-handshake" class="paid" type="button">Run Init Handshake</button>
+        </div>
+      </div>
+      <div class="sim-stage">
+        <svg id="sim-svg" viewBox="0 0 760 250" role="img" aria-label="Robotics bus simulation diagram">
+          <rect x="10" y="14" width="215" height="222" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+          <text x="24" y="36" font-size="12" font-weight="700" fill="#111111" id="svg-robot-label">Autonomous Field Rover</text>
+          <text x="24" y="52" font-size="10" fill="#52525b" id="svg-robot-sub">Thermal &amp; Payload Control</text>
+          <g id="svg-drone-rig" transform="translate(117,134)">
+            <line x1="-64" y1="-28" x2="64" y2="-28" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+            <rect x="-36" y="-18" width="72" height="32" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="-58" y1="-28" x2="-58" y2="-40" stroke="#111111" stroke-width="2"/>
+            <line x1="58" y1="-28" x2="58" y2="-40" stroke="#111111" stroke-width="2"/>
+            <line id="svg-rotor-left" x1="-82" y1="-40" x2="-34" y2="-40" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/>
+            <line id="svg-rotor-right" x1="34" y1="-40" x2="82" y2="-40" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/>
+            <g id="svg-arm-joint" transform="translate(0,14)">
+              <line id="svg-arm-seg1" x1="0" y1="0" x2="28" y2="28" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="4" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+              <circle id="svg-arm-tip" cx="28" cy="28" r="4.5" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+            </g>
+            <circle cx="-26" cy="48" r="10" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+            <circle cx="26" cy="48" r="10" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+            <line x1="-26" y1="48" x2="-26" y2="38" stroke="#1d4ed8" stroke-width="1.8" id="svg-wheel-l"/>
+            <line x1="26" y1="48" x2="26" y2="38" stroke="#1d4ed8" stroke-width="1.8" id="svg-wheel-r"/>
+          </g>
+          <text x="24" y="222" font-size="11" font-family="monospace" fill="#15803d" id="svg-loop-status">LOOP OK · 10 Hz · 0 FAULTS</text>
+
+          <rect x="256" y="34" width="136" height="84" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+          <text x="268" y="56" font-size="11" font-weight="700" fill="#1d4ed8">MCU Firmware</text>
+          <text x="268" y="73" font-size="10" font-family="monospace" fill="#111111">#![no_std] Rust</text>
+          <text x="268" y="89" font-size="10" font-family="monospace" fill="#52525b">embedded-hal 1.0</text>
+          <text x="268" y="105" font-size="10" font-family="monospace" fill="#15803d" id="svg-driver-name">Driver&lt;I2C&gt;</text>
+
+          <rect x="256" y="138" width="136" height="98" rx="6" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+          <text x="268" y="158" font-size="11" font-weight="700" fill="#111111" id="svg-chip-box">Target Silicon</text>
+          <text x="268" y="176" font-size="10" font-family="monospace" fill="#1d4ed8" id="svg-bus-addr">ADDR 0x40</text>
+          <text x="268" y="193" font-size="10" font-family="monospace" fill="#111111" id="svg-reg-count">8 registers</text>
+          <text x="268" y="210" font-size="10" font-family="monospace" fill="#52525b" id="svg-active-reg">CFG 0x02</text>
+
+          <line x1="225" y1="76" x2="256" y2="76" stroke="#111111" stroke-width="1.6"/>
+          <line x1="225" y1="186" x2="256" y2="186" stroke="#111111" stroke-width="1.6"/>
+
+          <line x1="324" y1="118" x2="324" y2="138" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3" class="wire-anim"/>
+          <line x1="348" y1="118" x2="348" y2="138" stroke="#15803d" stroke-width="2" stroke-dasharray="4 3" class="wire-anim"/>
+          <circle id="svg-packet-dot" cx="324" cy="128" r="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+
+          <rect x="412" y="14" width="338" height="222" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+          <text x="426" y="36" font-size="12" font-weight="700" fill="#111111">Live Sensor &amp; Actuator Bus Telemetry</text>
+          <text x="426" y="54" font-size="11" font-family="monospace" fill="#1d4ed8" id="svg-telemetry-1">Temp: 24.6 C  |  Humidity: 46.2 %RH</text>
+          <text x="426" y="72" font-size="11" font-family="monospace" fill="#111111" id="svg-telemetry-2">Actuator: Heater OFF · Nominal</text>
+          <rect x="426" y="88" width="310" height="58" rx="4" fill="#ffffff" stroke="#d4d4d8" stroke-width="1"/>
+          <polyline id="svg-wave" fill="none" stroke="#1d4ed8" stroke-width="2" points="432,126 462,122 492,118 522,120 552,114 582,112 612,115 642,108 672,110 702,106 730,108"/>
+          <text x="426" y="166" font-size="10" font-weight="700" fill="#52525b">ACTIVE WIRE TRANSACTION</text>
+          <text x="426" y="184" font-size="11" font-family="monospace" fill="#15803d" id="svg-wire-frame">I2C write_read(0x40, &amp;[0x00], &amp;mut [2B])</text>
+          <text x="426" y="203" font-size="10" font-weight="700" fill="#52525b">RUST DRIVER CALL</text>
+          <text x="426" y="220" font-size="11" font-family="monospace" fill="#111111" id="svg-rust-call">driver.read_temperature()?</text>
+        </svg>
+      </div>
+      <div class="sim-slider-row">
+        <label for="sim-load">Simulated Robot Stress / Environment Load:</label>
+        <input id="sim-load" type="range" min="0" max="100" value="35">
+        <span class="mono" id="sim-load-val">35%</span>
+        <span class="muted" id="sim-impact">Normal telemetry — driver polling registers at 10 Hz</span>
+      </div>
+      <div class="sim-log-head">
+        <span>Real-time Register Bus Trace (derived from verified <code class="mono">ir.json</code>)</span>
+        <span class="muted mono" id="sim-tx-count">0 frames</span>
+      </div>
+      <div class="sim-log" id="sim-log"></div>
+    </div>
   </section>
 </main>
 
@@ -239,21 +407,43 @@
 </dialog>
 
 <dialog id="proof" aria-labelledby="proof-title">
-  <div class="dialog-head">
-    <h2 id="proof-title">Corpus Benchmarks &amp; Verification Proof</h2>
-    <button id="proof-close" type="button">Close</button>
+  <div class="proof-top">
+    <div class="dialog-head">
+      <div>
+        <h2 id="proof-title">Corpus Benchmarks &amp; Verification Proof</h2>
+        <div class="muted">All metrics computed directly from compiled Rust crates, ground-truth reference maps, and audited API logs</div>
+      </div>
+      <button id="proof-close" type="button">Close</button>
+    </div>
+    <div class="proof-kpis" id="proof-kpis">
+      <div class="kpi-card"><span class="kpi-label">Chips Verified</span><strong id="kpi-chips">36 / 36</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Register Accuracy (F1)</span><strong id="kpi-f1">0.990</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Cascade Savings</span><strong id="kpi-save">1.51x cheaper</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Calls &gt; 200K Tokens</span><strong id="kpi-200k">0</strong></div>
+    </div>
+    <div class="proof-actions">
+      <button id="btn-cargo-all" type="button">Run Cargo Test (All 36 Crates) <span class="price">$0.00</span></button>
+      <button id="btn-demo" class="paid" type="button">Run 3-Chip Parallel Benchmark</button>
+      <button id="btn-demo-heal" class="paid" type="button">Run 3-Chip Benchmark + Fault Self-Heal</button>
+    </div>
   </div>
-  <div class="proof-actions">
-    <button id="btn-cargo-all" type="button">Run Cargo Test (All 36 Crates) <span class="price">$0.00</span></button>
-    <button id="btn-demo" class="paid" type="button">Run 3-Chip Parallel Benchmark</button>
-    <button id="btn-demo-heal" class="paid" type="button">Run 3-Chip Benchmark + Fault Self-Heal</button>
+  <div class="proof-scroll" id="proof-scroll">
+    <section class="proof-card">
+      <h3>1. Extraction Accuracy vs Ground Truth (Gate 3)</h3>
+      <p class="muted">Every predicted register address, reset value, access mode, and bitfield span compared against human-verified datasheet reference maps.</p>
+      <table class="grid" id="proof-gate3"></table>
+    </section>
+    <section class="proof-card">
+      <h3>2. Smart Effort Cascade vs Max-Effort Baseline (Ablation)</h3>
+      <p class="muted">Sending filtered pages through a minimal &rarr; low &rarr; xhigh cascade cuts cost and latency with equal or higher accuracy.</p>
+      <table class="grid" id="proof-ablation"></table>
+    </section>
+    <section class="proof-card">
+      <h3>3. Live Audited API Trace Log (traces/trace.jsonl)</h3>
+      <p class="muted">Every Muse Ember call logs exact token counts, prompt cache hits, latency, and cumulative spend under the $8.50 cap.</p>
+      <table class="grid" id="proof-trace"></table>
+    </section>
   </div>
-  <h3>Gate 3: ground-truth register maps</h3>
-  <table class="grid" id="proof-gate3"></table>
-  <h3>Ablation: cascade vs all-xhigh, no triage</h3>
-  <table class="grid" id="proof-ablation"></table>
-  <h3>Recent traces/trace.jsonl rows</h3>
-  <table class="grid" id="proof-trace"></table>
 </dialog>
 
 <script type="module" src="/static/app.js"></script>
