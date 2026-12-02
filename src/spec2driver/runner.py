@@ -214,10 +214,14 @@ class RunPaths:
     failed_dir: Path
 
 
+def workspace_paths(root: Path, workspace_dir: Path | None = None) -> RunPaths:
+    base = Path(workspace_dir) if workspace_dir is not None else Path(root) / DEMO_DIR
+    return RunPaths(base / "work", base / "generated_crates", base / "generated_crates_failed")
+
+
 def run_paths(settings: Any, root: Path, *, demo: bool) -> RunPaths:
     if demo:
-        base = Path(root) / DEMO_DIR
-        return RunPaths(base / "work", base / "generated_crates", base / "generated_crates_failed")
+        return workspace_paths(root)
     return RunPaths(Path(settings.work_dir), Path(settings.generated_crates_dir), Path(settings.failed_crates_dir))
 
 
@@ -287,5 +291,37 @@ async def run_demo(
     try:
         return await run_jobs(settings, sel.jobs, paths=run_paths(settings, root, demo=True),
                               concurrency=concurrency, force=force, fault_chips=fault_chips, on_event=on_event)
+    finally:
+        record_demo_window(root, started, utc_now_iso(), note)
+
+
+async def run_custom_chip(
+    settings: Any,
+    root: Path,
+    *,
+    job: Any,
+    inject_fault: bool = False,
+    on_event: Callable[[Any, dict[str, Any]], None],
+    workspace_dir: Path | None = None,
+    force: bool = True,
+) -> RunResult:
+    """Compile a single customer datasheet job into the workbench workspace and record a demo window."""
+    from spec2driver.benchmark import record_demo_window
+    from spec2driver.ledger import utc_now_iso
+
+    paths = workspace_paths(root, workspace_dir)
+    fault_chips = frozenset({job.chip_id}) if inject_fault else frozenset()
+    note = f"workbench compile {job.chip_id}" + (" --inject-demo-fault" if inject_fault else "")
+    started = utc_now_iso()
+    try:
+        return await run_jobs(
+            settings,
+            [job],
+            paths=paths,
+            concurrency=1,
+            force=force,
+            fault_chips=fault_chips,
+            on_event=on_event,
+        )
     finally:
         record_demo_window(root, started, utc_now_iso(), note)

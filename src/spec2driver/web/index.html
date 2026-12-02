@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="mark">spec2driver</span><span class="sub">Workbench</span></div>
+  <div class="brand"><span class="mark">spec2driver</span><span class="sub">Datasheet-to-Rust Compiler</span></div>
   <div class="spend" aria-live="polite">
     <span class="metric"><span class="k">spend</span><span class="v" id="spend-usd">$0.0000</span><span class="cap" id="spend-cap">/ $8.50</span></span>
     <span class="metric"><span class="k">cache hit</span><span class="v" id="spend-cache">0.0%</span></span>
@@ -17,17 +17,24 @@
     <span class="metric"><span class="k">calls</span><span class="v" id="spend-calls">0</span></span>
   </div>
   <nav class="actions">
-    <button id="btn-cargo-one" type="button">Run Cargo Test (Selected) <span class="price">$0.00</span></button>
-    <button id="btn-cargo-all" type="button">Run Cargo Test (All 36 Crates) <span class="price">$0.00</span></button>
-    <button id="btn-demo" class="paid" type="button">Live Compile Demo (3 Chips)</button>
-    <button id="btn-demo-heal" class="paid" type="button">Live Demo + Fault Self-Heal</button>
-    <button id="btn-proof" type="button">Benchmarks &amp; Proof</button>
+    <button id="btn-new-driver" class="paid" type="button">+ Compile Datasheet</button>
+    <button id="btn-recompile" type="button">Recompile Chip</button>
+    <button id="btn-cargo-one" type="button">Run Cargo Test <span class="price">$0.00</span></button>
+    <button id="btn-download" type="button">Download Crate (.zip) <span class="price">$0.00</span></button>
+    <button id="btn-proof" type="button">Corpus &amp; Benchmarks</button>
   </nav>
 </header>
 
 <main class="workbench">
   <aside class="rail">
-    <input id="chip-search" type="search" placeholder="Search chips" autocomplete="off" spellcheck="false">
+    <input id="chip-search" type="search" placeholder="Search chip, part, vendor" autocomplete="off" spellcheck="false">
+    <div class="rail-filters" id="rail-filters" role="group" aria-label="Filter drivers">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="workspace" aria-pressed="false">Live</button>
+      <button type="button" data-filter="i2c" aria-pressed="false">I2C</button>
+      <button type="button" data-filter="spi" aria-pressed="false">SPI</button>
+      <button type="button" data-filter="healed" aria-pressed="false">Healed</button>
+    </div>
     <div class="rail-count" id="chip-count"></div>
     <ul id="chip-list" class="chip-list"></ul>
   </aside>
@@ -35,11 +42,18 @@
   <section class="pane pane-pdf">
     <div class="pane-head">
       <div class="pane-title">Datasheet <span class="muted" id="pdf-chip"></span></div>
-      <div class="pager">
-        <button id="pg-prev" type="button" aria-label="Previous page">&#8249;</button>
-        <input id="pg-num" type="number" min="1" value="1" aria-label="Page number">
-        <span class="muted" id="pg-total">/ &#8211;</span>
-        <button id="pg-next" type="button" aria-label="Next page">&#8250;</button>
+      <div class="pdf-controls">
+        <div class="zoom-group" id="pdf-zoom" role="group" aria-label="Datasheet zoom">
+          <button type="button" data-zoom="fit" aria-pressed="true">Fit</button>
+          <button type="button" data-zoom="125" aria-pressed="false">125%</button>
+          <button type="button" data-zoom="160" aria-pressed="false">160%</button>
+        </div>
+        <div class="pager">
+          <button id="pg-prev" type="button" aria-label="Previous page">&#8249;</button>
+          <input id="pg-num" type="number" min="1" value="1" aria-label="Page number">
+          <span class="muted" id="pg-total">/ &#8211;</span>
+          <button id="pg-next" type="button" aria-label="Next page">&#8250;</button>
+        </div>
       </div>
     </div>
     <div class="jumps" id="pg-jumps"></div>
@@ -55,12 +69,47 @@
         <button type="button" role="tab" data-file="src/regs.rs">regs.rs</button>
         <button type="button" role="tab" data-file="src/lib.rs">lib.rs</button>
         <button type="button" role="tab" data-file="tests/bus_sim.rs">bus_sim.rs</button>
+        <button type="button" role="tab" data-file="Cargo.toml">Cargo.toml</button>
+        <button type="button" role="tab" data-file="quickstart.rs">quickstart.rs</button>
         <button type="button" role="tab" data-file="ir.json">ir.json</button>
       </div>
-      <div class="pane-title muted" id="code-meta"></div>
+      <div class="code-tools">
+        <span class="muted" id="code-meta"></span>
+        <button id="btn-copy-code" type="button">Copy</button>
+        <button id="btn-edit-ir" type="button" hidden>Edit IR</button>
+        <button id="btn-rebuild-ir" class="paid" type="button" hidden>Rebuild &amp; Verify <span class="price">$0.00</span></button>
+        <button id="btn-cancel-ir" type="button" hidden>Cancel</button>
+      </div>
+    </div>
+    <div class="reg-bar">
+      <input id="reg-search" type="search" placeholder="Filter registers by name or 0xADDR" autocomplete="off" spellcheck="false">
+      <span class="muted" id="reg-count"></span>
     </div>
     <div class="reglist" id="reglist"></div>
+    <div class="inspector" id="reg-inspector" hidden>
+      <div class="inspector-head">
+        <div>
+          <strong class="mono" id="insp-name"></strong>
+          <span class="badge" id="insp-addr"></span>
+          <span class="badge" id="insp-access"></span>
+          <span class="badge" id="insp-reset"></span>
+          <span class="muted" id="insp-page"></span>
+        </div>
+        <div class="inspector-head-actions">
+          <button id="insp-reset-btn" type="button">Reset</button>
+          <button id="insp-close-btn" type="button">Hide</button>
+        </div>
+      </div>
+      <div class="inspector-desc muted" id="insp-desc"></div>
+      <div class="inspector-fields" id="insp-fields"></div>
+      <div class="inspector-out">
+        <div class="out-row"><span class="k">Packed value</span><code id="insp-val"></code></div>
+        <div class="out-row"><span class="k">Wire preview</span><code id="insp-wire"></code></div>
+        <div class="out-row"><span class="k">Rust call</span><code id="insp-rust"></code><button id="insp-copy-rust" type="button">Copy</button></div>
+      </div>
+    </div>
     <div class="code" id="code"></div>
+    <textarea id="ir-editor" class="ir-editor" spellcheck="false" hidden aria-label="Edit RegisterMapIR JSON"></textarea>
   </section>
 </main>
 
@@ -79,13 +128,104 @@
   </div>
 </section>
 
+<dialog id="intake" aria-labelledby="intake-title">
+  <div class="dialog-head">
+    <h2 id="intake-title">Compile a Datasheet into a #![no_std] Rust Driver</h2>
+    <button id="intake-close" type="button">Close</button>
+  </div>
+  <p class="muted">Bring any memory-mapped I2C or SPI semiconductor PDF datasheet. Stage 1 drops non-register pages, Stage 2 extracts the register map with prefix caching, Stage 3 renders deterministic Rust, and Stage 4 verifies with cargo test + embedded-hal-mock (self-healing at xhigh on any gate failure).</p>
+
+  <div class="intake-tabs" id="intake-tabs" role="tablist">
+    <button type="button" role="tab" data-source="upload" aria-selected="true">Upload PDF</button>
+    <button type="button" role="tab" data-source="url" aria-selected="false">Fetch PDF URL</button>
+    <button type="button" role="tab" data-source="corpus" aria-selected="false">Select Raw Datasheet</button>
+  </div>
+
+  <div class="intake-source" id="src-upload">
+    <label class="dropzone" id="pdf-dropzone" for="pdf-file">
+      <strong id="dropzone-label">Drop a PDF datasheet here or click to browse</strong>
+      <span class="muted">Validates %PDF- header and page count locally before any API call ($0.00)</span>
+      <input id="pdf-file" type="file" accept=".pdf,application/pdf">
+    </label>
+  </div>
+
+  <div class="intake-source" id="src-url" hidden>
+    <div class="inline-form">
+      <input id="pdf-url-input" type="text" placeholder="www.ti.com/lit/ds/symlink/tmp1075.pdf" autocomplete="off" spellcheck="false">
+      <button id="btn-fetch-url" type="button">Fetch &amp; Inspect ($0.00)</button>
+    </div>
+  </div>
+
+  <div class="intake-source" id="src-corpus" hidden>
+    <div class="inline-form">
+      <select id="corpus-select" aria-label="Select datasheet PDF"></select>
+      <button id="btn-stage-corpus" type="button">Load Datasheet ($0.00)</button>
+    </div>
+  </div>
+
+  <p class="fail" id="intake-error" hidden></p>
+
+  <div class="staged-grid" id="staged-panel" hidden>
+    <div class="staged-preview">
+      <div class="staged-preview-head">
+        <span class="mono" id="staged-filename"></span>
+        <span class="muted" id="staged-stats"></span>
+      </div>
+      <img id="staged-img" alt="Datasheet page 1 preview">
+    </div>
+    <div class="staged-form">
+      <div class="field-grid">
+        <label>
+          <span>Part Number</span>
+          <input id="f-part" type="text" required>
+        </label>
+        <label>
+          <span>Crate / Chip ID</span>
+          <input id="f-chip-id" type="text" required>
+        </label>
+        <label>
+          <span>Vendor</span>
+          <input id="f-vendor" type="text" required>
+        </label>
+        <label>
+          <span>Bus Protocol</span>
+          <select id="f-protocol">
+            <option value="i2c">I2C (embedded_hal::i2c::I2c)</option>
+            <option value="spi">SPI (embedded_hal::spi::SpiDevice)</option>
+          </select>
+        </label>
+      </div>
+      <table class="kv">
+        <tbody>
+          <tr><th>Model</th><td id="staged-model"></td></tr>
+          <tr><th>Estimated cost</th><td id="staged-est"></td></tr>
+          <tr><th>Ledger spend</th><td id="staged-budget"></td></tr>
+          <tr><th>SHA-256</th><td id="staged-sha"></td></tr>
+        </tbody>
+      </table>
+      <details class="advanced">
+        <summary>Verification options</summary>
+        <label class="checkbox-row">
+          <input id="f-inject-fault" type="checkbox">
+          <span>Inject a synthetic post-extract register fault to verify Stage 4 xhigh self-healing</span>
+        </label>
+      </details>
+      <p class="muted">Compiles into an isolated workspace crate. Every API call passes pre-flight token counting (&le;195K) and BudgetLedger reservation before execution.</p>
+      <div class="dialog-actions">
+        <button id="intake-cancel" type="button">Cancel</button>
+        <button id="intake-compile" class="paid" type="button">Confirm &amp; Compile Rust Driver</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="confirm" aria-labelledby="confirm-title">
   <h2 id="confirm-title">Run a paid live compile?</h2>
   <p id="confirm-what"></p>
   <table class="kv">
     <tbody>
       <tr><th>Model</th><td id="confirm-model"></td></tr>
-      <tr><th>Demo chips</th><td id="confirm-chips"></td></tr>
+      <tr><th>Target chips</th><td id="confirm-chips"></td></tr>
       <tr><th>Spent so far</th><td id="confirm-spent"></td></tr>
       <tr><th>Remaining under hard cap</th><td id="confirm-remaining"></td></tr>
     </tbody>
@@ -100,8 +240,13 @@
 
 <dialog id="proof" aria-labelledby="proof-title">
   <div class="dialog-head">
-    <h2 id="proof-title">Benchmarks &amp; Proof</h2>
+    <h2 id="proof-title">Corpus Benchmarks &amp; Verification Proof</h2>
     <button id="proof-close" type="button">Close</button>
+  </div>
+  <div class="proof-actions">
+    <button id="btn-cargo-all" type="button">Run Cargo Test (All 36 Crates) <span class="price">$0.00</span></button>
+    <button id="btn-demo" class="paid" type="button">Run 3-Chip Parallel Benchmark</button>
+    <button id="btn-demo-heal" class="paid" type="button">Run 3-Chip Benchmark + Fault Self-Heal</button>
   </div>
   <h3>Gate 3: ground-truth register maps</h3>
   <table class="grid" id="proof-gate3"></table>

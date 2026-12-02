@@ -19,6 +19,11 @@
       "start_utc": "2026-12-01T21:28:35.852Z",
       "end_utc": "2026-12-01T21:29:38.472Z",
       "note": "spec2driver run --demo"
+    },
+    {
+      "start_utc": "2026-12-02T20:51:55.982Z",
+      "end_utc": "2026-12-02T20:52:20.039Z",
+      "note": "workbench compile hdc1080"
     }
   ]
 }

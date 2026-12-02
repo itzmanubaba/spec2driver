@@ -3,15 +3,24 @@ const $ = (id) => document.getElementById(id);
 const state = {
   chips: [],
   chip: null,
+  filter: "all",
   files: {},
+  extraFiles: {},
+  bus: null,
   registers: [],
   regByName: new Map(),
+  selectedReg: null,
+  fieldValues: new Map(),
   sourcePages: [],
   page: 1,
   pageCount: 0,
+  zoom: "fit",
   file: "src/regs.rs",
+  editingIr: false,
   busy: false,
   stageRows: new Map(),
+  staged: null,
+  catalogLoaded: false,
 };
 
 function el(tag, className, text) {
@@ -30,6 +39,18 @@ async function api(path, options) {
 
 function usd(value, digits) {
   return "$" + Number(value || 0).toFixed(digits === undefined ? 4 : digits);
+}
+
+function hexPad(value, widthBits) {
+  const digits = Math.max(2, Math.ceil((widthBits || 8) / 4));
+  return "0x" + (value >>> 0).toString(16).toUpperCase().padStart(digits, "0");
+}
+
+function binPad(value, widthBits) {
+  const raw = (value >>> 0).toString(2).padStart(widthBits || 8, "0");
+  const groups = [];
+  for (let i = 0; i < raw.length; i += 4) groups.push(raw.slice(i, i + 4));
+  return "0b" + groups.join("_");
 }
 
 function setSpend(spent, cap, cachePct, over200k, calls) {
@@ -52,17 +73,32 @@ function gateBadge(label, value) {
   return el("span", cls, label + " " + mark);
 }
 
+function matchesChipFilter(chip) {
+  if (state.filter === "workspace") return chip.workspace === true;
+  if (state.filter === "i2c") return chip.protocol === "i2c";
+  if (state.filter === "spi") return chip.protocol === "spi";
+  if (state.filter === "healed") return Boolean(chip.healed_on_attempt);
+  return true;
+}
+
 function renderChips() {
   const query = $("chip-search").value.trim().toLowerCase();
   const list = $("chip-list");
   list.replaceChildren();
-  const shown = state.chips.filter((c) =>
-    !query || (c.chip_id + " " + c.part_number + " " + c.vendor).toLowerCase().includes(query));
+  const shown = state.chips.filter((c) => {
+    if (!matchesChipFilter(c)) return false;
+    if (!query) return true;
+    return (c.chip_id + " " + c.part_number + " " + c.vendor + " " + c.protocol).toLowerCase().includes(query);
+  });
   for (const chip of shown) {
     const li = el("li");
     if (state.chip && state.chip.chip_id === chip.chip_id) li.classList.add("active");
     li.append(el("span", "chip-name", chip.chip_id));
-    li.append(el("span", "tier", chip.tier ? "Tier " + chip.tier : "Tier ?"));
+    if (chip.workspace) {
+      li.append(el("span", "tier live", "Live"));
+    } else {
+      li.append(el("span", "tier", chip.tier ? "Tier " + chip.tier : "Custom"));
+    }
     li.append(el("span", "chip-meta", chip.part_number + " · " + chip.vendor + " · " +
       chip.protocol.toUpperCase() + " · " + chip.registers + " regs"));
     const badges = el("span", "badges");
@@ -72,16 +108,41 @@ function renderChips() {
     li.addEventListener("click", () => selectChip(chip.chip_id));
     list.append(li);
   }
-  $("chip-count").textContent = shown.length + " of " + state.chips.length + " generated crates";
+  const liveCount = state.chips.filter((c) => c.workspace).length;
+  const suffix = liveCount ? " (" + liveCount + " compiled live)" : "";
+  $("chip-count").textContent = shown.length + " of " + state.chips.length + " drivers" + suffix;
 }
 
-async function loadChips() {
+async function loadChips(preferChipId) {
   const data = await api("/api/chips");
   state.chips = data.chips;
   renderChips();
-  if (!state.chip && state.chips.length) {
-    const first = state.chips.find((c) => c.demo) || state.chips[0];
+  const targetId = preferChipId || (state.chip ? state.chip.chip_id : null);
+  const target = targetId ? state.chips.find((c) => c.chip_id === targetId) : null;
+  if (target) {
+    await selectChip(target.chip_id);
+  } else if (state.chips.length) {
+    const first = state.chips.find((c) => c.workspace) || state.chips.find((c) => c.demo) || state.chips[0];
     await selectChip(first.chip_id);
+  }
+}
+
+function activeFileText() {
+  if (Object.prototype.hasOwnProperty.call(state.files, state.file)) return state.files[state.file] || "";
+  return state.extraFiles[state.file] || "";
+}
+
+function setEditMode(editing) {
+  state.editingIr = editing;
+  const isIr = state.file === "ir.json";
+  $("btn-edit-ir").hidden = !isIr || editing;
+  $("btn-rebuild-ir").hidden = !isIr || !editing;
+  $("btn-cancel-ir").hidden = !isIr || !editing;
+  $("code").hidden = editing;
+  $("ir-editor").hidden = !editing;
+  if (editing) {
+    $("ir-editor").value = state.files["ir.json"] || "";
+    $("ir-editor").focus();
   }
 }
 
@@ -89,27 +150,42 @@ async function selectChip(chipId) {
   const chip = state.chips.find((c) => c.chip_id === chipId);
   if (!chip) return;
   state.chip = chip;
+  state.selectedReg = null;
+  state.fieldValues.clear();
+  $("reg-inspector").hidden = true;
+  setEditMode(false);
   renderChips();
   const data = await api("/api/chips/" + encodeURIComponent(chipId) + "/files");
   state.files = data.files;
+  state.extraFiles = data.extra_files || {};
+  state.bus = data.bus || null;
   state.registers = data.registers;
   state.sourcePages = data.source_pages;
   state.regByName = new Map(data.registers.map((r) => [r.name, r]));
   state.pageCount = chip.page_count || 0;
   $("pdf-chip").textContent = chip.part_number + " (" + chip.vendor + ")";
   $("pg-total").textContent = "/ " + (state.pageCount || "–");
-  $("btn-cargo-one").textContent = "";
-  $("btn-cargo-one").append("Run Cargo Test (" + chip.chip_id + ") ", el("span", "price", "$0.00"));
+  $("btn-cargo-one").replaceChildren("Run Cargo Test (" + chip.chip_id + ") ", el("span", "price", "$0.00"));
+  $("btn-recompile").textContent = "Recompile " + chip.chip_id;
+  $("btn-recompile").disabled = state.busy || !chip.pdf_available;
+  $("btn-download").disabled = false;
+  $("reg-search").value = "";
   renderRegisterList();
   renderCode();
   showPage(state.sourcePages.length ? state.sourcePages[0] : 1);
 }
 
 function renderRegisterList() {
+  const query = $("reg-search").value.trim().toLowerCase();
   const box = $("reglist");
   box.replaceChildren();
-  for (const reg of state.registers) {
-    const b = el("button", "", reg.name + " " + reg.address + " p." + reg.source_page);
+  const shown = state.registers.filter((r) =>
+    !query || (r.name + " " + r.address + " " + (r.description || "")).toLowerCase().includes(query)
+  );
+  $("reg-count").textContent = shown.length + " / " + state.registers.length + " regs";
+  for (const reg of shown) {
+    const cls = state.selectedReg && state.selectedReg.name === reg.name ? "current" : "";
+    const b = el("button", cls, reg.name + " " + reg.address + " p." + reg.source_page);
     b.type = "button";
     b.title = reg.access + ", " + reg.fields + " field(s)";
     b.addEventListener("click", () => jumpToRegister(reg.name));
@@ -128,6 +204,16 @@ function renderJumps() {
   }
 }
 
+function applyZoom() {
+  const img = $("pdf-img");
+  img.classList.remove("zoom-125", "zoom-160");
+  if (state.zoom === "125") img.classList.add("zoom-125");
+  if (state.zoom === "160") img.classList.add("zoom-160");
+  for (const btn of $("pdf-zoom").querySelectorAll("button")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.zoom === state.zoom));
+  }
+}
+
 function showPage(page) {
   const chip = state.chip;
   if (!chip) return;
@@ -142,7 +228,7 @@ function showPage(page) {
     empty.hidden = false;
     empty.replaceChildren(
       el("p", "", "The datasheet PDF for " + chip.chip_id + " is not present locally."),
-      el("p", "", "Fetch it (SHA-256 verified) with:"),
+      el("p", "", "Upload the PDF using + Compile Datasheet or fetch it with:"),
       el("code", "", "python scripts/fetch_datasheets.py --chips " + chip.chip_id),
     );
     return;
@@ -151,6 +237,7 @@ function showPage(page) {
   img.hidden = false;
   img.alt = chip.chip_id + " datasheet page " + state.page;
   img.src = "/api/chips/" + encodeURIComponent(chip.chip_id) + "/page/" + state.page;
+  applyZoom();
 }
 
 function lineTarget(text) {
@@ -175,7 +262,8 @@ function renderCode() {
   for (const tab of $("tabs").querySelectorAll("button")) {
     tab.setAttribute("aria-selected", String(tab.dataset.file === state.file));
   }
-  const text = state.files[state.file] || "";
+  setEditMode(false);
+  const text = activeFileText();
   const lines = text.split("\n");
   if (lines.length && lines[lines.length - 1] === "") lines.pop();
   const frag = document.createDocumentFragment();
@@ -197,10 +285,148 @@ function renderCode() {
   $("code-meta").textContent = state.chip ? state.chip.chip_id + "/" + state.file + " · " + lines.length + " lines" : "";
 }
 
+function resetRegisterValue(reg) {
+  const raw = reg.reset_value ? parseInt(reg.reset_value, 16) : 0;
+  state.fieldValues.clear();
+  for (const bf of reg.bitfields || []) {
+    const val = (raw >>> bf.lsb) & bf.mask_int;
+    state.fieldValues.set(bf.name, val);
+  }
+  state.fieldValues.set("__raw__", raw);
+}
+
+function computePackedRegister(reg) {
+  const width = reg.width_bits || 8;
+  const widthMask = width >= 32 ? 0xFFFFFFFF : ((1 << width) - 1);
+  if (!(reg.bitfields || []).length) {
+    return (Number(state.fieldValues.get("__raw__")) || 0) & widthMask;
+  }
+  let packed = (reg.reset_value ? parseInt(reg.reset_value, 16) : 0) & widthMask;
+  for (const bf of reg.bitfields) {
+    const mask = (bf.mask_int << bf.lsb) >>> 0;
+    const val = (Number(state.fieldValues.get(bf.name)) || 0) & bf.mask_int;
+    packed = ((packed & (~mask >>> 0)) | ((val << bf.lsb) >>> 0)) >>> 0;
+  }
+  return packed & widthMask;
+}
+
+function toBytes(value, nbytes, byteOrder) {
+  const out = [];
+  for (let i = 0; i < nbytes; i += 1) {
+    const shift = byteOrder === "little" ? i * 8 : (nbytes - 1 - i) * 8;
+    out.push((value >>> shift) & 0xFF);
+  }
+  return out;
+}
+
+function updateInspectorOutput() {
+  const reg = state.selectedReg;
+  if (!reg) return;
+  const width = reg.width_bits || 8;
+  const packed = computePackedRegister(reg);
+  const hexVal = hexPad(packed, width);
+  $("insp-val").textContent = hexVal + "  (" + binPad(packed, width) + ")";
+
+  const bus = state.bus || { protocol: "i2c", address_bits: 8, byte_order: "big", i2c_addresses: ["0x00"], spi_read_mask: "0x80" };
+  const addrInt = parseInt(reg.address, 16) || 0;
+  const addrBytes = toBytes(addrInt, (bus.address_bits || 8) / 8, "big");
+  const dataBytes = toBytes(packed, width / 8, bus.byte_order || "big");
+  const fmt = (arr) => arr.map((b) => hexPad(b, 8)).join(", ");
+  if (bus.protocol === "spi") {
+    const mask = parseInt(bus.spi_read_mask || "0x80", 16) || 0x80;
+    if (reg.access === "RO") {
+      const rAddr = [addrBytes[0] | mask, ...addrBytes.slice(1)];
+      $("insp-wire").textContent = "SPI read: Write(&[" + fmt(rAddr) + "]), Read(" + dataBytes.length + "B)";
+    } else {
+      const wAddr = [addrBytes[0] & (~mask & 0xFF), ...addrBytes.slice(1)];
+      $("insp-wire").textContent = "SPI write: Write(&[" + fmt([...wAddr, ...dataBytes]) + "])";
+    }
+  } else {
+    const dev = (bus.i2c_addresses && bus.i2c_addresses[0]) || "0x00";
+    if (reg.access === "RO") {
+      $("insp-wire").textContent = "I2C write_read(" + dev + ", &[" + fmt(addrBytes) + "], &mut buf[" + dataBytes.length + "])";
+    } else {
+      $("insp-wire").textContent = "I2C write(" + dev + ", &[" + fmt([...addrBytes, ...dataBytes]) + "])";
+    }
+  }
+
+  if (reg.access === "RO") {
+    $("insp-rust").textContent = "let val = driver.read_" + reg.snake + "()?;";
+  } else if (reg.bits_struct && (reg.bitfields || []).some((bf) => bf.setter)) {
+    const baseHex = reg.reset_value || hexPad(0, width);
+    const chain = reg.bitfields
+      .filter((bf) => bf.setter)
+      .map((bf) => ".with_" + bf.method + "(" + (state.fieldValues.get(bf.name) || 0) + ")")
+      .join("");
+    $("insp-rust").textContent = "let r = regs::" + reg.bits_struct + "::from_raw(" + baseHex + ")" + chain + "; driver.write_" + reg.snake + "(r.raw())?;";
+  } else {
+    $("insp-rust").textContent = "driver.write_" + reg.snake + "(" + hexVal + ")?;";
+  }
+}
+
+function renderInspector(reg) {
+  state.selectedReg = reg;
+  resetRegisterValue(reg);
+  $("insp-name").textContent = reg.name;
+  $("insp-addr").textContent = reg.address + " · " + reg.width_bits + "-bit";
+  $("insp-access").textContent = reg.access;
+  $("insp-reset").textContent = "reset " + (reg.reset_value || "n/a");
+  $("insp-page").textContent = "datasheet p." + reg.source_page;
+  $("insp-desc").textContent = reg.description || "";
+  const grid = $("insp-fields");
+  grid.replaceChildren();
+  const bfs = reg.bitfields || [];
+  if (bfs.length) {
+    for (const bf of bfs) {
+      const card = el("div", "bf-card");
+      const top = el("div", "bf-top");
+      top.append(el("strong", "", bf.name), el("span", "muted", "[" + bf.msb + ":" + bf.lsb + "] " + bf.access));
+      const row = el("div", "bf-input-row");
+      const inp = document.createElement("input");
+      inp.type = "number";
+      inp.min = "0";
+      inp.max = String(bf.mask_int);
+      inp.value = String(state.fieldValues.get(bf.name) || 0);
+      inp.disabled = !bf.setter;
+      inp.addEventListener("input", () => {
+        const clamped = Math.max(0, Math.min(bf.mask_int, parseInt(inp.value, 10) || 0));
+        state.fieldValues.set(bf.name, clamped);
+        updateInspectorOutput();
+      });
+      row.append(inp, el("span", "muted", "0.." + bf.mask_int));
+      card.append(top, row);
+      if (bf.description) card.append(el("div", "bf-desc", bf.description));
+      grid.append(card);
+    }
+  } else {
+    const card = el("div", "bf-card");
+    const top = el("div", "bf-top");
+    top.append(el("strong", "", "raw value"), el("span", "muted", "[" + (reg.width_bits - 1) + ":0] " + reg.access));
+    const row = el("div", "bf-input-row");
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.value = reg.reset_value || "0x00";
+    inp.disabled = reg.access === "RO";
+    inp.addEventListener("input", () => {
+      const parsed = parseInt(inp.value.trim(), 16);
+      state.fieldValues.set("__raw__", Number.isFinite(parsed) ? parsed : 0);
+      updateInspectorOutput();
+    });
+    row.append(inp, el("span", "muted", "hex"));
+    card.append(top, row);
+    grid.append(card);
+  }
+  $("reg-inspector").hidden = false;
+  updateInspectorOutput();
+  renderRegisterList();
+}
+
 function jumpToRegister(name) {
   const reg = state.regByName.get(name);
   if (!reg) return;
   showPage(reg.source_page);
+  renderInspector(reg);
+  if (state.editingIr) return;
   const row = $("code").querySelector("[data-reg=\"" + CSS.escape(name) + "\"]");
   if (!row) return;
   for (const old of $("code").querySelectorAll(".flash")) old.classList.remove("flash");
@@ -222,8 +448,8 @@ function logLine(text, cls) {
 
 function classify(line) {
   if (line.startsWith("$ ")) return "meta";
-  if (line.includes("test result: ok")) return "pass";
-  if (line.includes("FAILED") || line.includes("panicked") || line.startsWith("error")) return "fail";
+  if (line.includes("test result: ok") || line.includes("gate2=pass")) return "pass";
+  if (line.includes("FAILED") || line.includes("panicked") || line.startsWith("error") || line.includes("gate1a=fail")) return "fail";
   if (line.startsWith("warning")) return "heal";
   return "";
 }
@@ -236,7 +462,14 @@ function setStatus(text, cls) {
 
 function setBusy(busy) {
   state.busy = busy;
-  for (const id of ["btn-cargo-one", "btn-cargo-all", "btn-demo", "btn-demo-heal"]) $(id).disabled = busy;
+  const ids = ["btn-new-driver", "btn-recompile", "btn-cargo-one", "btn-cargo-all", "btn-demo", "btn-demo-heal", "btn-rebuild-ir"];
+  for (const id of ids) {
+    const node = $(id);
+    if (node) node.disabled = busy;
+  }
+  if (!busy && state.chip) {
+    $("btn-recompile").disabled = !state.chip.pdf_available;
+  }
 }
 
 function mark(value) {
@@ -263,6 +496,8 @@ function stageRow(ev) {
   });
 }
 
+let completedChipId = null;
+
 function handleEvent(ev, kind, source) {
   if (ev.type === "log") {
     logLine(ev.line, classify(ev.line));
@@ -279,7 +514,13 @@ function handleEvent(ev, kind, source) {
     if (ev.spend_usd !== null && ev.spend_usd !== undefined) setSpend(ev.spend_usd, undefined, ev.cache_hit_pct, undefined, ev.calls);
   } else if (ev.type === "compile_summary") {
     const ok = ev.failed === 0;
+    if (ev.chip_id) completedChipId = ev.chip_id;
     $("drawer-summary").textContent = ev.passed + " passed (" + ev.healed + " healed) · " + ev.failed + " failed · total " + usd(ev.spend_usd);
+    setStatus(ok ? "pass" : "fail", ok ? "pass" : "fail");
+  } else if (ev.type === "rebuild_summary") {
+    completedChipId = ev.chip_id;
+    const ok = ev.all_passed === true;
+    $("drawer-summary").textContent = ev.chip_id + " rebuild · 1a " + mark(ev.gate1a) + " 1b " + mark(ev.gate1b) + " 2 " + mark(ev.gate2);
     setStatus(ok ? "pass" : "fail", ok ? "pass" : "fail");
   } else if (ev.type === "error") {
     logLine(ev.message, "fail");
@@ -289,7 +530,11 @@ function handleEvent(ev, kind, source) {
     logLine("finished in " + ev.elapsed_s + " s", "meta");
     setBusy(false);
     refreshBudget().catch(() => {});
-    if (kind === "compile") loadChips().catch(() => {});
+    if (kind === "compile" || kind === "rebuild") {
+      const target = completedChipId;
+      completedChipId = null;
+      loadChips(target).catch(() => {});
+    }
   }
 }
 
@@ -308,12 +553,14 @@ function startOutput(kind, title) {
   $("stages").hidden = kind !== "compile";
   $("stages-body").replaceChildren();
   state.stageRows.clear();
+  completedChipId = null;
   setStatus("running", "run");
 }
 
 async function runCargo(scope) {
   if (state.busy) return;
   if (scope === "chip" && !state.chip) return;
+  if ($("proof").open) $("proof").close();
   const title = scope === "all" ? "cargo test --workspace (36 crates)" : "cargo test -p " + state.chip.chip_id;
   setBusy(true);
   startOutput("cargo", title);
@@ -331,15 +578,200 @@ async function runCargo(scope) {
   }
 }
 
+async function rebuildEditedIr() {
+  if (state.busy || !state.chip) return;
+  const chipId = state.chip.chip_id;
+  const raw = $("ir-editor").value;
+  setBusy(true);
+  startOutput("rebuild", "rebuild " + chipId + " from edited ir.json ($0.00)");
+  try {
+    const job = await api("/api/chips/" + encodeURIComponent(chipId) + "/rebuild", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ir: raw }),
+    });
+    setEditMode(false);
+    streamJob(job.job_id, "rebuild");
+  } catch (err) {
+    logLine(String(err.message || err), "fail");
+    setStatus("error", "fail");
+    setBusy(false);
+  }
+}
+
+function setIntakeTab(source) {
+  for (const tab of $("intake-tabs").querySelectorAll("button")) {
+    tab.setAttribute("aria-selected", String(tab.dataset.source === source));
+  }
+  $("src-upload").hidden = source !== "upload";
+  $("src-url").hidden = source !== "url";
+  $("src-corpus").hidden = source !== "corpus";
+}
+
+function showIntakeError(message) {
+  const node = $("intake-error");
+  node.hidden = !message;
+  node.textContent = message || "";
+}
+
+function populateStaged(data) {
+  state.staged = data;
+  showIntakeError("");
+  $("staged-filename").textContent = data.filename;
+  $("staged-stats").textContent = data.page_count + " pages · " + Math.max(1, Math.round(data.file_size_bytes / 1024)) + " KB";
+  $("staged-img").src = "/api/datasheets/staged/" + encodeURIComponent(data.stage_id) + "/page/1";
+  $("f-part").value = data.suggested.part_number || "";
+  $("f-chip-id").value = data.suggested.chip_id || "";
+  $("f-vendor").value = data.suggested.vendor || "";
+  $("f-protocol").value = data.suggested.protocol === "spi" ? "spi" : "i2c";
+  $("f-inject-fault").checked = false;
+  $("staged-model").textContent = data.quote.model;
+  $("staged-est").textContent = "~" + usd(data.estimated_cost_usd) + " (" + data.page_count + " pages)";
+  $("staged-budget").textContent = usd(data.quote.budget.total_cost_usd) + " spent · " + usd(data.quote.budget.remaining_usd) + " left of " + usd(data.quote.budget.hard_cap_usd, 2);
+  $("staged-sha").textContent = data.sha256.slice(0, 16) + "…";
+  if (!data.quote.has_api_key) {
+    showIntakeError("MODEL_API_KEY (or MUSE_API_KEY) is not set in <repo>/.env, so a live compile cannot run.");
+  }
+  $("intake-compile").disabled = !data.quote.has_api_key;
+  $("staged-panel").hidden = false;
+}
+
+async function ensureCatalogLoaded() {
+  if (state.catalogLoaded) return;
+  const data = await api("/api/datasheets/catalog");
+  const sel = $("corpus-select");
+  sel.replaceChildren();
+  for (const ds of data.datasheets) {
+    const opt = el("option", "", ds.part_number + " (" + ds.chip_id + ") · " + ds.vendor + " · " + ds.protocol.toUpperCase() + " · " + (ds.page_count || "?") + "p");
+    opt.value = ds.chip_id;
+    sel.append(opt);
+  }
+  state.catalogLoaded = true;
+}
+
+async function openIntake(initialChipId) {
+  if (state.busy) return;
+  state.staged = null;
+  $("staged-panel").hidden = true;
+  showIntakeError("");
+  $("dropzone-label").textContent = "Drop a PDF datasheet here or click to browse";
+  $("pdf-file").value = "";
+  await ensureCatalogLoaded().catch(() => {});
+  if (initialChipId) {
+    setIntakeTab("corpus");
+    $("corpus-select").value = initialChipId;
+    $("intake").showModal();
+    await stageFromCorpus(initialChipId);
+  } else {
+    setIntakeTab("upload");
+    $("intake").showModal();
+  }
+}
+
+async function uploadPdfFile(file) {
+  if (!file) return;
+  showIntakeError("");
+  $("dropzone-label").textContent = "Inspecting " + file.name + "…";
+  try {
+    const data = await api("/api/datasheets/upload?filename=" + encodeURIComponent(file.name), {
+      method: "POST",
+      headers: { "Content-Type": "application/pdf" },
+      body: file,
+    });
+    $("dropzone-label").textContent = "Loaded " + file.name;
+    populateStaged(data);
+  } catch (err) {
+    $("dropzone-label").textContent = "Drop a PDF datasheet here or click to browse";
+    showIntakeError(String(err.message || err));
+  }
+}
+
+async function stageFromUrl() {
+  const url = $("pdf-url-input").value.trim();
+  if (!url) return;
+  showIntakeError("");
+  $("btn-fetch-url").disabled = true;
+  try {
+    const data = await api("/api/datasheets/from-url", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url }),
+    });
+    populateStaged(data);
+  } catch (err) {
+    showIntakeError(String(err.message || err));
+  } finally {
+    $("btn-fetch-url").disabled = false;
+  }
+}
+
+async function stageFromCorpus(chipId) {
+  const chosen = chipId || $("corpus-select").value;
+  if (!chosen) return;
+  showIntakeError("");
+  $("btn-stage-corpus").disabled = true;
+  try {
+    const data = await api("/api/datasheets/from-corpus", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chip_id: chosen }),
+    });
+    populateStaged(data);
+  } catch (err) {
+    showIntakeError(String(err.message || err));
+  } finally {
+    $("btn-stage-corpus").disabled = false;
+  }
+}
+
+async function submitStagedCompile() {
+  if (!state.staged || state.busy) return;
+  const partNumber = $("f-part").value.trim();
+  const chipId = $("f-chip-id").value.trim();
+  const vendor = $("f-vendor").value.trim();
+  const protocol = $("f-protocol").value;
+  const injectFault = $("f-inject-fault").checked;
+  if (!partNumber || !chipId || !vendor) {
+    showIntakeError("Part Number, Crate / Chip ID, and Vendor are required.");
+    return;
+  }
+  const payload = {
+    confirm: true,
+    nonce: state.staged.quote.nonce,
+    stage_id: state.staged.stage_id,
+    chip_id: chipId,
+    part_number: partNumber,
+    vendor,
+    protocol,
+    inject_fault: injectFault,
+  };
+  $("intake").close();
+  setBusy(true);
+  startOutput("compile", "compile " + partNumber + " (" + chipId + ")" + (injectFault ? " + fault self-heal" : ""));
+  try {
+    const job = await api("/api/compile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    streamJob(job.job_id, "compile");
+  } catch (err) {
+    logLine(String(err.message || err), "fail");
+    setStatus("error", "fail");
+    setBusy(false);
+  }
+}
+
 let pendingCompile = null;
 
 async function openConfirm(injectFault) {
   if (state.busy) return;
+  if ($("proof").open) $("proof").close();
   const quote = await api("/api/compile/quote");
   pendingCompile = { nonce: quote.nonce, injectFault };
   $("confirm-what").textContent = injectFault
-    ? "Compiles the demo chips live and plants a labelled fault in the first one, so the xhigh repair loop has to heal it."
-    : "Compiles the demo chips live: minimal triage, cached low extract, codegen, Gates 1a/1b/2, xhigh repair on failure.";
+    ? "Compiles the 3 benchmark demo chips live and plants a labelled fault in the first one, so the xhigh repair loop has to heal it."
+    : "Compiles the 3 benchmark demo chips live: minimal triage, cached low extract, codegen, Gates 1a/1b/2, xhigh repair on failure.";
   $("confirm-model").textContent = quote.model;
   $("confirm-chips").textContent = quote.demo_chips.join(", ");
   $("confirm-spent").textContent = usd(quote.budget.total_cost_usd);
@@ -422,16 +854,77 @@ async function openProof() {
   $("proof").showModal();
 }
 
+function copyText(text, button) {
+  if (!navigator.clipboard) return;
+  const prev = button.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    button.textContent = "Copied";
+    setTimeout(() => { button.textContent = prev; }, 1200);
+  }).catch(() => {});
+}
+
 function wire() {
   $("chip-search").addEventListener("input", renderChips);
+  $("reg-search").addEventListener("input", renderRegisterList);
+  for (const btn of $("rail-filters").querySelectorAll("button")) {
+    btn.addEventListener("click", () => {
+      state.filter = btn.dataset.filter;
+      for (const b of $("rail-filters").querySelectorAll("button")) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      }
+      renderChips();
+    });
+  }
+  for (const btn of $("pdf-zoom").querySelectorAll("button")) {
+    btn.addEventListener("click", () => { state.zoom = btn.dataset.zoom; applyZoom(); });
+  }
   for (const tab of $("tabs").querySelectorAll("button")) {
     tab.addEventListener("click", () => { state.file = tab.dataset.file; renderCode(); });
   }
   $("pg-prev").addEventListener("click", () => showPage(state.page - 1));
   $("pg-next").addEventListener("click", () => showPage(state.page + 1));
   $("pg-num").addEventListener("change", () => showPage(parseInt($("pg-num").value, 10)));
+  $("btn-new-driver").addEventListener("click", () => openIntake(null).catch((e) => logLine(String(e.message || e), "fail")));
+  $("btn-recompile").addEventListener("click", () => {
+    if (state.chip) openIntake(state.chip.chip_id).catch((e) => logLine(String(e.message || e), "fail"));
+  });
   $("btn-cargo-one").addEventListener("click", () => runCargo("chip"));
   $("btn-cargo-all").addEventListener("click", () => runCargo("all"));
+  $("btn-download").addEventListener("click", () => {
+    if (!state.chip) return;
+    window.location.href = "/api/chips/" + encodeURIComponent(state.chip.chip_id) + "/download";
+  });
+  $("btn-copy-code").addEventListener("click", () => copyText(state.editingIr ? $("ir-editor").value : activeFileText(), $("btn-copy-code")));
+  $("btn-edit-ir").addEventListener("click", () => setEditMode(true));
+  $("btn-cancel-ir").addEventListener("click", () => setEditMode(false));
+  $("btn-rebuild-ir").addEventListener("click", () => rebuildEditedIr());
+  $("insp-close-btn").addEventListener("click", () => {
+    state.selectedReg = null;
+    $("reg-inspector").hidden = true;
+    renderRegisterList();
+  });
+  $("insp-reset-btn").addEventListener("click", () => {
+    if (state.selectedReg) renderInspector(state.selectedReg);
+  });
+  $("insp-copy-rust").addEventListener("click", () => copyText($("insp-rust").textContent || "", $("insp-copy-rust")));
+  for (const tab of $("intake-tabs").querySelectorAll("button")) {
+    tab.addEventListener("click", () => setIntakeTab(tab.dataset.source));
+  }
+  $("intake-close").addEventListener("click", () => $("intake").close());
+  $("intake-cancel").addEventListener("click", () => $("intake").close());
+  $("pdf-file").addEventListener("change", (e) => uploadPdfFile(e.target.files && e.target.files[0]));
+  const dz = $("pdf-dropzone");
+  dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dz.classList.remove("dragover");
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) uploadPdfFile(file);
+  });
+  $("btn-fetch-url").addEventListener("click", () => stageFromUrl());
+  $("btn-stage-corpus").addEventListener("click", () => stageFromCorpus(null));
+  $("intake-compile").addEventListener("click", () => submitStagedCompile());
   $("btn-demo").addEventListener("click", () => openConfirm(false).catch((e) => logLine(String(e.message || e), "fail")));
   $("btn-demo-heal").addEventListener("click", () => openConfirm(true).catch((e) => logLine(String(e.message || e), "fail")));
   $("confirm-cancel").addEventListener("click", () => { pendingCompile = null; $("confirm").close(); });
@@ -447,7 +940,7 @@ function wire() {
     empty.replaceChildren(el("p", "", "Page " + state.page + " could not be rendered."));
   });
   document.addEventListener("keydown", (e) => {
-    if (e.target instanceof HTMLInputElement) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
     if (e.key === "ArrowLeft") showPage(state.page - 1);
     if (e.key === "ArrowRight") showPage(state.page + 1);
   });

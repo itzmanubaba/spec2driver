@@ -4,16 +4,19 @@ real cargo stream. No test here can reach the model: the demo runner is a fake a
 from __future__ import annotations
 
 import asyncio
+import io
 import json
 import re
 import shutil
 import socket
+import zipfile
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
 import httpx2
+import pymupdf
 import pytest
 
 from spec2driver.benchmark import read_trace
@@ -362,3 +365,160 @@ async def test_real_demo_runner_wiring_without_a_key(tmp_path: Path, monkeypatch
     assert not trace.exists() or trace.read_text(encoding="utf-8") == ""
     windows = json.loads((tmp_path / "traces" / "demo_runs.json").read_text(encoding="utf-8"))["windows"]
     assert len(windows) == 1 and windows[0]["note"] == "spec2driver run --demo --inject-demo-fault"
+
+
+def _sample_pdf_bytes(text: str) -> bytes:
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        page.insert_text((72, 72), text)
+        return bytes(doc.tobytes())
+
+
+async def test_files_extra_fields_and_zip_download() -> None:
+    async with _client(create_app(REPO, _settings(), port=PORT)) as c:
+        files_resp = await c.get("/api/chips/bme280/files")
+        zip_resp = await c.get("/api/chips/bme280/download")
+        missing_zip = await c.get("/api/chips/does_not_exist/download")
+    assert files_resp.status_code == 200
+    data = files_resp.json()
+    assert set(data["extra_files"]) == {"Cargo.toml", "quickstart.rs", "README.md"}
+    assert "Driver::new" in data["extra_files"]["quickstart.rs"]
+    assert data["bus"]["protocol"] == "i2c"
+    assert any(r["bitfields"] for r in data["registers"])
+    assert zip_resp.status_code == 200 and zip_resp.headers["content-type"] == "application/zip"
+    with zipfile.ZipFile(io.BytesIO(zip_resp.content)) as zf:
+        names = set(zf.namelist())
+    assert {
+        "spec2driver-bme280/Cargo.toml",
+        "spec2driver-bme280/README.md",
+        "spec2driver-bme280/src/lib.rs",
+        "spec2driver-bme280/src/regs.rs",
+        "spec2driver-bme280/tests/bus_sim.rs",
+        "spec2driver-bme280/ir.json",
+    } <= names
+    assert missing_zip.status_code == 404
+
+
+async def test_datasheet_upload_detects_metadata_and_renders_preview(tmp_path: Path, no_network: None) -> None:
+    pdf_bytes = _sample_pdf_bytes("Texas Instruments TMP1075 I2C Digital Temperature Sensor SDA SCL Register Map")
+    ws = tmp_path / "workspace"
+    app = create_app(REPO, _settings("test-key"), port=PORT, workspace_dir=ws)
+    async with _client(app) as c:
+        bad = await c.post("/api/datasheets/upload?filename=notpdf.pdf", content=b"<html>nope</html>", headers=ORIGIN)
+        ok = await c.post(
+            "/api/datasheets/upload?filename=TMP1075_datasheet.pdf",
+            content=pdf_bytes,
+            headers={**ORIGIN, "Content-Type": "application/pdf"},
+        )
+        assert bad.status_code == 400 and ok.status_code == 200
+        staged = ok.json()
+        assert staged["page_count"] == 1
+        assert staged["suggested"]["chip_id"] == "tmp1075"
+        assert staged["suggested"]["vendor"] == "Texas Instruments"
+        assert staged["suggested"]["protocol"] == "i2c"
+        assert staged["quote"]["nonce"] and staged["estimated_cost_usd"] > 0
+        preview = await c.get(f"/api/datasheets/staged/{staged['stage_id']}/page/1")
+        oob = await c.get(f"/api/datasheets/staged/{staged['stage_id']}/page/2")
+    assert preview.status_code == 200 and preview.content.startswith(b"\x89PNG")
+    assert oob.status_code == 404
+
+
+async def test_datasheet_from_url_blocks_private_ips_and_stages_valid_pdf(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, no_network: None
+) -> None:
+    pdf_bytes = _sample_pdf_bytes("Microchip MCP9808 I2C Temperature Sensor SDA SCL")
+
+    async def fake_fetch(url: str) -> bytes:
+        assert url == "https://vendor.example/mcp9808.pdf"
+        return pdf_bytes
+
+    def fake_getaddrinfo(host: str, port: Any, *args: Any, **kwargs: Any) -> list[Any]:
+        ip = "93.184.216.34" if host == "vendor.example" else "127.0.0.1"
+        return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (ip, int(port or 443)))]
+
+    monkeypatch.setattr(socket, "getaddrinfo", fake_getaddrinfo)
+    app = create_app(REPO, _settings("test-key"), port=PORT, url_fetcher=fake_fetch, workspace_dir=tmp_path / "ws")
+    async with _client(app) as c:
+        blocked_local = await c.post("/api/datasheets/from-url", json={"url": "http://127.0.0.1:8421/"}, headers=ORIGIN)
+        blocked_priv = await c.post("/api/datasheets/from-url", json={"url": "https://internal.local/a.pdf"}, headers=ORIGIN)
+        ok = await c.post("/api/datasheets/from-url", json={"url": "https://vendor.example/mcp9808.pdf"}, headers=ORIGIN)
+    assert blocked_local.status_code == 400 and blocked_priv.status_code == 400
+    assert ok.status_code == 200
+    assert ok.json()["suggested"]["chip_id"] == "mcp9808"
+    assert ok.json()["suggested"]["vendor"] == "Microchip"
+
+
+async def test_customer_single_chip_compile_uses_custom_runner_and_overlays_workspace(
+    tmp_path: Path, no_network: None
+) -> None:
+    ws = tmp_path / "ws"
+    seen: list[dict[str, Any]] = []
+
+    async def fake_custom_runner(settings: Any, root: Path, **kwargs: Any) -> FakeResult:
+        seen.append(kwargs)
+        job = kwargs["job"]
+        on_event = kwargs["on_event"]
+        out_crate = ws / "generated_crates" / job.chip_id
+        shutil.copytree(REPO / "generated_crates" / "tmp102", out_crate)
+        ir_path = out_crate / "ir.json"
+        ir_data = json.loads(ir_path.read_text(encoding="utf-8"))
+        ir_data["chip_id"] = job.chip_id
+        ir_data["part_number"] = job.part_number
+        ir_data["vendor"] = job.vendor
+        ir_path.write_text(json.dumps(ir_data, indent=2) + "\n", encoding="utf-8")
+        on_event(FakeEvent(job.chip_id, "triage", "minimal", 1, 1), {"total_cost_usd": 0.94, "calls": 418})
+        on_event(FakeEvent(job.chip_id, "done", None, 1, 1, True, True, True, 0, 0.005), {"total_cost_usd": 0.945})
+        return FakeResult([FakeOutcome(job.chip_id, True, None)], {"total_cost_usd": 0.945})
+
+    pdf_bytes = _sample_pdf_bytes("Analog Devices AD7416 I2C Temperature Sensor")
+    app = create_app(REPO, _settings("test-key"), port=PORT, custom_runner=fake_custom_runner, workspace_dir=ws)
+    async with _client(app) as c:
+        staged = (await c.post(
+            "/api/datasheets/upload?filename=ad7416.pdf",
+            content=pdf_bytes,
+            headers={**ORIGIN, "Content-Type": "application/pdf"},
+        )).json()
+        started = await c.post(
+            "/api/compile",
+            json={
+                "confirm": True,
+                "nonce": staged["quote"]["nonce"],
+                "stage_id": staged["stage_id"],
+                "chip_id": "ad7416",
+                "part_number": "AD7416",
+                "vendor": "Analog Devices",
+                "protocol": "i2c",
+            },
+            headers=ORIGIN,
+        )
+        assert started.status_code == 202
+        events = _sse_events((await c.get(f"/api/jobs/{started.json()['job_id']}/events")).text)
+        chips = (await c.get("/api/chips")).json()["chips"]
+        page = await c.get("/api/chips/ad7416/page/1")
+    summary = next(e for e in events if e["type"] == "compile_summary")
+    assert summary["chip_id"] == "ad7416" and summary["passed"] == 1
+    assert len(seen) == 1 and seen[0]["job"].chip_id == "ad7416"
+    custom = next(ch for ch in chips if ch["chip_id"] == "ad7416")
+    assert custom["workspace"] is True and custom["pdf_available"] is True
+    assert page.status_code == 200 and page.content.startswith(b"\x89PNG")
+
+
+async def test_rebuild_validates_ir_and_isolates_workspace(tmp_path: Path, no_network: None) -> None:
+    ws = tmp_path / "ws"
+    settings = Settings(repo_root=REPO, model_api_key=None, hard_cap_usd=8.50, ingest_mode="png",
+                        cargo_target_dir=REPO / "work" / "cargo_target_tests")
+    app = create_app(REPO, settings, port=PORT, workspace_dir=ws)
+    ir = json.loads((REPO / "generated_crates" / "tmp102" / "ir.json").read_text(encoding="utf-8"))
+    bad_ir = json.loads(json.dumps(ir))
+    bad_ir["chip_id"] = "wrong_chip"
+    dup_ir = json.loads(json.dumps(ir))
+    dup_ir["registers"].append(dict(dup_ir["registers"][0], name="DUP_REG"))
+    async with _client(app) as c:
+        mismatch = await c.post("/api/chips/tmp102/rebuild", json={"ir": bad_ir}, headers=ORIGIN)
+        assert mismatch.status_code == 422
+        started = await c.post("/api/chips/tmp102/rebuild", json={"ir": dup_ir}, headers=ORIGIN)
+        assert started.status_code == 202
+        events = _sse_events((await c.get(f"/api/jobs/{started.json()['job_id']}/events")).text)
+    summary = next(e for e in events if e["type"] == "rebuild_summary")
+    assert summary["chip_id"] == "tmp102" and summary["gate1a"] is False and summary["all_passed"] is False
+    assert (ws / "generated_crates_failed" / "tmp102" / "ir.json").is_file()
