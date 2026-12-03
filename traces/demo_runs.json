@@ -44,6 +44,21 @@
       "start_utc": "2026-12-02T22:55:24.797Z",
       "end_utc": "2026-12-02T22:55:46.495Z",
       "note": "workbench compile hdc1080"
+    },
+    {
+      "start_utc": "2026-12-02T23:56:20.863Z",
+      "end_utc": "2026-12-02T23:56:43.467Z",
+      "note": "workbench compile hdc1080"
+    },
+    {
+      "start_utc": "2026-12-03T01:10:44.948Z",
+      "end_utc": "2026-12-03T01:11:06.577Z",
+      "note": "workbench compile hdc1080"
+    },
+    {
+      "start_utc": "2026-12-03T01:17:25.448Z",
+      "end_utc": "2026-12-03T01:17:55.398Z",
+      "note": "workbench compile hdc1080"
     }
   ]
 }
